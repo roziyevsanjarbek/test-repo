@@ -45,7 +45,7 @@ const fmt = (n: number) => n.toLocaleString(locale.value === 'en' ? 'en-US' : 'r
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--surface);
-  box-shadow: 0 30px 70px -30px rgba(7, 13, 31, 0.45);
+  box-shadow: 0 30px 70px -30px rgba(14, 16, 19, 0.45);
 }
 .stat {
   display: flex;

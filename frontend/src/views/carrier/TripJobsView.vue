@@ -130,7 +130,10 @@ function onCommand(j: TripJob, cmd: string): void {
   else if (cmd === 'edit') dialogTarget.value = j
   else if (cmd === 'cancel') askCancel(j)
 }
-const openDrawer = (id: number) => setQuery({ open: id }, true)
+const openDrawer = (id: number) => setQuery({ open: id, sec: undefined }, true)
+// The trip opens in the wide sheet, on the section in ?sec=.
+const sheetSection = computed(() => q('sec') ?? 'overview')
+const setSheetSection = (key: string) => setQuery({ sec: key === 'overview' ? undefined : key })
 </script>
 
 <template>
@@ -209,7 +212,7 @@ const openDrawer = (id: number) => setQuery({ open: id }, true)
         <footer class="trip__foot">
           <router-link
             v-if="j.applications_count"
-            :to="{ name: 'carrier-trip-applicants', params: { id: j.id } }"
+            :to="{ name: 'carrier-trip-jobs', query: { ...$route.query, open: j.id, sec: 'applicants' } }"
             class="apps apps--link"
             :class="{ 'apps--new': j.pending_applications_count }"
             @click.stop
@@ -254,7 +257,9 @@ const openDrawer = (id: number) => setQuery({ open: id }, true)
     <TripJobDrawer
       ref="drawer"
       :id="openId"
-      @close="setQuery({ open: undefined })"
+      :section="sheetSection"
+      @update:section="setSheetSection"
+      @close="setQuery({ open: undefined, sec: undefined })"
       @changed="refresh"
       @edit="(j) => (dialogTarget = j)"
       @publish="publish"

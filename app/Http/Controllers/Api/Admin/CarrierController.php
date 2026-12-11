@@ -10,6 +10,7 @@ use App\Domain\Carrier\Actions\Admin\ListCarriersAction;
 use App\Domain\Carrier\Actions\Admin\RejectCarrierAction;
 use App\Domain\Carrier\Actions\Admin\UpdateCarrierAction;
 use App\Domain\Carrier\Admin\AuditLog;
+use App\Domain\Carrier\Admin\CarrierActivity;
 use App\Domain\Carrier\Models\Carrier;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Carrier\ApproveCarrierRequest;
@@ -49,6 +50,24 @@ class CarrierController extends Controller
             ),
             'success'
         );
+    }
+
+    /** The carrier sheet's "Drivers" tab. */
+    public function employees(Carrier $carrier, CarrierActivity $activity): JsonResponse
+    {
+        return $this->success($activity->employees($carrier), 'success');
+    }
+
+    /** The carrier sheet's "Trucks" tab. */
+    public function vehicles(Carrier $carrier, CarrierActivity $activity): JsonResponse
+    {
+        return $this->success($activity->vehicles($carrier), 'success');
+    }
+
+    /** The carrier sheet's "History" tab. */
+    public function history(Carrier $carrier, CarrierActivity $activity): JsonResponse
+    {
+        return $this->success($activity->timeline($carrier), 'success');
     }
 
     public function approve(

@@ -90,7 +90,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
     </div>
 
     <footer class="brand__foot">
-      <span>© {{ new Date().getFullYear() }} IziDriver</span>
+      <span>© {{ new Date().getFullYear() }} IziCarrier</span>
       <span class="dot" />
       <span>{{ $t('brand.region') }}</span>
     </footer>
@@ -108,7 +108,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   padding: 36px 48px;
   overflow: hidden;
   color: #fff;
-  background: #070d1f;
+  background: #0e1013;
   isolation: isolate;
 }
 .brand__media {
@@ -136,9 +136,9 @@ onBeforeUnmount(() => window.clearInterval(timer))
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(7, 13, 31, 0.7) 0%, rgba(7, 13, 31, 0.25) 30%, rgba(7, 13, 31, 0.78) 62%, rgba(7, 13, 31, 0.96) 100%),
-    linear-gradient(90deg, rgba(7, 13, 31, 0.55), transparent 70%),
-    radial-gradient(60% 40% at 90% 10%, rgba(58, 111, 248, 0.35), transparent 70%);
+    linear-gradient(180deg, rgba(14, 16, 19, 0.7) 0%, rgba(14, 16, 19, 0.25) 30%, rgba(14, 16, 19, 0.78) 62%, rgba(14, 16, 19, 0.96) 100%),
+    linear-gradient(90deg, rgba(14, 16, 19, 0.55), transparent 70%),
+    radial-gradient(60% 40% at 90% 10%, rgba(43, 142, 157, 0.35), transparent 70%);
 }
 .brand__logo {
   align-self: flex-start;
@@ -171,9 +171,9 @@ onBeforeUnmount(() => window.clearInterval(timer))
   padding: 7px 14px 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(7, 13, 31, 0.35);
+  background: rgba(14, 16, 19, 0.35);
   backdrop-filter: blur(10px);
-  color: #dbe6ff;
+  color: #dcedef;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -217,7 +217,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   padding: 18px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
-  background: linear-gradient(160deg, rgba(20, 32, 66, 0.72), rgba(8, 14, 32, 0.62));
+  background: linear-gradient(160deg, rgba(30, 34, 40, 0.72), rgba(16, 18, 22, 0.62));
   backdrop-filter: blur(16px) saturate(1.4);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
 }
@@ -236,7 +236,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   font-weight: 700;
 }
 .trip__id {
-  color: rgba(226, 234, 255, 0.5);
+  color: rgba(233, 236, 239, 0.5);
   font-size: 12px;
   font-weight: 600;
 }
@@ -263,7 +263,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   inset: 0 auto 0 0;
   width: 64%;
   border-radius: 4px;
-  background: linear-gradient(90deg, #5b8cff, var(--amber));
+  background: linear-gradient(90deg, #5bc0cf, var(--amber));
   animation: grow 2.4s var(--ease) 0.8s both;
 }
 .trip__truck {
@@ -292,7 +292,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   }
 }
 .trip__meta {
-  color: rgba(226, 234, 255, 0.65);
+  color: rgba(233, 236, 239, 0.65);
   font-size: 12.5px;
 }
 
@@ -309,7 +309,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   padding: 10px 14px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
-  background: rgba(10, 18, 40, 0.7);
+  background: rgba(20, 22, 27, 0.7);
   backdrop-filter: blur(14px);
 }
 .toast i {
@@ -323,7 +323,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   --tone: var(--amber);
 }
 .toast--blue {
-  --tone: #3a6ff8;
+  --tone: #0f6575;
 }
 .toast--green {
   --tone: #16a34a;
@@ -338,7 +338,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
 }
 .toast small {
   overflow: hidden;
-  color: rgba(226, 234, 255, 0.65);
+  color: rgba(233, 236, 239, 0.65);
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -369,7 +369,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: rgba(226, 232, 255, 0.88);
+  color: rgba(233, 236, 239, 0.88);
   font-size: 14.5px;
 }
 .tick {
@@ -387,7 +387,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   display: flex;
   align-items: center;
   gap: 10px;
-  color: rgba(226, 232, 255, 0.5);
+  color: rgba(233, 236, 239, 0.5);
   font-size: 13px;
 }
 .dot {

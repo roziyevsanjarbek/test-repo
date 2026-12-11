@@ -14,6 +14,7 @@ export default {
       cannot_block_self: 'O\'zingizni bloklay olmaysiz',
       super_admin_role_fixed: 'Super admin rolini o\'zgartirib bo\'lmaydi',
       managed_by_izidriver: 'Bu amal IziDriver admin panelida bajariladi',
+      panel_closed: 'IziCarrier admin paneli yopiq: tashuvchilar IziDriver admin panelida boshqariladi',
       no_recipients: "Bu tanlov bo'yicha birorta tashuvchi topilmadi",
       reference_in_use: "Bu qiymat ishlatilmoqda — o'chirib bo'lmaydi, uni nofaol qiling",
       source_unavailable: "Bu manba serverda sozlanmagan",

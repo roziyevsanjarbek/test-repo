@@ -24,6 +24,7 @@ import {
 } from '@element-plus/icons-vue'
 import { dashboardApi } from '@/api/carrier'
 import { useAuthStore } from '@/stores/auth'
+import { carrierCan } from '@/config/carrierFeatures'
 import { useLiveRefresh } from '@/composables/useLiveRefresh'
 import { useQueryState } from '@/composables/useQueryState'
 import PlateBadge from '@/components/carrier/PlateBadge.vue'
@@ -34,6 +35,8 @@ import { formatDate, formatLongDay, formatMoney, formatRelative } from '@/utils/
 
 const { t, te, locale } = useI18n()
 const auth = useAuthStore()
+// Standalone IziCarrier has no applications page until the driver app is connected.
+const canApplications = computed(() => carrierCan(auth.user('carrier'), 'applications'))
 const { get: q, set: setQuery } = useQueryState()
 
 const PERIODS: DashboardPeriod[] = [7, 30, 90]
@@ -385,14 +388,14 @@ const funnelMax = computed(() => Math.max(1, ...(d.value?.hiring.funnel.map((f) 
         <article class="card">
           <header class="card__head">
             <h3>{{ $t('carrier.dashboard.hiring.title') }}</h3>
-            <router-link :to="{ name: 'carrier-applications' }" class="more">→</router-link>
+            <router-link v-if="canApplications" :to="{ name: 'carrier-applications' }" class="more">→</router-link>
           </header>
           <el-skeleton v-if="loading" :rows="4" animated class="pad" />
           <div v-else-if="d" class="hiring">
             <div class="mini">
               <router-link :to="{ name: 'carrier-vacancies', query: { status: 'published' } }"><b>{{ d.hiring.vacancies_published }}</b><span>{{ $t('carrier.dashboard.hiring.vacancies') }}</span></router-link>
-              <router-link :to="{ name: 'carrier-applications' }"><b>{{ d.hiring.received }}</b><span>{{ $t('carrier.dashboard.hiring.received', { n: days }) }}</span></router-link>
-              <router-link :to="{ name: 'carrier-applications', query: { late: 1 } }" :class="{ late: d.hiring.late }"><b>{{ d.hiring.late }}</b><span>{{ $t('carrier.dashboard.hiring.late') }}</span></router-link>
+              <component :is="canApplications ? 'router-link' : 'div'" :to="canApplications ? { name: 'carrier-applications' } : undefined"><b>{{ d.hiring.received }}</b><span>{{ $t('carrier.dashboard.hiring.received', { n: days }) }}</span></component>
+              <component :is="canApplications ? 'router-link' : 'div'" :to="canApplications ? { name: 'carrier-applications', query: { late: 1 } } : undefined" :class="{ late: d.hiring.late }"><b>{{ d.hiring.late }}</b><span>{{ $t('carrier.dashboard.hiring.late') }}</span></component>
             </div>
             <ul class="funnel">
               <li v-for="f in d.hiring.funnel" :key="f.status">

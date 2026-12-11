@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ArrowRight, Check, Iphone } from '@element-plus/icons-vue'
+import { ArrowRight, Check, Iphone, Van } from '@element-plus/icons-vue'
 import { useCycle, useScrollY } from './motion'
 
 const scrollY = useScrollY()
@@ -154,9 +154,9 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(7, 13, 31, 0.92) 0%, rgba(7, 13, 31, 0.62) 36%, rgba(11, 26, 70, 0.12) 64%, transparent 100%),
-    linear-gradient(180deg, rgba(7, 13, 31, 0.6) 0%, transparent 20%, transparent 74%, var(--lp-ink) 100%),
-    radial-gradient(50% 40% at 80% 20%, rgba(58, 111, 248, 0.3), transparent 70%);
+    linear-gradient(90deg, rgba(14, 16, 19, 0.92) 0%, rgba(14, 16, 19, 0.62) 36%, rgba(22, 24, 29, 0.12) 64%, transparent 100%),
+    linear-gradient(180deg, rgba(14, 16, 19, 0.6) 0%, transparent 20%, transparent 74%, var(--lp-ink) 100%),
+    radial-gradient(50% 40% at 80% 20%, rgba(43, 142, 157, 0.3), transparent 70%);
 }
 .hero__inner {
   display: grid;
@@ -200,7 +200,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   border-radius: 999px;
   background: var(--lp-glass);
   backdrop-filter: blur(10px);
-  color: #dbe6ff;
+  color: #dcedef;
   font-size: 13.5px;
   font-weight: 600;
 }
@@ -247,7 +247,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   display: block;
   max-width: 560px;
   margin: 0;
-  color: rgba(226, 234, 255, 0.8);
+  color: rgba(233, 236, 239, 0.8);
   font-size: clamp(16px, 1.4vw, 18.5px);
   line-height: 1.6;
 }
@@ -306,7 +306,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   margin: 30px 0 0;
   padding: 0;
   list-style: none;
-  color: rgba(226, 234, 255, 0.72);
+  color: rgba(233, 236, 239, 0.72);
   font-size: 14px;
 }
 .hero__perks li {
@@ -329,7 +329,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   padding: 22px;
   border: 1px solid var(--lp-glass-border);
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(20, 32, 66, 0.72), rgba(8, 14, 32, 0.62));
+  background: linear-gradient(160deg, rgba(30, 34, 40, 0.72), rgba(16, 18, 22, 0.62));
   backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
 }
@@ -347,7 +347,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   font-weight: 700;
 }
 .live__id {
-  color: rgba(226, 234, 255, 0.55);
+  color: rgba(233, 236, 239, 0.55);
   font: 600 12.5px var(--font-sans);
   letter-spacing: 0.04em;
 }
@@ -360,7 +360,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
 }
 .live__route small {
   display: block;
-  color: rgba(226, 234, 255, 0.55);
+  color: rgba(233, 236, 239, 0.55);
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -384,7 +384,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   inset: 0 auto 0 0;
   width: 64%;
   border-radius: 4px;
-  background: linear-gradient(90deg, #5b8cff, var(--lp-amber));
+  background: linear-gradient(90deg, #5bc0cf, var(--lp-amber));
   animation: grow 2.4s var(--lp-ease) 1s both;
 }
 .live__truck {
@@ -424,7 +424,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   background: rgba(255, 255, 255, 0.06);
 }
 .live__facts dt {
-  color: rgba(226, 234, 255, 0.55);
+  color: rgba(233, 236, 239, 0.55);
   font-size: 12px;
 }
 .live__facts dd {
@@ -439,7 +439,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   padding: 0;
   list-style: none;
   font-size: 11.5px;
-  color: rgba(226, 234, 255, 0.5);
+  color: rgba(233, 236, 239, 0.5);
 }
 .live__steps li {
   display: flex;
@@ -452,7 +452,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   background: rgba(255, 255, 255, 0.14);
 }
 .live__steps .done {
-  color: rgba(226, 234, 255, 0.85);
+  color: rgba(233, 236, 239, 0.85);
 }
 .live__steps .done i {
   background: #34d399;
@@ -488,7 +488,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   padding: 12px 16px;
   border: 1px solid var(--lp-glass-border);
   border-radius: 16px;
-  background: rgba(10, 18, 40, 0.7);
+  background: rgba(20, 22, 27, 0.7);
   backdrop-filter: blur(14px);
 }
 .toast i {
@@ -502,7 +502,7 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
   --tone: var(--lp-amber);
 }
 .toast--blue {
-  --tone: #3a6ff8;
+  --tone: #0f6575;
 }
 .toast--green {
   --tone: #16a34a;
@@ -517,14 +517,14 @@ const { index: toast } = useCycle(TOASTS.length, 3400)
 }
 .toast small {
   overflow: hidden;
-  color: rgba(226, 234, 255, 0.65);
+  color: rgba(233, 236, 239, 0.65);
   font-size: 12.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .toast time {
   align-self: start;
-  color: rgba(226, 234, 255, 0.45);
+  color: rgba(233, 236, 239, 0.45);
   font-size: 11.5px;
 }
 .toast-enter-active,

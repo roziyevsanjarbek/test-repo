@@ -24,7 +24,6 @@ class IndexVehicleRentalRequest extends FormRequest
             'driver_id' => [
                 'nullable',
                 'integer',
-                'exists:drivers,id',
             ],
 
             'status' => [
@@ -52,7 +51,6 @@ class IndexVehicleRentalRequest extends FormRequest
             'vehicle_id.exists' => 'vehicle_rental.validation.vehicle_id_exists',
 
             'driver_id.integer' => 'vehicle_rental.validation.driver_id_integer',
-            'driver_id.exists' => 'vehicle_rental.validation.driver_id_exists',
 
             'status.in' => 'vehicle_rental.validation.status_invalid',
 

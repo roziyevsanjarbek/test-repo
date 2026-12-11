@@ -68,6 +68,8 @@ export default {
       "role_permissions": "Rol ruxsatlari",
       "permission": "Ruxsatlar",
       "driver": "Haydovchilar",
+      "driver_pinfl": "Haydovchi PINFL",
+      "driver_location": "Haydovchilar joylashuvi",
       "driver-verify": "Haydovchi verifikatsiyasi",
       "carrier": "Tashuvchilar",
       "carrier-package": "Tashuvchi paketlari",

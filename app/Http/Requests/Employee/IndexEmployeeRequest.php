@@ -24,7 +24,6 @@ class IndexEmployeeRequest extends FormRequest
             'driver_id' => [
                 'nullable',
                 'integer',
-                'exists:drivers,id',
             ],
 
             'vacancy_id' => [

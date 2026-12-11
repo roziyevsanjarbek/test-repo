@@ -14,7 +14,8 @@ class AssignDriverRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'driver_id' => ['required', 'integer', 'exists:drivers,id'],
+            // Drivers live in IziDriver; the action checks the driver is this carrier's active employee.
+            'driver_id' => ['required', 'integer'],
             'vehicle_id' => ['nullable', 'integer', 'exists:vehicles,id'],
         ];
     }

@@ -70,6 +70,7 @@ export default {
     "on_map": "On map",
     "pending_docs": "{n} pending",
     "search": {
+      "drivers_pinfl": "Name, phone, plate, ID or PINFL",
       "drivers": "Name, phone, plate or ID",
       "carriers": "Company, TIN, email or city"
     },
@@ -95,7 +96,238 @@ export default {
       "locations": "Branches",
       "contacts": "Contacts"
     },
+    "modal": {
+      "prev": "Previous (←)",
+      "next": "Next (→)",
+      "keys": "through the queue",
+      "open_profile": "Full profile",
+      "approve_next": "Approve and next →",
+      "app_data": "What they entered in the app",
+      "app_data_hint": "Check it against the document"
+    },
+    "pinfl": {
+      "title": "PINFL",
+      "column": "PINFL",
+      "statuses": {
+        "ocr_found": "Needs review",
+        "ocr_failed": "Not read",
+        "duplicate": "Duplicate",
+        "confirmed": "Confirmed",
+        "none": "Not set"
+      },
+      "sources": {
+        "ocr": "Read off the passport (OCR)",
+        "admin": "Typed in by an admin"
+      },
+      "confidence": {
+        "high": "high confidence",
+        "medium": "medium confidence",
+        "low": "low confidence"
+      },
+      "masked_hint": "Seeing the whole number needs the “Driver PINFL — View” permission",
+      "check_digit": "The check digit does not match — compare it with the passport",
+      "duplicate": "Another driver already has this PINFL:",
+      "confirmed_at": "Confirmed: {date}",
+      "open_passport": "Show passport",
+      "confirm": "Confirm",
+      "enter": "Enter",
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "placeholder": "14 digits",
+      "empty": "No PINFL yet. Type it in from the passport.",
+      "empty_readonly": "No PINFL yet.",
+      "ocr_failed_hint": "The PINFL could not be read off the passport — type it in.",
+      "review_hint": "Compare it with the passport and confirm.",
+      "saved": "PINFL saved and confirmed",
+      "confirmed": "PINFL confirmed"
+    },
+    "scan": {
+      "title": "Passport scanner",
+      "open": "Scan passport",
+      "button": "Scan",
+      "rescan": "Scan again",
+      "scanning": "Reading the passport…",
+      "scanning_hint": "OCR usually takes 5–15 seconds",
+      "not_found": "No MRZ (the 2 bottom lines) was found on the passport. A sharper, complete picture is needed.",
+      "as_read": "Read from the passport's MRZ (the bottom lines) — compare with the picture.",
+      "meta": "{format} · {seconds} s · {ok}/{total} checks passed",
+      "rotated": "read turned {deg}°",
+      "fields": {
+        "surname": "Surname",
+        "given_names": "Given names",
+        "document_type": "Document type",
+        "document_number": "Passport number",
+        "issuing_country": "Issued by",
+        "nationality": "Nationality",
+        "birth_date": "Date of birth",
+        "sex": "Sex",
+        "expiry_date": "Valid until",
+        "personal_number": "PINFL"
+      },
+      "sexes": {
+        "M": "Male",
+        "F": "Female"
+      },
+      "expired": "Expired",
+      "valid": "Valid",
+      "checks_title": "Check digits",
+      "checks": {
+        "document_number": "Passport number",
+        "birth_date": "Date of birth",
+        "expiry_date": "Expiry",
+        "personal_number": "Personal number",
+        "composite": "Composite",
+        "pinfl_birth_date": "PINFL ↔ date of birth",
+        "pinfl_sex": "PINFL ↔ sex",
+        "pinfl_check_digit": "PINFL last digit"
+      },
+      "app_fio": "Name in the app",
+      "matches": "Same as the driver's PINFL",
+      "differs": "Differs from the driver's PINFL",
+      "none": "The driver has no PINFL yet",
+      "apply": "Save and confirm the PINFL",
+      "confirm_existing": "Confirm the PINFL",
+      "masked_apply": "Saving needs the permission to see the whole PINFL",
+      "mrz": "MRZ lines",
+      "pinfl_title": "PINFL"
+    },
+    "sheet": {
+      "sections": {
+        "overview": "Overview",
+        "documents": "Documents",
+        "pinfl": "PINFL",
+        "location": "Location",
+        "drivers": "Drivers",
+        "access": "Package and pages",
+        "employments": "Companies",
+        "trips": "Trips",
+        "applications": "Applications",
+        "history": "History",
+        "vehicles": "Trucks"
+      },
+      "approved": "approved",
+      "pending_n": "{n} awaiting review",
+      "reviews_n": "{n} ratings",
+      "location_known": "last known position",
+      "updated": "Updated",
+      "coordinates": "Coordinates",
+      "on_live_map": "On the live map",
+      "empty": {
+        "employments": "The driver has not worked for any company yet.",
+        "trips": "No trips yet.",
+        "applications": "No applications yet.",
+        "history": "Nothing has happened yet.",
+        "employees": "The company has no drivers yet.",
+        "vehicles": "No trucks added yet."
+      },
+      "length": {
+        "less_month": "under a month",
+        "years": "{n} yr",
+        "months": "{n} mo"
+      },
+      "until_now": "present",
+      "employment_statuses": {
+        "active": "Working",
+        "paused": "Paused",
+        "ended": "Ended",
+        "terminated": "Terminated"
+      },
+      "employment_types": {
+        "full_time": "Full time",
+        "part_time": "Part time",
+        "contract": "Contract",
+        "temporary": "Temporary"
+      },
+      "termination_types": {
+        "resigned": "Resigned",
+        "fired": "Dismissed",
+        "contract_expired": "Contract expired",
+        "mutual_agreement": "Mutual agreement",
+        "other": "Other reason"
+      },
+      "trip_statuses": {
+        "assigned": "Assigned",
+        "accepted": "Accepted",
+        "started": "On the road",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "trip": {
+        "cargo": "Cargo",
+        "loading": "Loading",
+        "pay": "Pay"
+      },
+      "application_kinds": {
+        "vacancy": "Vacancy",
+        "trip": "Trip"
+      },
+      "application_statuses": {
+        "pending": "New",
+        "screening": "Screening",
+        "interview": "Interview",
+        "documents": "Documents",
+        "trial": "Trial",
+        "offer": "Offer",
+        "hired": "Hired",
+        "rejected": "Rejected",
+        "withdrawn": "Withdrawn",
+        "reserve": "Reserve",
+        "accepted": "Accepted"
+      },
+      "history": {
+        "registered": "Signed up",
+        "document_uploaded": "{document} uploaded",
+        "document_approved": "{document} approved",
+        "document_rejected": "{document} rejected",
+        "pinfl_confirmed": "PINFL confirmed",
+        "employment_started": "Started working at {carrier}",
+        "employment_ended": "Left {carrier}",
+        "application_step": "Application «{title}»: {status}",
+        "trip_assigned": "Trip assigned: {title}",
+        "trip_completed": "Trip completed: {title}",
+        "trip_cancelled": "Trip cancelled: {title}",
+        "by": "by {name}"
+      },
+      "employees": {
+        "working": "Working",
+        "gone": "Left"
+      },
+      "vehicles": {
+        "driven": "With a driver",
+        "free": "Free",
+        "no_driver": "No driver assigned",
+        "in_fleet": "in the fleet"
+      },
+      "vehicle_statuses": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "repair": "In repair",
+        "sold": "Sold"
+      },
+      "carrier_history": {
+        "registered": "Signed up",
+        "approved": "Approved",
+        "access_changed": "Pages changed",
+        "package_set": "Package «{package}» given",
+        "employee_hired": "{driver} hired",
+        "employee_left": "{driver} left",
+        "vehicle_added": "Truck added: {plate}"
+      }
+    },
+    "page": {
+      "vehicle": "Vehicle",
+      "offline": "Offline",
+      "now": "Now",
+      "doc_state": "Documents status",
+      "vehicles": "Vehicles",
+      "employees": "Employees",
+      "verified": "Verified"
+    },
     "fields": {
+      "fio": "Full name",
+      "registered_at": "Registered",
+      "company": "Company",
       "phone": "Phone",
       "plate": "Plate number",
       "rating": "Rating",
@@ -172,7 +404,52 @@ export default {
       "load_failed": "Couldn't load Google Maps. Check the key and its restrictions.",
       "fit_all": "Show everyone",
       "seen": "Last location",
-      "open_card": "Open card"
+      "open_card": "Open card",
+      "live": {
+        "title": "Live map",
+        "subtitle": "Trucks that reported a position in the last 7 days",
+        "updated": "updated {time}",
+        "online": "online",
+        "today": "active today",
+        "total": "total",
+        "fullscreen": "Full screen",
+        "exit_fullscreen": "Exit",
+        "open_map": "Open map",
+        "profile": "Open profile",
+        "empty": "No truck reported a position in the last 7 days",
+        "failed": "Couldn't load positions, retrying shortly"
+      }
+    },
+    "route": {
+      "title": "Day route",
+      "open": "Route",
+      "pick_driver": "Another driver: name, plate or phone",
+      "weekdays": "Mo,Tu,We,Th,Fr,Sa,Su",
+      "prev_month": "Previous month",
+      "next_month": "Next month",
+      "prev_day": "Previous day",
+      "next_day": "Next day",
+      "today": "today",
+      "legend_days": "Dot — positions that day",
+      "points_n": "{n} points",
+      "distance": "Distance",
+      "km": "{n} km",
+      "active": "First – last signal",
+      "stops": "Stops",
+      "points": "Points",
+      "stops_title": "Stops",
+      "no_stops": "No stop longer than 15 minutes this day",
+      "empty_title": "No data for this day",
+      "empty_text": "The driver sent no positions this day. Pick a day marked with a dot.",
+      "go_nearest": "Go to {date}",
+      "start": "Start",
+      "end": "Last point",
+      "stop": "Stop",
+      "play": "Play",
+      "pause": "Pause",
+      "speed": "Speed",
+      "min": "{m} min",
+      "h_min": "{h} h {m} min"
     }
   },
   "carrier_packages": {
@@ -213,6 +490,16 @@ export default {
       "description_max": "At most 255 characters",
       "unknown_feature": "Unknown page",
       "package_missing": "No such package"
+    }
+  },
+  "response": {
+    "driver": {
+      "pinfl": {
+        "invalid": "Invalid PINFL: 14 digits with a real birth date",
+        "taken": "Another driver already has this PINFL",
+        "nothing_to_confirm": "There is no PINFL to confirm",
+        "scan_failed": "The passport could not be read (OCR error). The file may be damaged."
+      }
     }
   }
 }

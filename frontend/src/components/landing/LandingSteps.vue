@@ -131,10 +131,10 @@ const reached = (i: number) => progress.value >= i / (STEPS.length - 1) - 0.001
 }
 .step--on .step__dot {
   border-color: transparent;
-  background: linear-gradient(160deg, #5b8cff, #2557e6);
+  background: linear-gradient(160deg, #5bc0cf, #0f6575);
   color: #fff;
   transform: scale(1.08);
-  box-shadow: 0 16px 36px -12px rgba(58, 111, 248, 0.75);
+  box-shadow: 0 16px 36px -12px rgba(43, 142, 157, 0.75);
 }
 .step__num {
   margin-top: 22px;

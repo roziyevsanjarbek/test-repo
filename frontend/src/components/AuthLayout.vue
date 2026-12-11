@@ -5,11 +5,15 @@ import BrandPanel from '@/components/BrandPanel.vue'
 import { BRAND_PHOTOS } from '@/components/brandPhotos'
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import { useBrandTheme } from '@/composables/useBrandTheme'
 import type { Role } from '@/types/auth'
 import { HAS_LANDING } from '@/router/registry'
 
 const props = defineProps<{ role: Role; wide?: boolean }>()
 const photo = BRAND_PHOTOS[props.role]
+
+// Sign-in and registration wear the app's colours (styles/brand-theme.css).
+useBrandTheme()
 </script>
 
 <template>
@@ -209,7 +213,7 @@ const photo = BRAND_PHOTOS[props.role]
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, rgba(7, 13, 31, 0.1), rgba(7, 13, 31, 0.88));
+    background: linear-gradient(180deg, rgba(14, 16, 19, 0.1), rgba(14, 16, 19, 0.88));
   }
   .auth__banner-text {
     display: flex;

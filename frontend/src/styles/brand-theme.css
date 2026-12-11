@@ -1,0 +1,259 @@
+/* ------------------------------------------------------------------
+   Brand theme — the app's colours: petrol as the primary, signal amber
+   for what must catch the eye, ink for text and the sidebar, a warm
+   off-white ground. Geist for type.
+
+   The admin panel, the landing page and the sign-in pages put
+   `theme-brand` on <html> while they are mounted (useBrandTheme), so
+   teleported dialogs, drawers and dropdowns are themed too; the carrier
+   panels keep their own tokens. Components that used to hard-code the
+   old blue read `--brand-solid` / `--brand-gradient` with that blue as
+   the fallback, so only this theme changes them.
+------------------------------------------------------------------- */
+
+/* ---------- light ---------- */
+html.theme-brand {
+  --font-sans: 'Geist Variable', Geist, 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --brand-50: #e6f2f4;
+  --brand-100: #cde6ea;
+  --brand-400: #5bc0cf;
+  --brand-500: #0f6575;
+  --brand-600: #0b5563;
+  --brand-700: #0b4a55;
+  --accent: #f5a524;
+  --accent-text: #0f6575;
+  --brand-solid: #0f6575;
+  --brand-gradient: #0f6575;
+
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-muted: #f1f0ec;
+  --text: #16181d;
+  --text-muted: #5f5f66;
+  --text-soft: #85858c;
+  --border: #e7e5df;
+  --border-strong: #d8d6cf;
+  --ring: rgba(15, 101, 117, 0.18);
+  --shadow-sm: 0 1px 2px rgba(22, 24, 29, 0.05);
+  --shadow-md: 0 10px 28px -12px rgba(22, 24, 29, 0.16), 0 2px 6px rgba(22, 24, 29, 0.04);
+  --shadow-lg: 0 24px 48px -16px rgba(22, 24, 29, 0.22);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --side-bg: #16181d;
+  --side-border: transparent;
+  --side-fg: rgba(255, 255, 255, 0.76);
+  --side-fg-hover: #ffffff;
+  --side-hover-bg: rgba(255, 255, 255, 0.06);
+  --side-muted: rgba(255, 255, 255, 0.52);
+  --side-divider: rgba(255, 255, 255, 0.08);
+  --side-active-bg: #0f6575;
+  --side-active-fg: #ffffff;
+  --side-active-icon: #ffffff;
+  --side-active-bar: transparent;
+  --side-badge-bg: #f5a524;
+  --side-badge-fg: #16181d;
+  --top-bg: color-mix(in srgb, var(--bg) 86%, transparent);
+  --avatar-bg: #0f6575;
+
+  /* Element Plus: petrol, mixed toward white in Element's own steps */
+  --el-color-primary: #0f6575;
+  --el-color-primary-light-3: #57939e;
+  --el-color-primary-light-5: #87b2ba;
+  --el-color-primary-light-7: #b7d1d6;
+  --el-color-primary-light-8: #cfe0e3;
+  --el-color-primary-light-9: #e7f0f1;
+  --el-color-primary-dark-2: #0c515e;
+  --el-color-warning: #e0951b;
+  --el-color-warning-light-9: #fef3dc;
+  --el-color-success: #12a160;
+  --el-color-danger: #d92d20;
+  --el-border-color: var(--border-strong);
+  --el-border-color-light: var(--border);
+  --el-border-color-lighter: var(--border);
+  --el-border-color-hover: #c2bfb6;
+  --el-fill-color-light: var(--surface-muted);
+  --el-fill-color-lighter: #f7f6f3;
+  --el-text-color-secondary: var(--text-muted);
+}
+
+/* ---------- dark: petrol light leads, the ground goes to ink ---------- */
+html.theme-brand.dark {
+  --brand-50: rgba(91, 192, 207, 0.14);
+  --brand-100: rgba(91, 192, 207, 0.24);
+  --brand-500: #5bc0cf;
+  --brand-600: #7ccdd9;
+  --brand-700: #7ccdd9;
+  --accent-text: #5bc0cf;
+  --brand-solid: #5bc0cf;
+  --brand-gradient: #2b8e9d;
+
+  --bg: #101215;
+  --surface: #16181d;
+  --surface-muted: #1d2026;
+  --text: #eceded;
+  --text-muted: #a3a6ad;
+  --text-soft: #767a82;
+  --border: #262a31;
+  --border-strong: #323741;
+  --ring: rgba(91, 192, 207, 0.26);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+
+  --side-bg: #0c0e11;
+  --side-active-bg: rgba(91, 192, 207, 0.16);
+  --side-active-fg: #5bc0cf;
+  --side-active-icon: #5bc0cf;
+  --avatar-bg: #2b8e9d;
+
+  --el-color-primary: #5bc0cf;
+  --el-color-primary-light-3: #47909b;
+  --el-color-primary-light-5: #387079;
+  --el-color-primary-light-7: #285057;
+  --el-color-primary-light-8: #213f45;
+  --el-color-primary-light-9: rgba(91, 192, 207, 0.12);
+  --el-color-primary-dark-2: #7ccdd9;
+  --el-color-warning-light-8: rgba(245, 165, 36, 0.22);
+  --el-color-warning-light-9: rgba(245, 165, 36, 0.12);
+  --el-border-color: var(--border-strong);
+  --el-border-color-light: var(--border);
+  --el-border-color-lighter: var(--border);
+  --el-border-color-hover: #454b57;
+  --el-fill-color-light: var(--surface-muted);
+  --el-fill-color-lighter: #1a1d22;
+  --el-text-color-secondary: var(--text-muted);
+}
+
+/* ---------- base ---------- */
+html.theme-brand body {
+  font-family: var(--font-sans);
+  font-feature-settings: normal;
+  letter-spacing: -0.003em;
+}
+html.theme-brand .shell h1,
+html.theme-brand .shell h2,
+html.theme-brand .shell h3,
+html.theme-brand .shell h4 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+html.theme-brand a:hover {
+  color: var(--brand-700);
+}
+html.theme-brand.dark a:hover {
+  color: var(--brand-600);
+}
+
+/* ---------- sidebar (PanelShell) ---------- */
+html.theme-brand .side .side__nav {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+html.theme-brand .side .group__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+html.theme-brand .side .item {
+  border-radius: 10px;
+  font-weight: 500;
+}
+html.theme-brand .side .item--active {
+  font-weight: 600;
+}
+html.theme-brand .side .item--active::before {
+  display: none;
+}
+html.theme-brand .side .item__badge {
+  font-weight: 700;
+}
+html.theme-brand .top {
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Element Plus ---------- */
+html.theme-brand .el-button--primary:not(.is-text):not(.is-link):not(.is-plain) {
+  background: var(--el-color-primary);
+  box-shadow: none;
+}
+html.theme-brand .el-button--primary:not(.is-text):not(.is-link):not(.is-plain):hover,
+html.theme-brand .el-button--primary:not(.is-text):not(.is-link):not(.is-plain):focus-visible {
+  background: var(--brand-600);
+}
+html.theme-brand.dark .el-button--primary:not(.is-text):not(.is-link):not(.is-plain) {
+  color: #0b2a30;
+}
+html.theme-brand .el-button {
+  border-radius: 10px;
+}
+html.theme-brand .el-dialog,
+html.theme-brand .el-message-box {
+  border-radius: 18px;
+}
+html.theme-brand .el-drawer {
+  border-radius: 18px 0 0 18px;
+}
+html.theme-brand .el-table {
+  --el-table-header-bg-color: var(--surface-muted);
+  --el-table-header-text-color: var(--text-muted);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--brand-50) 60%, transparent);
+  --el-table-border-color: var(--border);
+}
+html.theme-brand .el-table th.el-table__cell {
+  font-weight: 500;
+  font-size: 12.5px;
+}
+html.theme-brand .el-tabs__item.is-active,
+html.theme-brand .el-tabs__item:hover {
+  color: var(--accent-text);
+}
+html.theme-brand .el-tabs__active-bar {
+  background-color: var(--accent-text);
+}
+html.theme-brand .el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--el-color-primary);
+}
+html.theme-brand.dark .el-pagination.is-background .el-pager li.is-active {
+  color: #0b2a30;
+}
+html.theme-brand .el-segmented {
+  --el-segmented-item-selected-bg-color: var(--text);
+  --el-segmented-item-selected-color: var(--surface);
+  border-radius: 12px;
+}
+html.theme-brand .el-tag {
+  border-radius: 8px;
+  font-weight: 600;
+}
+html.theme-brand .el-tag--warning {
+  --el-tag-text-color: #7a4b00;
+  --el-tag-bg-color: #fef3dc;
+  --el-tag-border-color: #fbe0a6;
+}
+html.theme-brand.dark .el-tag--warning {
+  --el-tag-text-color: #f9c96b;
+  --el-tag-bg-color: rgba(245, 165, 36, 0.16);
+  --el-tag-border-color: rgba(245, 165, 36, 0.3);
+}
+
+/* ---------- dashboard charts: petrol, amber, petrol light ---------- */
+html.theme-brand .ad {
+  --ad-c1: #0f6575;
+  --ad-c2: #e0951b;
+  --ad-c3: #5bc0cf;
+  --ad-track: #ebe9e3;
+}
+html.theme-brand.dark .ad {
+  --ad-c1: #5bc0cf;
+  --ad-c2: #f5a524;
+  --ad-c3: #2b8e9d;
+  --ad-track: #262a31;
+}

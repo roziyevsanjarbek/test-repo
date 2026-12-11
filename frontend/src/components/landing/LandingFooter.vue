@@ -46,10 +46,10 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
       </div>
     </div>
 
-    <div class="foot__word" aria-hidden="true">IziDriver</div>
+    <div class="foot__word" aria-hidden="true">IziCarrier</div>
 
     <div class="foot__bar lp-container">
-      <span>© {{ new Date().getFullYear() }} IziDriver · {{ $t('brand.region') }}</span>
+      <span>© {{ new Date().getFullYear() }} IziCarrier · {{ $t('brand.region') }}</span>
       <button type="button" class="foot__top" :aria-label="$t('landing.footer.top')" @click="toTop">
         <el-icon><Top /></el-icon>
       </button>
@@ -62,7 +62,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
   position: relative;
   margin-top: 140px;
   overflow: hidden;
-  color: rgba(226, 234, 255, 0.7);
+  color: rgba(233, 236, 239, 0.7);
   background: var(--lp-ink);
 }
 .foot::before {
@@ -72,7 +72,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(91, 140, 255, 0.7), rgba(245, 165, 36, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(91, 192, 207, 0.7), rgba(245, 165, 36, 0.7), transparent);
 }
 .foot__inner {
   display: grid;
@@ -106,7 +106,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 .foot__col a {
   align-self: flex-start;
-  color: rgba(226, 234, 255, 0.7);
+  color: rgba(233, 236, 239, 0.7);
   background: linear-gradient(var(--lp-amber), var(--lp-amber)) 0 100% / 0 1.5px no-repeat;
   transition:
     color 0.2s ease,
@@ -129,7 +129,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
   letter-spacing: -0.06em;
   text-align: center;
   white-space: nowrap;
-  background: linear-gradient(180deg, rgba(91, 140, 255, 0.28), rgba(91, 140, 255, 0));
+  background: linear-gradient(180deg, rgba(91, 192, 207, 0.28), rgba(91, 192, 207, 0));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

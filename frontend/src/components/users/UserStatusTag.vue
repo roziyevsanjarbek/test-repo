@@ -41,7 +41,7 @@ defineProps<{ kind: 'driver' | 'account'; status: DriverStatus | AccountStatus; 
   --c: #d97706;
 }
 .tag--driver-pending {
-  --c: #3a6ff8;
+  --c: var(--brand-solid, #3a6ff8);
 }
 .tag--driver-incomplete {
   --c: #7c3aed;

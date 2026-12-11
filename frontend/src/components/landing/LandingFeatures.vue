@@ -507,7 +507,7 @@ const wave = [40, 70, 55, 90, 65, 100, 45, 80, 60, 95, 50, 75, 35, 85, 60, 70, 4
 }
 .fpin:nth-child(3n) {
   background: var(--el-color-primary);
-  box-shadow: 0 4px 10px -2px rgba(58, 111, 248, 0.7);
+  box-shadow: 0 4px 10px -2px rgba(43, 142, 157, 0.7);
 }
 @keyframes drop {
   from {
@@ -656,7 +656,7 @@ const wave = [40, 70, 55, 90, 65, 100, 45, 80, 60, 95, 50, 75, 35, 85, 60, 70, 4
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #5b8cff, #2557e6);
+  background: linear-gradient(160deg, #5bc0cf, #0f6575);
 }
 /* One candidate walks the whole pipeline: applied → interview → check → hired. */
 .cand--moving {

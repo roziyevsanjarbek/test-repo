@@ -68,6 +68,8 @@ export default {
       "role_permissions": "Role permissions",
       "permission": "Permissions",
       "driver": "Drivers",
+      "driver_pinfl": "Driver PINFL",
+      "driver_location": "Driver locations",
       "driver-verify": "Driver verification",
       "carrier": "Carriers",
       "carrier-package": "Carrier packages",

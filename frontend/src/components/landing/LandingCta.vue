@@ -61,8 +61,8 @@ import { vReveal } from './motion'
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, rgba(7, 13, 31, 0.92) 0%, rgba(7, 13, 31, 0.7) 45%, rgba(7, 13, 31, 0.15) 100%),
-    linear-gradient(0deg, rgba(37, 87, 230, 0.35), transparent 60%);
+    linear-gradient(90deg, rgba(14, 16, 19, 0.92) 0%, rgba(14, 16, 19, 0.7) 45%, rgba(14, 16, 19, 0.15) 100%),
+    linear-gradient(0deg, rgba(15, 101, 117, 0.35), transparent 60%);
 }
 /* A soft beam crossing the card every few seconds. */
 .cta__sweep {
@@ -97,7 +97,7 @@ import { vReveal } from './motion'
 }
 .cta p {
   margin: 18px 0 0;
-  color: rgba(226, 234, 255, 0.8);
+  color: rgba(233, 236, 239, 0.8);
   font-size: 17.5px;
   line-height: 1.6;
 }

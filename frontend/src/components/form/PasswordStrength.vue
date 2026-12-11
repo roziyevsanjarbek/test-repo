@@ -66,7 +66,7 @@ const level = computed(() => LEVELS[score.value])
   color: #d97706;
 }
 .strength--good .on {
-  background: #3a6ff8;
+  background: var(--brand-solid, #3a6ff8);
 }
 .strength--good .text {
   color: var(--el-color-primary);

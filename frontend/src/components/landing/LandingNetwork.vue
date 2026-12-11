@@ -41,7 +41,7 @@ const COUNTRIES = ['UZ', 'KZ', 'RU', 'KG', 'TJ', 'TM', 'BY', 'TR', 'CN', 'LT']
   overflow: hidden;
   border-radius: 32px;
   color: #fff;
-  background: linear-gradient(160deg, #0f1d46 0%, var(--lp-ink) 70%);
+  background: linear-gradient(160deg, #1d2026 0%, var(--lp-ink) 70%);
   isolation: isolate;
 }
 .net__glow {
@@ -49,7 +49,7 @@ const COUNTRIES = ['UZ', 'KZ', 'RU', 'KG', 'TJ', 'TM', 'BY', 'TR', 'CN', 'LT']
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(45% 60% at 75% 45%, rgba(58, 111, 248, 0.35), transparent 70%),
+    radial-gradient(45% 60% at 75% 45%, rgba(43, 142, 157, 0.35), transparent 70%),
     radial-gradient(25% 35% at 62% 70%, rgba(245, 165, 36, 0.18), transparent 70%);
   animation: glow 8s ease-in-out infinite alternate;
 }
@@ -59,14 +59,14 @@ const COUNTRIES = ['UZ', 'KZ', 'RU', 'KG', 'TJ', 'TM', 'BY', 'TR', 'CN', 'LT']
   }
 }
 .net__eyebrow {
-  color: #8fb0ff;
+  color: #8fd3dd;
 }
 .net .lp-h2 {
   color: #fff;
 }
 .net__text p {
   margin: 16px 0 0;
-  color: rgba(226, 234, 255, 0.72);
+  color: rgba(233, 236, 239, 0.72);
   font-size: 16.5px;
   line-height: 1.6;
 }
@@ -111,8 +111,8 @@ const COUNTRIES = ['UZ', 'KZ', 'RU', 'KG', 'TJ', 'TM', 'BY', 'TR', 'CN', 'LT']
   height: 22px;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(91, 140, 255, 0.25);
-  color: #c3d3fd;
+  background: rgba(91, 192, 207, 0.25);
+  color: #a6dde5;
   font-size: 11px;
   letter-spacing: 0.04em;
 }

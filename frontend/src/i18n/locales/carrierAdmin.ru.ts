@@ -14,6 +14,7 @@ export default {
       cannot_block_self: 'Нельзя заблокировать себя',
       super_admin_role_fixed: 'Роль суперадмина нельзя менять',
       managed_by_izidriver: 'Это действие выполняется в админ-панели IziDriver',
+      panel_closed: 'Админ-панель IziCarrier закрыта: перевозчиками управляют в админ-панели IziDriver',
       no_recipients: "По этому выбору не найдено ни одного перевозчика",
       reference_in_use: "Значение используется — удалить нельзя, отключите его",
       source_unavailable: "Этот источник не настроен на сервере",

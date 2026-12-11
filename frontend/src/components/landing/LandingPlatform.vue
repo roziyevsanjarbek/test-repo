@@ -208,7 +208,7 @@ const loads = [
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(40% 50% at 85% 20%, rgba(58, 111, 248, 0.28), transparent 70%),
+    radial-gradient(40% 50% at 85% 20%, rgba(43, 142, 157, 0.28), transparent 70%),
     radial-gradient(30% 40% at 10% 90%, rgba(245, 165, 36, 0.12), transparent 70%),
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px;
@@ -230,14 +230,14 @@ const loads = [
   text-align: center;
 }
 .plat__eyebrow {
-  color: #8fb0ff;
+  color: #8fd3dd;
 }
 .plat__head .lp-h2 {
   color: #fff;
 }
 .plat__head p {
   margin: 16px 0 0;
-  color: rgba(226, 234, 255, 0.72);
+  color: rgba(233, 236, 239, 0.72);
   font-size: 17px;
   line-height: 1.6;
 }
@@ -262,7 +262,7 @@ const loads = [
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.03);
-  color: rgba(226, 234, 255, 0.6);
+  color: rgba(233, 236, 239, 0.6);
   text-align: left;
   font: inherit;
   cursor: pointer;
@@ -275,8 +275,8 @@ const loads = [
   color: #fff;
 }
 .tab--on {
-  border-color: rgba(91, 140, 255, 0.45);
-  background: linear-gradient(160deg, rgba(58, 111, 248, 0.18), rgba(58, 111, 248, 0.04));
+  border-color: rgba(91, 192, 207, 0.45);
+  background: linear-gradient(160deg, rgba(43, 142, 157, 0.18), rgba(43, 142, 157, 0.04));
   color: #fff;
 }
 .tab__num {
@@ -296,7 +296,7 @@ const loads = [
 .tab__desc span {
   min-height: 0;
   overflow: hidden;
-  color: rgba(226, 234, 255, 0.7);
+  color: rgba(233, 236, 239, 0.7);
   font-size: 14.5px;
   line-height: 1.55;
 }
@@ -320,7 +320,7 @@ const loads = [
 .tab__bar i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #5b8cff, var(--lp-amber));
+  background: linear-gradient(90deg, #5bc0cf, var(--lp-amber));
   transform-origin: left;
   animation: fill linear both;
 }
@@ -339,11 +339,11 @@ const loads = [
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
-  background: #111827;
+  background: #16181d;
   box-shadow:
     0 60px 120px -40px rgba(0, 0, 0, 0.8),
     0 0 0 1px rgba(0, 0, 0, 0.4),
-    0 0 80px -20px rgba(58, 111, 248, 0.35);
+    0 0 80px -20px rgba(43, 142, 157, 0.35);
   transform-origin: 50% 100%;
   transition: transform 0.2s linear;
 }
@@ -354,7 +354,7 @@ const loads = [
   height: 40px;
   padding: 0 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: #0d1320;
+  background: #121418;
 }
 .frame__bar i {
   width: 11px;
@@ -373,7 +373,7 @@ const loads = [
   padding: 4px 16px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
-  color: rgba(226, 234, 255, 0.5);
+  color: rgba(233, 236, 239, 0.5);
   font-size: 12px;
 }
 .app {
@@ -388,14 +388,14 @@ const loads = [
   gap: 18px;
   padding-top: 16px;
   border-right: 1px solid rgba(255, 255, 255, 0.06);
-  color: rgba(226, 234, 255, 0.4);
+  color: rgba(233, 236, 239, 0.4);
 }
 .app__logo {
   width: 28px;
   height: 28px;
   margin-bottom: 6px;
   border-radius: 9px;
-  background: linear-gradient(160deg, #5b8cff, #2557e6);
+  background: linear-gradient(160deg, #5bc0cf, #0f6575);
 }
 .app__side .el-icon {
   padding: 8px;
@@ -406,8 +406,8 @@ const loads = [
     color 0.4s ease;
 }
 .app__side .on {
-  background: rgba(2, 132, 199, 0.25);
-  color: #22d3ee;
+  background: rgba(15, 101, 117, 0.25);
+  color: #5bc0cf;
 }
 .scr {
   display: flex;
@@ -431,7 +431,7 @@ const loads = [
   transform: translateY(-12px);
 }
 .scr small {
-  color: rgba(226, 234, 255, 0.5);
+  color: rgba(233, 236, 239, 0.5);
   font-size: 12px;
 }
 
@@ -498,7 +498,7 @@ const loads = [
 .bars i {
   flex: 1;
   border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(180deg, #22d3ee, #0284c7);
+  background: linear-gradient(180deg, #5bc0cf, #0f6575);
   transform-origin: bottom;
   animation: grow-y 0.9s var(--lp-ease) both;
   animation-delay: calc(var(--i) * 55ms + 300ms);
@@ -558,7 +558,7 @@ const loads = [
 }
 .donut span {
   margin-top: 8px;
-  color: rgba(226, 234, 255, 0.6);
+  color: rgba(233, 236, 239, 0.6);
   font-size: 12px;
 }
 
@@ -569,16 +569,16 @@ const loads = [
   gap: 10px;
   height: 42px;
   padding: 0 14px;
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  border: 1px solid rgba(91, 192, 207, 0.4);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
-  color: rgba(226, 234, 255, 0.85);
+  color: rgba(233, 236, 239, 0.85);
   font-size: 14px;
 }
 .typing {
   overflow: hidden;
   white-space: nowrap;
-  border-right: 2px solid #22d3ee;
+  border-right: 2px solid #5bc0cf;
   animation:
     type 1.4s steps(24) 0.2s both,
     caret 0.8s step-end infinite;
@@ -656,7 +656,7 @@ const loads = [
   height: 32px;
   overflow: hidden;
   border-radius: 9px;
-  background: #0284c7;
+  background: #0f6575;
   font-size: 12.5px;
   font-weight: 700;
   line-height: 32px;
@@ -703,10 +703,10 @@ const loads = [
 .map {
   width: 100%;
   height: 100%;
-  background: radial-gradient(70% 80% at 60% 50%, rgba(2, 132, 199, 0.16), transparent);
+  background: radial-gradient(70% 80% at 60% 50%, rgba(15, 101, 117, 0.16), transparent);
 }
 .map text {
-  fill: rgba(226, 234, 255, 0.75);
+  fill: rgba(233, 236, 239, 0.75);
   font: 600 10px var(--font-sans);
 }
 .route {
@@ -717,11 +717,11 @@ const loads = [
   stroke-linecap: round;
 }
 .route--done {
-  stroke: #22d3ee;
+  stroke: #5bc0cf;
   stroke-dasharray: 400;
   stroke-dashoffset: 400;
   stroke-width: 3.5;
-  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7));
+  filter: drop-shadow(0 0 6px rgba(91, 192, 207, 0.7));
   animation: draw 2.2s var(--lp-ease) 0.3s forwards;
 }
 @keyframes draw {
@@ -736,10 +736,10 @@ const loads = [
   animation-delay: calc(var(--i) * 0.5s + 0.2s);
 }
 .pin circle:first-child {
-  fill: rgba(34, 211, 238, 0.18);
+  fill: rgba(91, 192, 207, 0.18);
 }
 .pin circle:last-child {
-  fill: #22d3ee;
+  fill: #5bc0cf;
 }
 @keyframes pin {
   from {
@@ -763,7 +763,7 @@ const loads = [
   padding: 12px 16px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  background: rgba(13, 19, 32, 0.85);
+  background: rgba(18, 20, 24, 0.85);
   backdrop-filter: blur(8px);
   animation: pop 0.6s var(--lp-ease) 0.9s both;
 }
@@ -785,7 +785,7 @@ const loads = [
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #5b8cff, #2557e6);
+  background: linear-gradient(160deg, #5bc0cf, #0f6575);
   font: 800 11px var(--font-sans);
   font-style: normal;
 }
@@ -799,7 +799,7 @@ const loads = [
   padding: 12px 16px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-  background: rgba(17, 24, 39, 0.82);
+  background: rgba(22, 24, 29, 0.82);
   backdrop-filter: blur(12px);
   box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.7);
   color: #fff;
@@ -835,7 +835,7 @@ const loads = [
   transition-delay: 1.3s;
 }
 .float--c .el-icon {
-  color: #22d3ee;
+  color: #5bc0cf;
 }
 .stage.is-in .float--a {
   animation: bob 5s ease-in-out 1.5s infinite;

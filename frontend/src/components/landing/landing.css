@@ -1,7 +1,7 @@
 /* Shared bits of the landing page (imported once by LandingView). */
 .lp {
-  --lp-ink: #070d1f;
-  --lp-navy: #0b1430;
+  --lp-ink: #0e1013;
+  --lp-navy: #16181d;
   --lp-amber: #f5a524;
   --lp-glass: rgba(255, 255, 255, 0.07);
   --lp-glass-border: rgba(255, 255, 255, 0.14);

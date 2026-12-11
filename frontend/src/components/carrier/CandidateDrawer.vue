@@ -2,7 +2,8 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
-import { ArrowDown, Check, Close, Phone, WarningFilled } from '@element-plus/icons-vue'
+import { ArrowDown, Calendar, Check, Clock, Document, Phone, Tickets, User, WarningFilled } from '@element-plus/icons-vue'
+import RecordSheet, { type SheetSection } from '@/components/RecordSheet.vue'
 import ChatButton from '@/components/chat/ChatButton.vue'
 import EmploymentHistory from '@/components/carrier/EmploymentHistory.vue'
 import StarRating from '@/components/carrier/StarRating.vue'
@@ -29,8 +30,14 @@ import { age, initials } from '@/utils/carrier'
 
 type Tab = 'profile' | 'documents' | 'interview' | 'offer' | 'history'
 
-const props = defineProps<{ id: number | null; currencies: string[] }>()
-const emit = defineEmits<{ close: []; changed: [application: VacancyApplication] }>()
+/**
+ * An application opened in the wide sheet beside the hiring board: the
+ * candidate, their documents, the interview, the offer and the history, each a
+ * section (?sec= in the URL, kept by the list). The stage stepper and the
+ * next-step buttons stay at the top.
+ */
+const props = defineProps<{ id: number | null; currencies: string[]; section: string }>()
+const emit = defineEmits<{ close: []; changed: [application: VacancyApplication]; 'update:section': [key: string] }>()
 
 const { t, te } = useI18n()
 const auth = useAuthStore()
@@ -41,7 +48,9 @@ const app = ref<VacancyApplication | null>(null)
 const vacancy = ref<Vacancy | null>(null)
 const loading = ref(false)
 const loadError = ref('')
-const tab = ref<Tab>('profile')
+const TABS: Tab[] = ['profile', 'documents', 'interview', 'offer', 'history']
+const tab = computed<Tab>(() => (TABS.includes(props.section as Tab) ? (props.section as Tab) : 'profile'))
+const setTab = (key: Tab) => emit('update:section', key === 'profile' ? 'overview' : key)
 
 async function load(id: number): Promise<void> {
   loading.value = true
@@ -63,7 +72,6 @@ watch(
   () => props.id,
   (id) => {
     if (id === null) return
-    tab.value = 'profile'
     load(id)
   },
   { immediate: true },
@@ -119,7 +127,7 @@ async function move(to: ApplicationStatus): Promise<void> {
     await applicationsApi.move(app.value.id, to)
     ElMessage.success(t('carrier.hiring.moved', { name: driver.value?.fio || '', stage: t(`carrier.application.status.${to}`) }))
     await changed()
-    if (to === 'documents') tab.value = 'documents'
+    if (to === 'documents') setTab('documents')
   } catch (e) {
     const parsed = parseApiError(e)
     ElMessage.error(tr(parsed.message, parsed.params))
@@ -134,7 +142,7 @@ const rejectFor = ref<VacancyApplication | null>(null)
 async function onDialogSaved(nextTab?: Tab): Promise<void> {
   interviewFor.value = offerFor.value = rejectFor.value = null
   await changed()
-  if (nextTab) tab.value = nextTab
+  if (nextTab) setTab(nextTab)
 }
 
 type Action = { key: string; label: string; run: () => void; primary?: boolean; disabled?: boolean }
@@ -173,6 +181,16 @@ const canHireDirectly = computed(() => status.value === 'interview')
 const documents = computed(() => app.value?.documents ?? [])
 const docsApproved = computed(() => documents.value.filter((d) => d.status === 'approved').length)
 const docsToReview = computed(() => documents.value.filter((d) => d.status === 'uploaded').length)
+const TAB_ICONS = { profile: User, documents: Document, interview: Calendar, offer: Tickets, history: Clock }
+const sections = computed<SheetSection[]>(() =>
+  TABS.map((k) => ({
+    key: k,
+    label: t(`carrier.hiring.drawer.tabs.${k}`),
+    icon: TAB_ICONS[k],
+    count: k === 'documents' ? docsToReview.value || documents.value.length || null : null,
+    group: k === 'history' ? 2 : 1,
+  })),
+)
 const notRequested = computed(() => APPLICATION_DOCUMENT_TYPES.filter((type) => !documents.value.some((d) => d.type === type)))
 const toRequest = ref<ApplicationDocumentType[]>([])
 
@@ -294,289 +312,294 @@ function onMore(command: 'reserve' | 'hire'): void {
 </script>
 
 <template>
-  <el-drawer :model-value="open" size="880px" :with-header="false" class="cand-drawer" @close="emit('close')">
-    <div class="drawer">
-      <el-skeleton v-if="loading && !app" :rows="10" animated class="pad" />
-      <el-result v-else-if="loadError" icon="warning" :title="loadError" />
+  <RecordSheet
+    :open="open"
+    :eyebrow="$t('carrier.sheet.kinds.application')"
+    :title="driver ? driver.fio || $t('carrier.application.no_name') : ''"
+    :loading="loading"
+    :error="loadError"
+    :ready="!!(app && driver)"
+    :sections="sections"
+    :section="tab"
+    @update:section="setTab($event as Tab)"
+    @close="emit('close')"
+  >
+    <template #avatar>
+      <span class="avatar">
+        <img v-if="avatarUrl" :src="avatarUrl" alt="" />
+        <template v-else>{{ initials(driver?.fio) }}</template>
+      </span>
+    </template>
 
-      <template v-else-if="app && driver">
-        <!-- header -->
-        <header class="head">
-          <div class="head__row">
-            <span class="avatar">
-              <img v-if="avatarUrl" :src="avatarUrl" alt="" />
-              <template v-else>{{ initials(driver.fio) }}</template>
-            </span>
-            <div class="head__main">
-              <div class="head__line">
-                <h2>{{ driver.fio || $t('carrier.application.no_name') }}</h2>
-                <span class="pill" :class="`pill--${app.status}`"><i />{{ $t(`carrier.application.status.${app.status}`) }}</span>
-                <span v-if="app.is_late" class="pill pill--late">{{ $t('carrier.hiring.late') }}</span>
-                <el-tooltip v-if="match != null" :content="$t('carrier.hiring.match_hint')">
-                  <span class="match" :class="`match--${matchTone}`">{{ $t('carrier.hiring.match', { n: match }) }}</span>
-                </el-tooltip>
-              </div>
-              <div class="head__meta">
-                <StarRating v-if="driver.rating" :value="driver.rating" :count="driver.rating_count" />
-                <a :href="`tel:${driver.phone_number}`" class="phone"><el-icon><Phone /></el-icon>{{ driver.phone_number }}</a>
-              </div>
-              <p class="head__vac">
-                {{ $t('carrier.application.for_vacancy') }}: <b>{{ app.vacancy?.title }}</b> ·
-                {{ $t('carrier.application.applied', { when: formatRelative(app.applied_at || app.created_at) }) }}
-              </p>
-              <div class="facts">
-                <span v-for="l in resume?.license_categories ?? []" :key="l" class="fact fact--lic">{{ l }}</span>
-                <span class="fact"><b>{{ resume?.experience_years != null ? $t('carrier.application.experience', { n: resume.experience_years }) : $t('carrier.application.no_experience') }}</b></span>
-                <span v-if="driverAge" class="fact">{{ $t('carrier.application.years', { n: driverAge }) }}</span>
-                <span v-if="salary" class="fact">{{ $t('carrier.application.wants') }}: <b>{{ salary }}</b></span>
-              </div>
+    <template v-if="app && driver" #meta>
+      <span class="pill" :class="`pill--${app.status}`"><i />{{ $t(`carrier.application.status.${app.status}`) }}</span>
+      <span v-if="app.is_late" class="pill pill--late">{{ $t('carrier.hiring.late') }}</span>
+      <el-tooltip v-if="match != null" :content="$t('carrier.hiring.match_hint')">
+        <span class="match" :class="`match--${matchTone}`">{{ $t('carrier.hiring.match', { n: match }) }}</span>
+      </el-tooltip>
+      <StarRating v-if="driver.rating" :value="driver.rating" :count="driver.rating_count" />
+      <a :href="`tel:${driver.phone_number}`" class="phone"><el-icon><Phone /></el-icon>{{ driver.phone_number }}</a>
+      <span>
+        {{ $t('carrier.application.for_vacancy') }}: <b>{{ app.vacancy?.title }}</b> ·
+        {{ $t('carrier.application.applied', { when: formatRelative(app.applied_at || app.created_at) }) }}
+      </span>
+    </template>
+
+    <template v-if="app && driver" #actions>
+      <el-button
+        v-for="a in actions"
+        :key="a.key"
+        :type="a.primary ? 'primary' : 'default'"
+        :disabled="a.disabled"
+        :loading="busy === a.key"
+        @click="a.run()"
+      >
+        {{ a.label }}<template v-if="a.primary && !a.disabled"> →</template>
+      </el-button>
+      <router-link v-if="app.status === 'hired'" :to="{ name: 'carrier-employees' }" class="el-button el-button--primary is-plain link-btn">
+        {{ $t('carrier.hiring.drawer.actions.employees') }}
+      </router-link>
+      <el-button v-if="!isFinal" class="danger-soft" @click="rejectFor = app">{{ $t('carrier.application.actions.reject') }}</el-button>
+      <el-dropdown v-if="canReserve || canHireDirectly" trigger="click" @command="onMore">
+        <el-button>{{ $t('carrier.hiring.drawer.actions.more') }}<el-icon class="el-icon--right"><ArrowDown /></el-icon></el-button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item v-if="canReserve" command="reserve">{{ $t('carrier.hiring.drawer.actions.to_reserve') }}</el-dropdown-item>
+            <el-dropdown-item v-if="canHireDirectly" command="hire">{{ $t('carrier.hiring.drawer.actions.hire_direct') }}</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+      <ChatButton type="driver" :id="driver.id" size="default" />
+      <a :href="`tel:${driver.phone_number}`" class="call"><el-icon><Phone /></el-icon>{{ $t('carrier.application.actions.call') }}</a>
+    </template>
+
+    <!-- above every section: warnings, the stage stepper, a closed application's outcome -->
+    <template v-if="app && driver" #alerts>
+      <div v-for="w in app.warnings ?? []" :key="w.code" class="warning">
+        <el-icon><WarningFilled /></el-icon>
+        <span>{{ $t('carrier.hiring.warnings.employed_elsewhere', { company: w.carrier_name || '—' }) }}</span>
+      </div>
+      <div class="rs-card stepper">
+        <ol class="steps">
+          <li v-for="(st, i) in steps" :key="st.key" class="step" :class="`step--${st.state}`">
+            <span class="step__dot">{{ st.state === 'done' ? '✓' : i + 1 }}</span>
+            <span class="step__label">{{ $t(`carrier.application.status.${st.key}`) }}</span>
+          </li>
+        </ol>
+        <div v-if="['rejected', 'withdrawn', 'reserve', 'hired'].includes(app.status)" class="banner" :class="`banner--${app.status}`">
+          <b>{{ $t(`carrier.hiring.drawer.closed.${app.status}`) }}</b>
+          <span v-if="app.rejection_reason">{{ app.rejection_reason }}</span>
+        </div>
+      </div>
+    </template>
+
+    <template v-if="app && driver" #section-profile>
+      <div class="facts facts--top">
+        <span v-for="l in resume?.license_categories ?? []" :key="l" class="fact fact--lic">{{ l }}</span>
+        <span class="fact"><b>{{ resume?.experience_years != null ? $t('carrier.application.experience', { n: resume.experience_years }) : $t('carrier.application.no_experience') }}</b></span>
+        <span v-if="driverAge" class="fact">{{ $t('carrier.application.years', { n: driverAge }) }}</span>
+        <span v-if="salary" class="fact">{{ $t('carrier.application.wants') }}: <b>{{ salary }}</b></span>
+      </div>
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.application.sections.message') }}</h3>
+        <blockquote v-if="app.message" class="message">{{ app.message }}</blockquote>
+        <p v-else class="muted">{{ $t('carrier.application.sections.no_message') }}</p>
+      </section>
+
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.application.sections.history') }}</h3>
+        <EmploymentHistory :driver-id="driver.id" :my-carrier-id="myCarrierId" />
+      </section>
+
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.application.sections.resume') }}</h3>
+        <dl v-if="resume" class="facts-grid">
+          <div><dt>{{ $t('carrier.hiring.drawer.licenses') }}</dt><dd>{{ resume.license_categories?.length ? resume.license_categories.join(', ') : $t('carrier.hiring.drawer.no_licenses') }}</dd></div>
+          <div><dt>{{ $t('carrier.application.resume.experience') }}</dt><dd>{{ resume.experience_years != null ? $t('carrier.application.experience', { n: resume.experience_years }) : '—' }}</dd></div>
+          <div><dt>{{ $t('carrier.application.resume.age') }}</dt><dd>{{ driverAge ? `${driverAge} · ${formatDate(resume.birth_date)}` : '—' }}</dd></div>
+          <div><dt>{{ $t('carrier.application.resume.salary') }}</dt><dd>{{ salary ?? '—' }}</dd></div>
+          <div class="wide"><dt>{{ $t('carrier.application.resume.address') }}</dt><dd>{{ resume.address || '—' }}</dd></div>
+          <div class="wide">
+            <dt>{{ $t('carrier.application.resume.transport') }}</dt>
+            <dd class="chips">
+              <span v-for="tt in resume.transport_types ?? []" :key="tt.id" class="chip">{{ tt.name }}</span>
+              <span v-if="!resume.transport_types?.length">—</span>
+            </dd>
+          </div>
+          <div class="wide">
+            <dt>{{ $t('carrier.application.resume.formats') }}</dt>
+            <dd class="chips">
+              <span v-for="wf in resume.work_formats ?? []" :key="wf.id" class="chip">{{ te(`carrier.work_formats.${wf.name_key}`) ? $t(`carrier.work_formats.${wf.name_key}`) : wf.name_key }}</span>
+              <span v-if="!resume.work_formats?.length">—</span>
+            </dd>
+          </div>
+          <div v-if="resume.description" class="wide"><dt>{{ $t('carrier.application.resume.about') }}</dt><dd class="about">{{ resume.description }}</dd></div>
+        </dl>
+        <p v-else class="muted">{{ $t('carrier.application.resume.empty') }}</p>
+      </section>
+    </template>
+
+    <template v-if="app && driver" #section-documents>
+      <section class="rs-card sec">
+        <div class="section__head">
+          <h3>{{ $t('carrier.hiring.drawer.docs.title') }}</h3>
+          <span v-if="documents.length" class="muted">{{ $t('carrier.hiring.drawer.docs.progress', { ok: docsApproved, total: documents.length }) }}</span>
+        </div>
+        <div v-if="documents.length" class="bar"><i :style="{ width: `${(docsApproved / documents.length) * 100}%` }" /></div>
+        <p v-if="!documents.length" class="muted">{{ $t('carrier.hiring.drawer.docs.empty') }}</p>
+        <ul class="docs">
+          <li v-for="d in documents" :key="d.id" class="doc">
+            <div class="doc__main">
+              <b>{{ $t(`carrier.hiring.document_types.${d.type}`) }}</b>
+              <small v-if="d.status === 'returned'" class="doc__comment">{{ d.comment }}</small>
+              <small v-else-if="d.uploaded_at">{{ $t('carrier.hiring.drawer.docs.uploaded_at', { when: formatRelative(d.uploaded_at) }) }}</small>
+              <small v-else>{{ $t('carrier.hiring.drawer.docs.requested_hint') }}</small>
             </div>
-            <button type="button" class="close" :aria-label="$t('common.close')" @click="emit('close')"><el-icon :size="18"><Close /></el-icon></button>
-          </div>
-
-          <div v-for="w in app.warnings ?? []" :key="w.code" class="warning">
-            <el-icon><WarningFilled /></el-icon>
-            <span>{{ $t('carrier.hiring.warnings.employed_elsewhere', { company: w.carrier_name || '—' }) }}</span>
-          </div>
-
-          <!-- stepper -->
-          <ol class="steps">
-            <li v-for="(s, i) in steps" :key="s.key" class="step" :class="`step--${s.state}`">
-              <span class="step__dot">{{ s.state === 'done' ? '✓' : i + 1 }}</span>
-              <span class="step__label">{{ $t(`carrier.application.status.${s.key}`) }}</span>
-            </li>
-          </ol>
-          <div v-if="['rejected', 'withdrawn', 'reserve', 'hired'].includes(app.status)" class="banner" :class="`banner--${app.status}`">
-            <b>{{ $t(`carrier.hiring.drawer.closed.${app.status}`) }}</b>
-            <span v-if="app.rejection_reason">{{ app.rejection_reason }}</span>
-          </div>
-
-          <!-- actions -->
-          <div class="actions">
-            <el-button
-              v-for="a in actions"
-              :key="a.key"
-              :type="a.primary ? 'primary' : 'default'"
-              :disabled="a.disabled"
-              :loading="busy === a.key"
-              @click="a.run()"
-            >
-              {{ a.label }}<template v-if="a.primary && !a.disabled"> →</template>
-            </el-button>
-            <router-link v-if="app.status === 'hired'" :to="{ name: 'carrier-employees' }" class="el-button el-button--primary is-plain link-btn">
-              {{ $t('carrier.hiring.drawer.actions.employees') }}
-            </router-link>
-            <el-button v-if="!isFinal" class="danger-soft" @click="rejectFor = app">{{ $t('carrier.application.actions.reject') }}</el-button>
-            <el-dropdown v-if="canReserve || canHireDirectly" trigger="click" @command="onMore">
-              <el-button>{{ $t('carrier.hiring.drawer.actions.more') }}<el-icon class="el-icon--right"><ArrowDown /></el-icon></el-button>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item v-if="canReserve" command="reserve">{{ $t('carrier.hiring.drawer.actions.to_reserve') }}</el-dropdown-item>
-                  <el-dropdown-item v-if="canHireDirectly" command="hire">{{ $t('carrier.hiring.drawer.actions.hire_direct') }}</el-dropdown-item>
-                </el-dropdown-menu>
+            <span class="dpill" :class="`dpill--${d.status}`">{{ $t(`carrier.hiring.drawer.docs.status.${d.status}`) }}</span>
+            <div class="doc__acts">
+              <a v-if="d.file" :href="d.file.url" target="_blank" rel="noopener" class="el-button el-button--small link-btn">{{ $t('carrier.hiring.drawer.docs.view') }}</a>
+              <template v-if="d.status === 'uploaded' && !isFinal">
+                <el-button size="small" type="success" plain :icon="Check" :loading="busy === `doc-${d.id}`" @click="review(d, 'approved')">{{ $t('carrier.hiring.drawer.docs.approve') }}</el-button>
+                <el-button size="small" class="danger-soft" @click="review(d, 'returned')">{{ $t('carrier.hiring.drawer.docs.return') }}</el-button>
               </template>
-            </el-dropdown>
-            <span class="actions__spacer" />
-            <ChatButton type="driver" :id="driver.id" />
-            <a :href="`tel:${driver.phone_number}`" class="call"><el-icon><Phone /></el-icon>{{ $t('carrier.application.actions.call') }}</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section v-if="!isFinal && notRequested.length" class="rs-card sec">
+        <h3>{{ $t('carrier.hiring.drawer.docs.request_more') }}</h3>
+        <el-checkbox-group v-model="toRequest" class="request">
+          <el-checkbox v-for="type in notRequested" :key="type" :value="type" border>{{ $t(`carrier.hiring.document_types.${type}`) }}</el-checkbox>
+        </el-checkbox-group>
+        <el-button type="primary" plain :disabled="!toRequest.length" :loading="busy === 'request'" @click="requestDocuments">{{ $t('carrier.hiring.drawer.docs.request') }}</el-button>
+      </section>
+    </template>
+
+    <template v-if="app && driver" #section-interview>
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.hiring.drawer.tabs.interview') }}</h3>
+        <div v-if="app.interview" class="box">
+          <p class="box__big">📅 {{ interviewWhen }}</p>
+          <p>{{ app.interview.format ? $t(`carrier.hiring.interview.formats.${app.interview.format}`) : '' }}<template v-if="app.interview.address"> · {{ app.interview.address }}</template></p>
+          <p v-if="app.interview.note" class="muted">{{ app.interview.note }}</p>
+          <el-button v-if="app.status === 'interview'" @click="interviewFor = app">{{ $t('carrier.hiring.drawer.actions.reschedule') }}</el-button>
+        </div>
+        <template v-else>
+          <p class="muted">{{ $t('carrier.hiring.drawer.no_interview') }}</p>
+          <el-button v-if="canSchedule" type="primary" class="mt" @click="interviewFor = app">{{ $t('carrier.hiring.drawer.actions.schedule') }}</el-button>
+        </template>
+      </section>
+    </template>
+
+    <template v-if="app && driver" #section-offer>
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.hiring.drawer.tabs.offer') }}</h3>
+        <div v-if="app.offer" class="box">
+          <dl class="facts-grid">
+            <div><dt>{{ $t('carrier.application.hire.salary') }}</dt><dd class="money">{{ app.offer.salary != null ? formatMoney(app.offer.salary, app.offer.currency) : '—' }}<template v-if="app.offer.pay_period"> · {{ $t(`carrier.application.pay_period.${app.offer.pay_period}`) }}</template></dd></div>
+            <div><dt>{{ $t('carrier.application.hire.started_at') }}</dt><dd>{{ formatDate(app.offer.start_date) }}</dd></div>
+            <div><dt>{{ $t('carrier.hiring.offer.expires_at') }}</dt><dd :class="{ expired: app.offer.is_expired }">{{ app.offer.expires_at ? formatDate(app.offer.expires_at) : $t('carrier.hiring.offer.no_expiry') }}</dd></div>
+            <div><dt>{{ $t('carrier.hiring.drawer.offer_answer') }}</dt><dd>{{ app.offer.responded_at ? formatRelative(app.offer.responded_at) : app.status === 'offer' ? $t('carrier.hiring.card.offer_waiting') : '—' }}</dd></div>
+            <div v-if="app.offer.note" class="wide"><dt>{{ $t('carrier.hiring.offer.note') }}</dt><dd class="about">{{ app.offer.note }}</dd></div>
+          </dl>
+          <el-button v-if="app.status === 'offer'" class="mt" @click="offerFor = app">{{ $t('carrier.hiring.drawer.actions.edit_offer') }}</el-button>
+        </div>
+        <template v-else>
+          <p class="muted">{{ $t('carrier.hiring.drawer.no_offer') }}</p>
+          <el-button v-if="canOffer" type="primary" class="mt" @click="offerFor = app">{{ $t('carrier.hiring.drawer.actions.offer') }}</el-button>
+        </template>
+      </section>
+    </template>
+
+    <template v-if="app && driver" #section-history>
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.hiring.drawer.tabs.history') }}</h3>
+        <ol v-if="app.events?.length" class="timeline">
+          <li v-for="e in [...app.events].reverse()" :key="e.id" class="tl">
+            <span class="tl__dot" :class="`tl__dot--${e.to_status}`" />
+            <div>
+              <b>{{ $t(`carrier.application.status.${e.to_status}`) }}</b>
+              <small>{{ e.actor?.name || '—' }} · {{ formatDate(e.created_at, true) }}</small>
+              <p v-if="e.note">{{ e.note }}</p>
+            </div>
+          </li>
+        </ol>
+        <p v-else class="muted">{{ $t('carrier.hiring.drawer.no_history') }}</p>
+      </section>
+    </template>
+
+    <template #overlay>
+      <InterviewDialog :application="interviewFor" @close="interviewFor = null" @saved="onDialogSaved('interview')" />
+      <ApplicationOfferDialog :application="offerFor" :currencies="currencies" @close="offerFor = null" @saved="onDialogSaved('offer')" />
+      <RejectApplicationDialog :application="rejectFor" @close="rejectFor = null" @saved="onDialogSaved()" />
+
+      <!-- direct hire -->
+      <el-dialog v-model="hireOpen" :title="$t('carrier.application.hire.title')" width="560px" append-to-body align-center class="hiring-dialog">
+        <p class="dialog-text">{{ $t('carrier.application.hire.text') }}</p>
+        <el-form ref="hireRef" :model="hire" :rules="hireRules" label-position="top" @submit.prevent="submitHire">
+          <el-form-item :label="$t('carrier.application.hire.position')" prop="position" :error="hireErrors.position">
+            <el-input v-model="hire.position" maxlength="255" />
+          </el-form-item>
+          <div class="grid2">
+            <el-form-item :label="$t('carrier.application.hire.employment_type')" prop="employment_type">
+              <el-select v-model="hire.employment_type" filterable allow-create class="full">
+                <el-option v-for="ty in ['full_time', 'part_time', 'contract', 'shift', 'temporary']" :key="ty" :value="ty" :label="typeLabel(ty)!" />
+              </el-select>
+            </el-form-item>
+            <el-form-item :label="$t('carrier.application.hire.started_at')">
+              <el-date-picker v-model="hire.started_at" type="date" value-format="YYYY-MM-DD" format="DD.MM.YYYY" class="full" />
+            </el-form-item>
           </div>
-
-          <nav class="tabs">
-            <button v-for="k in (['profile', 'documents', 'interview', 'offer', 'history'] as Tab[])" :key="k" type="button" class="tabs__tab" :class="{ 'tabs__tab--on': tab === k }" @click="tab = k">
-              {{ $t(`carrier.hiring.drawer.tabs.${k}`) }}
-              <span v-if="k === 'documents' && docsToReview" class="tabs__badge">{{ docsToReview }}</span>
-              <span v-else-if="k === 'documents' && documents.length" class="tabs__count">{{ docsApproved }}/{{ documents.length }}</span>
-            </button>
-          </nav>
-        </header>
-
-        <div class="body">
-          <!-- profile -->
-          <template v-if="tab === 'profile'">
-            <section class="section">
-              <h3>{{ $t('carrier.application.sections.message') }}</h3>
-              <blockquote v-if="app.message" class="message">{{ app.message }}</blockquote>
-              <p v-else class="muted">{{ $t('carrier.application.sections.no_message') }}</p>
-            </section>
-
-            <section class="section">
-              <h3>{{ $t('carrier.application.sections.history') }}</h3>
-              <EmploymentHistory :driver-id="driver.id" :my-carrier-id="myCarrierId" />
-            </section>
-
-            <section class="section">
-              <h3>{{ $t('carrier.application.sections.resume') }}</h3>
-              <dl v-if="resume" class="facts-grid">
-                <div><dt>{{ $t('carrier.hiring.drawer.licenses') }}</dt><dd>{{ resume.license_categories?.length ? resume.license_categories.join(', ') : $t('carrier.hiring.drawer.no_licenses') }}</dd></div>
-                <div><dt>{{ $t('carrier.application.resume.experience') }}</dt><dd>{{ resume.experience_years != null ? $t('carrier.application.experience', { n: resume.experience_years }) : '—' }}</dd></div>
-                <div><dt>{{ $t('carrier.application.resume.age') }}</dt><dd>{{ driverAge ? `${driverAge} · ${formatDate(resume.birth_date)}` : '—' }}</dd></div>
-                <div><dt>{{ $t('carrier.application.resume.salary') }}</dt><dd>{{ salary ?? '—' }}</dd></div>
-                <div class="wide"><dt>{{ $t('carrier.application.resume.address') }}</dt><dd>{{ resume.address || '—' }}</dd></div>
-                <div class="wide">
-                  <dt>{{ $t('carrier.application.resume.transport') }}</dt>
-                  <dd class="chips">
-                    <span v-for="tt in resume.transport_types ?? []" :key="tt.id" class="chip">{{ tt.name }}</span>
-                    <span v-if="!resume.transport_types?.length">—</span>
-                  </dd>
-                </div>
-                <div class="wide">
-                  <dt>{{ $t('carrier.application.resume.formats') }}</dt>
-                  <dd class="chips">
-                    <span v-for="wf in resume.work_formats ?? []" :key="wf.id" class="chip">{{ te(`carrier.work_formats.${wf.name_key}`) ? $t(`carrier.work_formats.${wf.name_key}`) : wf.name_key }}</span>
-                    <span v-if="!resume.work_formats?.length">—</span>
-                  </dd>
-                </div>
-                <div v-if="resume.description" class="wide"><dt>{{ $t('carrier.application.resume.about') }}</dt><dd class="about">{{ resume.description }}</dd></div>
-              </dl>
-              <p v-else class="muted">{{ $t('carrier.application.resume.empty') }}</p>
-            </section>
-          </template>
-
-          <!-- documents -->
-          <template v-else-if="tab === 'documents'">
-            <section class="section">
-              <div class="section__head">
-                <h3>{{ $t('carrier.hiring.drawer.docs.title') }}</h3>
-                <span v-if="documents.length" class="muted">{{ $t('carrier.hiring.drawer.docs.progress', { ok: docsApproved, total: documents.length }) }}</span>
-              </div>
-              <div v-if="documents.length" class="bar"><i :style="{ width: `${(docsApproved / documents.length) * 100}%` }" /></div>
-              <p v-if="!documents.length" class="muted">{{ $t('carrier.hiring.drawer.docs.empty') }}</p>
-              <ul class="docs">
-                <li v-for="d in documents" :key="d.id" class="doc">
-                  <div class="doc__main">
-                    <b>{{ $t(`carrier.hiring.document_types.${d.type}`) }}</b>
-                    <small v-if="d.status === 'returned'" class="doc__comment">{{ d.comment }}</small>
-                    <small v-else-if="d.uploaded_at">{{ $t('carrier.hiring.drawer.docs.uploaded_at', { when: formatRelative(d.uploaded_at) }) }}</small>
-                    <small v-else>{{ $t('carrier.hiring.drawer.docs.requested_hint') }}</small>
-                  </div>
-                  <span class="dpill" :class="`dpill--${d.status}`">{{ $t(`carrier.hiring.drawer.docs.status.${d.status}`) }}</span>
-                  <div class="doc__acts">
-                    <a v-if="d.file" :href="d.file.url" target="_blank" rel="noopener" class="el-button el-button--small link-btn">{{ $t('carrier.hiring.drawer.docs.view') }}</a>
-                    <template v-if="d.status === 'uploaded' && !isFinal">
-                      <el-button size="small" type="success" plain :icon="Check" :loading="busy === `doc-${d.id}`" @click="review(d, 'approved')">{{ $t('carrier.hiring.drawer.docs.approve') }}</el-button>
-                      <el-button size="small" class="danger-soft" @click="review(d, 'returned')">{{ $t('carrier.hiring.drawer.docs.return') }}</el-button>
-                    </template>
-                  </div>
-                </li>
-              </ul>
-            </section>
-            <section v-if="!isFinal && notRequested.length" class="section">
-              <h3>{{ $t('carrier.hiring.drawer.docs.request_more') }}</h3>
-              <el-checkbox-group v-model="toRequest" class="request">
-                <el-checkbox v-for="type in notRequested" :key="type" :value="type" border>{{ $t(`carrier.hiring.document_types.${type}`) }}</el-checkbox>
-              </el-checkbox-group>
-              <el-button type="primary" plain :disabled="!toRequest.length" :loading="busy === 'request'" @click="requestDocuments">{{ $t('carrier.hiring.drawer.docs.request') }}</el-button>
-            </section>
-          </template>
-
-          <!-- interview -->
-          <template v-else-if="tab === 'interview'">
-            <section class="section">
-              <h3>{{ $t('carrier.hiring.drawer.tabs.interview') }}</h3>
-              <div v-if="app.interview" class="box">
-                <p class="box__big">📅 {{ interviewWhen }}</p>
-                <p>{{ app.interview.format ? $t(`carrier.hiring.interview.formats.${app.interview.format}`) : '' }}<template v-if="app.interview.address"> · {{ app.interview.address }}</template></p>
-                <p v-if="app.interview.note" class="muted">{{ app.interview.note }}</p>
-                <el-button v-if="app.status === 'interview'" @click="interviewFor = app">{{ $t('carrier.hiring.drawer.actions.reschedule') }}</el-button>
-              </div>
-              <template v-else>
-                <p class="muted">{{ $t('carrier.hiring.drawer.no_interview') }}</p>
-                <el-button v-if="canSchedule" type="primary" class="mt" @click="interviewFor = app">{{ $t('carrier.hiring.drawer.actions.schedule') }}</el-button>
-              </template>
-            </section>
-          </template>
-
-          <!-- offer -->
-          <template v-else-if="tab === 'offer'">
-            <section class="section">
-              <h3>{{ $t('carrier.hiring.drawer.tabs.offer') }}</h3>
-              <div v-if="app.offer" class="box">
-                <dl class="facts-grid">
-                  <div><dt>{{ $t('carrier.application.hire.salary') }}</dt><dd class="money">{{ app.offer.salary != null ? formatMoney(app.offer.salary, app.offer.currency) : '—' }}<template v-if="app.offer.pay_period"> · {{ $t(`carrier.application.pay_period.${app.offer.pay_period}`) }}</template></dd></div>
-                  <div><dt>{{ $t('carrier.application.hire.started_at') }}</dt><dd>{{ formatDate(app.offer.start_date) }}</dd></div>
-                  <div><dt>{{ $t('carrier.hiring.offer.expires_at') }}</dt><dd :class="{ expired: app.offer.is_expired }">{{ app.offer.expires_at ? formatDate(app.offer.expires_at) : $t('carrier.hiring.offer.no_expiry') }}</dd></div>
-                  <div><dt>{{ $t('carrier.hiring.drawer.offer_answer') }}</dt><dd>{{ app.offer.responded_at ? formatRelative(app.offer.responded_at) : app.status === 'offer' ? $t('carrier.hiring.card.offer_waiting') : '—' }}</dd></div>
-                  <div v-if="app.offer.note" class="wide"><dt>{{ $t('carrier.hiring.offer.note') }}</dt><dd class="about">{{ app.offer.note }}</dd></div>
-                </dl>
-                <el-button v-if="app.status === 'offer'" class="mt" @click="offerFor = app">{{ $t('carrier.hiring.drawer.actions.edit_offer') }}</el-button>
-              </div>
-              <template v-else>
-                <p class="muted">{{ $t('carrier.hiring.drawer.no_offer') }}</p>
-                <el-button v-if="canOffer" type="primary" class="mt" @click="offerFor = app">{{ $t('carrier.hiring.drawer.actions.offer') }}</el-button>
-              </template>
-            </section>
-          </template>
-
-          <!-- history -->
-          <template v-else>
-            <section class="section">
-              <h3>{{ $t('carrier.hiring.drawer.tabs.history') }}</h3>
-              <ol v-if="app.events?.length" class="timeline">
-                <li v-for="e in [...app.events].reverse()" :key="e.id" class="tl">
-                  <span class="tl__dot" :class="`tl__dot--${e.to_status}`" />
-                  <div>
-                    <b>{{ $t(`carrier.application.status.${e.to_status}`) }}</b>
-                    <small>{{ e.actor?.name || '—' }} · {{ formatDate(e.created_at, true) }}</small>
-                    <p v-if="e.note">{{ e.note }}</p>
-                  </div>
-                </li>
-              </ol>
-              <p v-else class="muted">{{ $t('carrier.hiring.drawer.no_history') }}</p>
-            </section>
-          </template>
-        </div>
-      </template>
-    </div>
-
-    <InterviewDialog :application="interviewFor" @close="interviewFor = null" @saved="onDialogSaved('interview')" />
-    <ApplicationOfferDialog :application="offerFor" :currencies="currencies" @close="offerFor = null" @saved="onDialogSaved('offer')" />
-    <RejectApplicationDialog :application="rejectFor" @close="rejectFor = null" @saved="onDialogSaved()" />
-
-    <!-- direct hire -->
-    <el-dialog v-model="hireOpen" :title="$t('carrier.application.hire.title')" width="560px" append-to-body align-center class="hiring-dialog">
-      <p class="dialog-text">{{ $t('carrier.application.hire.text') }}</p>
-      <el-form ref="hireRef" :model="hire" :rules="hireRules" label-position="top" @submit.prevent="submitHire">
-        <el-form-item :label="$t('carrier.application.hire.position')" prop="position" :error="hireErrors.position">
-          <el-input v-model="hire.position" maxlength="255" />
-        </el-form-item>
-        <div class="grid2">
-          <el-form-item :label="$t('carrier.application.hire.employment_type')" prop="employment_type">
-            <el-select v-model="hire.employment_type" filterable allow-create class="full">
-              <el-option v-for="ty in ['full_time', 'part_time', 'contract', 'shift', 'temporary']" :key="ty" :value="ty" :label="typeLabel(ty)!" />
-            </el-select>
+          <div class="grid3">
+            <el-form-item :label="$t('carrier.application.hire.salary')" :error="hireErrors.salary">
+              <el-input-number v-model="hire.salary" :min="0" :step="500000" controls-position="right" class="full" />
+            </el-form-item>
+            <el-form-item :label="$t('carrier.application.hire.currency')">
+              <el-select v-model="hire.salary_currency" class="full">
+                <el-option v-for="c in currencies" :key="c" :value="c" :label="c" />
+              </el-select>
+            </el-form-item>
+            <el-form-item :label="$t('carrier.application.hire.pay_period')">
+              <el-select v-model="hire.pay_period" class="full">
+                <el-option v-for="p in ['monthly', 'weekly', 'daily', 'hourly']" :key="p" :value="p" :label="$t(`carrier.application.pay_period.${p}`)" />
+              </el-select>
+            </el-form-item>
+          </div>
+          <el-form-item :label="$t('carrier.application.hire.notes')">
+            <el-input v-model="hire.notes" type="textarea" :rows="2" />
           </el-form-item>
-          <el-form-item :label="$t('carrier.application.hire.started_at')">
-            <el-date-picker v-model="hire.started_at" type="date" value-format="YYYY-MM-DD" format="DD.MM.YYYY" class="full" />
-          </el-form-item>
-        </div>
-        <div class="grid3">
-          <el-form-item :label="$t('carrier.application.hire.salary')" :error="hireErrors.salary">
-            <el-input-number v-model="hire.salary" :min="0" :step="500000" controls-position="right" class="full" />
-          </el-form-item>
-          <el-form-item :label="$t('carrier.application.hire.currency')">
-            <el-select v-model="hire.salary_currency" class="full">
-              <el-option v-for="c in currencies" :key="c" :value="c" :label="c" />
-            </el-select>
-          </el-form-item>
-          <el-form-item :label="$t('carrier.application.hire.pay_period')">
-            <el-select v-model="hire.pay_period" class="full">
-              <el-option v-for="p in ['monthly', 'weekly', 'daily', 'hourly']" :key="p" :value="p" :label="$t(`carrier.application.pay_period.${p}`)" />
-            </el-select>
-          </el-form-item>
-        </div>
-        <el-form-item :label="$t('carrier.application.hire.notes')">
-          <el-input v-model="hire.notes" type="textarea" :rows="2" />
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <el-button @click="hireOpen = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="busy === 'hire'" @click="submitHire">{{ $t('carrier.application.hire.submit') }}</el-button>
-      </template>
-    </el-dialog>
-  </el-drawer>
+        </el-form>
+        <template #footer>
+          <el-button @click="hireOpen = false">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" :loading="busy === 'hire'" @click="submitHire">{{ $t('carrier.application.hire.submit') }}</el-button>
+        </template>
+      </el-dialog>
+    </template>
+  </RecordSheet>
 </template>
 
 <style scoped>
+.avatar.avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 17px;
+}
+.sec > h3 {
+  margin: 0 0 12px;
+  font: 600 12px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.facts--top {
+  margin-top: 0;
+}
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+}
 /* CRM theme (styles/crm-theme.css). Stage tones match ApplicationsView. */
 .drawer {
   display: flex;
@@ -1229,13 +1252,3 @@ html.dark .tl__dot {
 }
 </style>
 
-<style>
-.cand-drawer .el-drawer__body {
-  padding: 0;
-}
-@media (max-width: 900px) {
-  .cand-drawer {
-    width: 100% !important;
-  }
-}
-</style>

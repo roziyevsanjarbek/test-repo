@@ -2,7 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Close, EditPen, MoreFilled, Phone, Van } from '@element-plus/icons-vue'
+import { Clock, EditPen, MoreFilled, Phone, User, Van } from '@element-plus/icons-vue'
+import RecordSheet, { type SheetSection } from '@/components/RecordSheet.vue'
 import ChatButton from '@/components/chat/ChatButton.vue'
 import AssignVehicleDialog from '@/components/carrier/AssignVehicleDialog.vue'
 import EmployeeFormDialog from '@/components/carrier/EmployeeFormDialog.vue'
@@ -11,7 +12,7 @@ import EndEmploymentDialog from '@/components/carrier/EndEmploymentDialog.vue'
 import PlateBadge from '@/components/carrier/PlateBadge.vue'
 import ReviewDialog from '@/components/carrier/ReviewDialog.vue'
 import StarRating from '@/components/carrier/StarRating.vue'
-import { employeesApi, rentalsApi } from '@/api/carrier'
+import { driversApi, employeesApi, rentalsApi } from '@/api/carrier'
 import { parseApiError } from '@/api/errors'
 import { tr } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
@@ -19,8 +20,13 @@ import type { AssignTarget, DriverHistory, Employee, EmploymentReview, VehicleRe
 import { formatDate, formatMoney } from '@/utils/date'
 import { TERMINATION_TONE, formatMonths, initials, monthsBetween } from '@/utils/carrier'
 
-const props = defineProps<{ id: number | null; currencies: string[] }>()
-const emit = defineEmits<{ close: []; changed: [] }>()
+/**
+ * One of the carrier's drivers, opened in the wide sheet beside the list:
+ * the terms, the truck they drive and their work history, each a section
+ * (?sec= in the URL, kept by the list).
+ */
+const props = defineProps<{ id: number | null; currencies: string[]; section: string }>()
+const emit = defineEmits<{ close: []; changed: []; 'update:section': [key: string] }>()
 
 const { t, te } = useI18n()
 const auth = useAuthStore()
@@ -40,6 +46,7 @@ async function load(id: number): Promise<void> {
     employee.value = await employeesApi.show(id)
     const rentals = await rentalsApi.list({ driver_id: employee.value.driver_id, status: 'active', per_page: 5 })
     rental.value = rentals.items[0] ?? null
+    driversApi.history(employee.value.driver_id).then(onHistory).catch(() => {})
   } catch (e) {
     employee.value = null
     const parsed = parseApiError(e)
@@ -76,6 +83,11 @@ const tenure = computed(() => {
 })
 const typeLabel = (type: string | null | undefined) =>
   type ? (te(`carrier.employment_types.${type}`) ? t(`carrier.employment_types.${type}`) : type) : '—'
+const sections = computed<SheetSection[]>(() => [
+  { key: 'overview', label: t('carrier.sheet.sections.overview'), icon: User, group: 1 },
+  { key: 'vehicle', label: t('carrier.sheet.sections.vehicle'), icon: Van, group: 1 },
+  { key: 'history', label: t('carrier.sheet.sections.history'), icon: Clock, group: 2 },
+])
 const salary = computed(() => {
   const e = employee.value
   if (!e?.salary) return '—'
@@ -179,145 +191,201 @@ function onMore(cmd: string): void {
 </script>
 
 <template>
-  <el-drawer :model-value="id !== null" size="860px" :with-header="false" class="emp-drawer" @close="emit('close')">
-    <div class="drawer">
-      <el-skeleton v-if="loading && !employee" :rows="10" animated class="pad" />
-      <el-result v-else-if="loadError" icon="warning" :title="loadError" />
+  <RecordSheet
+    :open="id !== null"
+    :eyebrow="$t('carrier.sheet.kinds.driver')"
+    :title="driver ? driver.fio || $t('carrier.application.no_name') : ''"
+    :loading="loading"
+    :error="loadError"
+    :ready="!!(employee && driver)"
+    :sections="sections"
+    :section="section"
+    @update:section="emit('update:section', $event)"
+    @close="emit('close')"
+  >
+    <template #avatar>
+      <span class="avatar">
+        <img v-if="driver?.avatar?.url" :src="driver.avatar.url" alt="" />
+        <template v-else>{{ initials(driver?.fio) }}</template>
+      </span>
+    </template>
 
-      <template v-else-if="employee && driver">
-        <header class="head">
-          <span class="avatar">
-            <img v-if="driver.avatar?.url" :src="driver.avatar.url" alt="" />
-            <template v-else>{{ initials(driver.fio) }}</template>
-          </span>
-          <div class="head__main">
-            <div class="head__line">
-              <h2>{{ driver.fio || $t('carrier.application.no_name') }}</h2>
-              <span class="pill" :class="`pill--${employee.status}`"><i />{{ $t(`carrier.employee_status.${employee.status}`) }}</span>
-            </div>
-            <div class="head__meta">
-              <StarRating v-if="driver.rating" :value="driver.rating" :count="driver.rating_count" />
-              <a :href="`tel:${driver.phone_number}`" class="phone"><el-icon><Phone /></el-icon>{{ driver.phone_number }}</a>
-              <span v-if="employee.employee_number" class="num">{{ employee.employee_number }}</span>
-            </div>
-            <p class="head__sub">
-              <b>{{ employee.position || '—' }}</b> · {{ typeLabel(employee.employment_type) }}
-              <template v-if="tenure"> · {{ tenure }}</template>
-            </p>
-          </div>
-          <button type="button" class="close" :aria-label="$t('common.close')" @click="emit('close')"><el-icon :size="18"><Close /></el-icon></button>
-        </header>
+    <template v-if="employee && driver" #meta>
+      <span class="pill" :class="`pill--${employee.status}`"><i />{{ $t(`carrier.employee_status.${employee.status}`) }}</span>
+      <StarRating v-if="driver.rating" :value="driver.rating" :count="driver.rating_count" />
+      <a :href="`tel:${driver.phone_number}`" class="phone"><el-icon><Phone /></el-icon>{{ driver.phone_number }}</a>
+      <span v-if="employee.employee_number" class="num">{{ employee.employee_number }}</span>
+      <span><b>{{ employee.position || '—' }}</b> · {{ typeLabel(employee.employment_type) }}</span>
+    </template>
 
-        <div class="body">
-          <!-- vehicle (current staff only) -->
-          <section v-if="isCurrent" class="section">
-            <h3>{{ $t('carrier.employees.sections.vehicle') }}</h3>
-            <div v-if="rental" class="vehicle">
-              <PlateBadge :plate="rental.vehicle?.plate_number ?? '—'" size="lg" />
-              <div class="vehicle__info">
-                <b>{{ [rental.vehicle?.brand, rental.vehicle?.model].filter(Boolean).join(' ') || '—' }}</b>
-                <span>{{ $t('carrier.vehicles.driver_since', { date: formatDate(rental.started_at) }) }}</span>
-              </div>
-              <el-button :loading="busy" @click="release">{{ $t('carrier.employees.actions.release') }}</el-button>
-            </div>
-            <div v-else class="vehicle vehicle--empty">
-              <span class="vehicle__icon"><el-icon :size="22"><Van /></el-icon></span>
-              <span class="vehicle__info"><b>{{ $t('carrier.employees.no_vehicle') }}</b></span>
-              <el-button v-if="employee.status === 'active'" type="primary" plain @click="openAssign">{{ $t('carrier.employees.actions.assign') }}</el-button>
-            </div>
-          </section>
-
-          <!-- leaving (former staff) -->
-          <section v-else class="section">
-            <h3>{{ $t('carrier.employees.sections.leaving') }}</h3>
-            <div class="outcome" :class="`tone--${employee.termination_type ? TERMINATION_TONE[employee.termination_type] : 'gray'}`">
-              <b>{{ employee.termination_type ? $t(`carrier.termination.${employee.termination_type}`) : $t(`carrier.employee_status.${employee.status}`) }}</b>
-              <span class="outcome__date">{{ formatDate(employee.ended_at) }}</span>
-              <p>{{ employee.termination_reason ? `“${employee.termination_reason}”` : $t('carrier.application.history.no_reason') }}</p>
-            </div>
-          </section>
-
-          <!-- terms -->
-          <section class="section">
-            <h3>{{ $t('carrier.employees.sections.terms') }}</h3>
-            <dl class="grid">
-              <div><dt>{{ $t('carrier.employees.fields.position') }}</dt><dd>{{ employee.position || '—' }}</dd></div>
-              <div><dt>{{ $t('carrier.employees.fields.employment_type') }}</dt><dd>{{ typeLabel(employee.employment_type) }}</dd></div>
-              <div><dt>{{ $t('carrier.employees.fields.salary') }}</dt><dd>{{ salary }}</dd></div>
-              <div><dt>{{ $t('carrier.employees.fields.started_at') }}</dt><dd>{{ formatDate(employee.started_at) }}</dd></div>
-              <div v-if="employee.ended_at"><dt>{{ $t('carrier.employees.fields.ended_at') }}</dt><dd>{{ formatDate(employee.ended_at) }}</dd></div>
-              <div><dt>{{ $t('carrier.employees.fields.tenure') }}</dt><dd>{{ tenure ?? '—' }}</dd></div>
-              <div><dt>{{ $t('carrier.employees.fields.source') }}</dt><dd>{{ sourceLabel }}</dd></div>
-              <div><dt>{{ $t('carrier.employees.fields.employee_number') }}</dt><dd>{{ employee.employee_number || '—' }}</dd></div>
-              <div v-if="employee.notes" class="wide"><dt>{{ $t('carrier.employees.fields.notes') }}</dt><dd class="pre">{{ employee.notes }}</dd></div>
-            </dl>
-          </section>
-
-          <!-- my review -->
-          <section v-if="!isCurrent || myReview" class="section">
-            <h3>{{ $t('carrier.employees.sections.review') }}</h3>
-            <div v-if="myReview" class="review">
-              <StarRating :value="myReview.rating" :size="16" />
-              <p v-if="myReview.comment">{{ myReview.comment }}</p>
-              <span class="muted">{{ formatDate(myReview.created_at) }}</span>
-            </div>
-            <div v-else class="review review--missing">
-              <span>{{ $t('carrier.employees.review_missing') }}</span>
-              <el-button type="primary" plain @click="reviewId = employee.id">{{ $t('carrier.employees.actions.review') }}</el-button>
-            </div>
-          </section>
-
-          <!-- work history across companies -->
-          <section class="section">
-            <h3>{{ $t('carrier.employees.sections.history') }}</h3>
-            <EmploymentHistory :key="historyKey" :driver-id="driver.id" :my-carrier-id="myCarrierId" @loaded="onHistory" />
-          </section>
-        </div>
-
-        <footer class="actions">
-          <template v-if="employee.status === 'active'">
-            <el-button size="large" :icon="EditPen" @click="editTarget = employee">{{ $t('carrier.employees.actions.edit') }}</el-button>
-            <el-button size="large" class="danger-soft" @click="endTarget = employee">{{ $t('carrier.employees.actions.end') }}</el-button>
-          </template>
-          <template v-else-if="employee.status === 'paused'">
-            <el-button type="primary" size="large" :loading="busy" @click="setPaused(false)">{{ $t('carrier.employees.actions.resume') }}</el-button>
-            <el-button size="large" class="danger-soft" @click="endTarget = employee">{{ $t('carrier.employees.actions.end') }}</el-button>
-          </template>
-          <template v-else>
-            <el-button v-if="!myReview" type="primary" size="large" @click="reviewId = employee.id">{{ $t('carrier.employees.actions.review') }}</el-button>
-          </template>
-
-          <span class="spacer" />
-          <ChatButton type="driver" :id="driver.id" />
-          <a :href="`tel:${driver.phone_number}`" class="call"><el-icon><Phone /></el-icon>{{ $t('carrier.employees.actions.call') }}</a>
-          <el-dropdown trigger="click" @command="onMore">
-            <el-button :icon="MoreFilled" circle size="large" :loading="busy" />
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="edit">{{ $t('carrier.employees.actions.edit') }}</el-dropdown-item>
-                <el-dropdown-item v-if="employee.status === 'active'" command="pause">{{ $t('carrier.employees.actions.pause') }}</el-dropdown-item>
-                <el-dropdown-item v-if="employee.status === 'paused'" command="resume">{{ $t('carrier.employees.actions.resume') }}</el-dropdown-item>
-                <el-dropdown-item command="delete" divided class="danger-item">{{ $t('carrier.employees.actions.delete') }}</el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </footer>
+    <template v-if="employee && driver" #actions>
+      <template v-if="employee.status === 'active'">
+        <el-button :icon="EditPen" @click="editTarget = employee">{{ $t('carrier.employees.actions.edit') }}</el-button>
+        <el-button class="danger-soft" @click="endTarget = employee">{{ $t('carrier.employees.actions.end') }}</el-button>
       </template>
-    </div>
+      <template v-else-if="employee.status === 'paused'">
+        <el-button type="primary" :loading="busy" @click="setPaused(false)">{{ $t('carrier.employees.actions.resume') }}</el-button>
+        <el-button class="danger-soft" @click="endTarget = employee">{{ $t('carrier.employees.actions.end') }}</el-button>
+      </template>
+      <el-button v-else-if="!myReview" type="primary" @click="reviewId = employee.id">{{ $t('carrier.employees.actions.review') }}</el-button>
+      <ChatButton type="driver" :id="driver.id" size="default" />
+      <a :href="`tel:${driver.phone_number}`" class="call"><el-icon><Phone /></el-icon>{{ $t('carrier.employees.actions.call') }}</a>
+      <el-dropdown trigger="click" @command="onMore">
+        <el-button :icon="MoreFilled" circle :loading="busy" />
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="edit">{{ $t('carrier.employees.actions.edit') }}</el-dropdown-item>
+            <el-dropdown-item v-if="employee.status === 'active'" command="pause">{{ $t('carrier.employees.actions.pause') }}</el-dropdown-item>
+            <el-dropdown-item v-if="employee.status === 'paused'" command="resume">{{ $t('carrier.employees.actions.resume') }}</el-dropdown-item>
+            <el-dropdown-item command="delete" divided class="danger-item">{{ $t('carrier.employees.actions.delete') }}</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </template>
 
-    <EmployeeFormDialog :target="editTarget" :currencies="currencies" @close="editTarget = null" @saved="editTarget = null; changed()" />
-    <EndEmploymentDialog
-      :employee="endTarget"
-      :plate="rental?.vehicle?.plate_number"
-      @close="endTarget = null"
-      @done="endTarget = null; changed()"
-    />
-    <ReviewDialog :employee-id="reviewId" :name="driver?.fio" @close="reviewId = null" @done="reviewId = null; changed()" />
-    <AssignVehicleDialog :target="assignTarget" @close="assignTarget = null" @done="assignTarget = null; changed()" />
-  </el-drawer>
+    <!-- overview: the figures, the terms, the carrier's own review -->
+    <template v-if="employee && driver" #section-overview>
+      <div class="rs-tiles">
+        <div class="rs-tile">
+          <span>{{ $t('carrier.sheet.tiles.status') }}</span>
+          <b class="tile-small" :class="`tile--${employee.status}`">{{ $t(`carrier.employee_status.${employee.status}`) }}</b>
+          <small>{{ formatDate(employee.started_at) }}</small>
+        </div>
+        <div class="rs-tile">
+          <span>{{ $t('carrier.sheet.tiles.tenure') }}</span>
+          <b>{{ tenure ?? '—' }}</b>
+          <small>{{ sourceLabel }}</small>
+        </div>
+        <div class="rs-tile">
+          <span>{{ $t('carrier.sheet.tiles.salary') }}</span>
+          <b class="tile-small">{{ salary }}</b>
+          <small>{{ typeLabel(employee.employment_type) }}</small>
+        </div>
+        <button type="button" class="rs-tile tile-btn" @click="emit('update:section', 'vehicle')">
+          <span>{{ $t('carrier.sheet.sections.vehicle') }}</span>
+          <b class="tile-small">{{ rental?.vehicle?.plate_number ?? '—' }}</b>
+          <small>{{ rental ? [rental.vehicle?.brand, rental.vehicle?.model].filter(Boolean).join(' ') : $t('carrier.employees.no_vehicle') }}</small>
+        </button>
+      </div>
+
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.employees.sections.terms') }}</h3>
+        <dl class="grid">
+          <div><dt>{{ $t('carrier.employees.fields.position') }}</dt><dd>{{ employee.position || '—' }}</dd></div>
+          <div><dt>{{ $t('carrier.employees.fields.employment_type') }}</dt><dd>{{ typeLabel(employee.employment_type) }}</dd></div>
+          <div><dt>{{ $t('carrier.employees.fields.salary') }}</dt><dd>{{ salary }}</dd></div>
+          <div><dt>{{ $t('carrier.employees.fields.started_at') }}</dt><dd>{{ formatDate(employee.started_at) }}</dd></div>
+          <div v-if="employee.ended_at"><dt>{{ $t('carrier.employees.fields.ended_at') }}</dt><dd>{{ formatDate(employee.ended_at) }}</dd></div>
+          <div><dt>{{ $t('carrier.employees.fields.tenure') }}</dt><dd>{{ tenure ?? '—' }}</dd></div>
+          <div><dt>{{ $t('carrier.employees.fields.source') }}</dt><dd>{{ sourceLabel }}</dd></div>
+          <div><dt>{{ $t('carrier.employees.fields.employee_number') }}</dt><dd>{{ employee.employee_number || '—' }}</dd></div>
+          <div v-if="employee.notes" class="wide"><dt>{{ $t('carrier.employees.fields.notes') }}</dt><dd class="pre">{{ employee.notes }}</dd></div>
+        </dl>
+      </section>
+
+      <!-- leaving (former staff) -->
+      <section v-if="!isCurrent" class="rs-card sec">
+        <h3>{{ $t('carrier.employees.sections.leaving') }}</h3>
+        <div class="outcome" :class="`tone--${employee.termination_type ? TERMINATION_TONE[employee.termination_type] : 'gray'}`">
+          <b>{{ employee.termination_type ? $t(`carrier.termination.${employee.termination_type}`) : $t(`carrier.employee_status.${employee.status}`) }}</b>
+          <span class="outcome__date">{{ formatDate(employee.ended_at) }}</span>
+          <p>{{ employee.termination_reason ? `“${employee.termination_reason}”` : $t('carrier.application.history.no_reason') }}</p>
+        </div>
+      </section>
+
+      <!-- my review -->
+      <section v-if="!isCurrent || myReview" class="rs-card sec">
+        <h3>{{ $t('carrier.employees.sections.review') }}</h3>
+        <div v-if="myReview" class="review">
+          <StarRating :value="myReview.rating" :size="16" />
+          <p v-if="myReview.comment">{{ myReview.comment }}</p>
+          <span class="muted">{{ formatDate(myReview.created_at) }}</span>
+        </div>
+        <div v-else class="review review--missing">
+          <span>{{ $t('carrier.employees.review_missing') }}</span>
+          <el-button type="primary" plain @click="reviewId = employee.id">{{ $t('carrier.employees.actions.review') }}</el-button>
+        </div>
+      </section>
+    </template>
+
+    <!-- the truck they drive -->
+    <template v-if="employee && driver" #section-vehicle>
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.employees.sections.vehicle') }}</h3>
+        <div v-if="rental" class="vehicle">
+          <PlateBadge :plate="rental.vehicle?.plate_number ?? '—'" size="lg" />
+          <div class="vehicle__info">
+            <b>{{ [rental.vehicle?.brand, rental.vehicle?.model].filter(Boolean).join(' ') || '—' }}</b>
+            <span>{{ $t('carrier.vehicles.driver_since', { date: formatDate(rental.started_at) }) }}</span>
+          </div>
+          <el-button :loading="busy" @click="release">{{ $t('carrier.employees.actions.release') }}</el-button>
+        </div>
+        <div v-else class="vehicle vehicle--empty">
+          <span class="vehicle__icon"><el-icon :size="22"><Van /></el-icon></span>
+          <span class="vehicle__info"><b>{{ $t('carrier.employees.no_vehicle') }}</b></span>
+          <el-button v-if="employee.status === 'active'" type="primary" plain @click="openAssign">{{ $t('carrier.employees.actions.assign') }}</el-button>
+        </div>
+      </section>
+    </template>
+
+    <!-- work history across companies -->
+    <template v-if="employee && driver" #section-history>
+      <section class="rs-card sec">
+        <h3>{{ $t('carrier.employees.sections.history') }}</h3>
+        <EmploymentHistory :key="historyKey" :driver-id="driver.id" :my-carrier-id="myCarrierId" @loaded="onHistory" />
+      </section>
+    </template>
+
+    <template #overlay>
+      <EmployeeFormDialog :target="editTarget" :currencies="currencies" @close="editTarget = null" @saved="editTarget = null; changed()" />
+      <EndEmploymentDialog
+        :employee="endTarget"
+        :plate="rental?.vehicle?.plate_number"
+        @close="endTarget = null"
+        @done="endTarget = null; changed()"
+      />
+      <ReviewDialog :employee-id="reviewId" :name="driver?.fio" @close="reviewId = null" @done="reviewId = null; changed()" />
+      <AssignVehicleDialog :target="assignTarget" @close="assignTarget = null" @done="assignTarget = null; changed()" />
+    </template>
+  </RecordSheet>
 </template>
 
 <style scoped>
+.avatar.avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 17px;
+}
+.sec > h3 {
+  margin: 0 0 12px;
+  font: 600 12px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.tile-btn {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.tile-btn:hover {
+  border-color: var(--el-color-primary);
+}
+.rs-tile b.tile-small {
+  font-size: 17px;
+}
+.tile--active {
+  color: var(--el-color-success);
+}
+.tile--paused {
+  color: var(--el-color-warning);
+}
+.tile--ended,
+.tile--terminated {
+  color: var(--text-muted);
+}
 /* CRM theme (styles/crm-theme.css): nested blocks, soft badges, flat avatar. */
 .drawer {
   display: flex;
@@ -631,17 +699,6 @@ html.dark .actions {
   }
   .vehicle {
     flex-wrap: wrap;
-  }
-}
-</style>
-
-<style>
-.emp-drawer .el-drawer__body {
-  padding: 0;
-}
-@media (max-width: 900px) {
-  .emp-drawer {
-    width: 100% !important;
   }
 }
 </style>

@@ -498,6 +498,8 @@ export interface TripApplication {
   message: string | null
   /** The driver's work history in one line (list endpoint only). */
   history_summary?: HistorySummaryLine | null
+  /** How the applicant fits this trip (list endpoint only); null fields are unknown. */
+  fit?: TripApplicantFit | null
   status: TripApplicationStatus
   rejection_reason: string | null
   responded_at: string | null
@@ -518,6 +520,17 @@ export interface City {
   country_id: number
   latitude: string | number | null
   longitude: string | number | null
+}
+
+/** Truck type, dates and distance of one applicant against one trip. */
+export interface TripApplicantFit {
+  /** Their resume lists this transport type; null when the trip or the resume doesn't say. */
+  transport: boolean | null
+  /** Another active trip on overlapping dates. */
+  busy: { own: boolean; loading_at: string | null; unloading_at: string | null } | null
+  /** From their last position (≤ 3 days old) to the loading point. */
+  distance_km: number | null
+  position_at: string | null
 }
 
 export interface HistorySummaryLine {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Carrier\Cargo;
 use App\Domain\Cargo\Actions\TripJob\AcceptCargoTripApplicationAction;
 use App\Domain\Cargo\Actions\TripJob\RejectCargoTripApplicationAction;
 use App\Domain\Cargo\Models\CargoTripJob;
+use App\Domain\Cargo\Support\TripApplicantFit;
 use App\Domain\Carrier\Support\DriverHistorySummary;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Carrier\Cargo\RejectCargoTripApplicationRequest;
@@ -36,12 +37,22 @@ class TripJobApplicationController extends Controller
             min(100, (int) ($request->integer('per_page') ?: 20))
         );
 
-        // The carrier compares many applicants at once: each row carries a short history summary.
-        $summaries = app(DriverHistorySummary::class)->forDrivers(collect($applications->items())->pluck('driver_id')->all());
-        $items = collect($applications->items())->map(function ($application) use ($summaries) {
+        // The carrier compares many applicants at once: each row carries a short
+        // history summary and how it fits this trip (truck type, dates, distance).
+        $rows = collect($applications->items());
+        $driverIds = $rows->pluck('driver_id')->all();
+        $summaries = app(DriverHistorySummary::class)->forDrivers($driverIds);
+        $tripJob->loadMissing('fromLocation.city');
+        $fits = app(TripApplicantFit::class)->forJob(
+            $tripJob,
+            $driverIds,
+            $rows->filter(fn ($application) => $application->isPending())->pluck('driver_id')->all(),
+        );
+        $items = $rows->map(function ($application) use ($summaries, $fits) {
             return [
                 ...(new CargoTripApplicationResource($application))->resolve(),
                 'history_summary' => $summaries[$application->driver_id] ?? null,
+                'fit' => $fits[$application->driver_id] ?? null,
             ];
         });
 

@@ -220,8 +220,11 @@ const NEXT_STEP: Partial<Record<ApplicationStatus, ApplicationStatus>> = {
 }
 const nextAction = (a: VacancyApplication): ApplicationStatus | null => NEXT_STEP[a.status] ?? null
 
-const openDrawer = (id: number) => setQuery({ open: id }, true)
-const closeDrawer = () => setQuery({ open: undefined })
+const openDrawer = (id: number) => setQuery({ open: id, sec: undefined }, true)
+// The application opens in the wide sheet, on the section in ?sec=.
+const sheetSection = computed(() => q('sec') ?? 'overview')
+const setSheetSection = (key: string) => setQuery({ sec: key === 'overview' ? undefined : key })
+const closeDrawer = () => setQuery({ open: undefined, sec: undefined })
 </script>
 
 <template>
@@ -426,7 +429,14 @@ const closeDrawer = () => setQuery({ open: undefined })
       </footer>
     </template>
 
-    <CandidateDrawer :id="openId" :currencies="currencies" @close="closeDrawer" @changed="refresh" />
+    <CandidateDrawer
+      :id="openId"
+      :currencies="currencies"
+      :section="sheetSection"
+      @update:section="setSheetSection"
+      @close="closeDrawer"
+      @changed="refresh"
+    />
     <InterviewDialog :application="interviewFor" @close="interviewFor = null" @saved="onDialogSaved" />
     <ApplicationOfferDialog :application="offerFor" :currencies="currencies" @close="offerFor = null" @saved="onDialogSaved" />
     <RejectApplicationDialog :application="rejectFor" @close="rejectFor = null" @saved="onDialogSaved" />

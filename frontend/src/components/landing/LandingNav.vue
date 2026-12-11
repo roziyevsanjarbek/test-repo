@@ -18,7 +18,7 @@ const solid = computed(() => scrollY.value > 24)
 <template>
   <header class="nav" :class="{ 'nav--solid': solid }">
     <div class="nav__inner lp-container">
-      <router-link to="/" class="nav__brand" aria-label="IziDriver">
+      <router-link to="/" class="nav__brand" aria-label="IziCarrier">
         <BrandLogo :inverted="!solid" />
       </router-link>
 

@@ -1,5 +1,5 @@
 export default {
-  app: { name: 'IziDriver' },
+  app: { name: 'IziCarrier' },
   ui: { toggle_theme: 'Light/dark mode' },
   roles: {
     admin: 'Administrator',
@@ -73,7 +73,7 @@ export default {
     audience: {
       eyebrow: "Who it's for",
       title: 'From carrier to driver — everyone gets their own workspace',
-      subtitle: 'IziDriver brings carriers and drivers into one system: who runs the trip and who drives it.',
+      subtitle: 'IziCarrier brings carriers and drivers into one system: who runs the trip and who drives it.',
       carrier: {
         role: 'Carrier company',
         title: 'Your whole fleet in one panel',
@@ -145,7 +145,7 @@ export default {
     features: {
       eyebrow: 'Features',
       title: 'Everything you need on the road',
-      subtitle: 'From loads to border queues — IziDriver brings everyday logistics work into one place.',
+      subtitle: 'From loads to border queues — IziCarrier brings everyday logistics work into one place.',
       market: {
         title: 'Truck market',
         desc: 'Buy and sell trucks: photos, documents, condition and price in one listing.',

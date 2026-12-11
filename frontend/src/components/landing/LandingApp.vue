@@ -59,7 +59,7 @@ const STORES = [
           </svg>
           <svg v-else viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d="M4.2 2.6 13.5 12l-9.3 9.4c-.4-.2-.7-.7-.7-1.3V3.9c0-.6.3-1.1.7-1.3z" fill="#34d399" />
-            <path d="m16.6 8.9-3.1 3.1-9.3-9.4c.3-.2.8-.2 1.2 0l11.2 6.3z" fill="#60a5fa" />
+            <path d="m16.6 8.9-3.1 3.1-9.3-9.4c.3-.2.8-.2 1.2 0l11.2 6.3z" fill="#5bc0cf" />
             <path d="m16.6 15.1-11.2 6.3c-.4.2-.9.2-1.2 0l9.3-9.4 3.1 3.1z" fill="#f87171" />
             <path d="m20.3 12.9-3.7 2.2-3.1-3.1 3.1-3.1 3.7 2.1c.8.5.8 1.5 0 1.9z" fill="#fbbf24" />
           </svg>
@@ -200,7 +200,7 @@ const STORES = [
   height: 58px;
   padding: 0 22px 0 18px;
   border-radius: 16px;
-  background: #0b1020;
+  background: #111317;
   color: #fff;
   cursor: not-allowed;
   opacity: 0.92;
@@ -254,7 +254,7 @@ a.store--live:hover {
   transform: translateY(-2px);
 }
 html.dark .store {
-  background: #1e293b;
+  background: #23262d;
 }
 
 /* Visual: rotating rings, a floating phone and two chips */
@@ -334,10 +334,10 @@ html.dark .store {
   height: 600px;
   padding: 11px;
   border-radius: 48px;
-  background: linear-gradient(160deg, #2b3550, #0b1020 40%);
+  background: linear-gradient(160deg, #2e323a, #111317 40%);
   box-shadow:
-    0 0 0 2px #3a4563,
-    0 60px 100px -40px rgba(7, 13, 31, 0.6),
+    0 0 0 2px #40454f,
+    0 60px 100px -40px rgba(14, 16, 19, 0.6),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   animation: float 6s ease-in-out infinite;
 }
@@ -355,7 +355,7 @@ html.dark .store {
   width: 92px;
   height: 26px;
   border-radius: 20px;
-  background: #05070f;
+  background: #08090b;
   transform: translateX(-50%);
 }
 .phone__screen {
@@ -367,8 +367,8 @@ html.dark .store {
   padding: 16px 16px 76px;
   overflow: hidden;
   border-radius: 38px;
-  background: #f4f7fd;
-  color: #0f172a;
+  background: #f6f5f2;
+  color: #16181d;
   font-size: 12px;
 }
 .ph__status {
@@ -385,7 +385,7 @@ html.dark .store {
 .ph__status i {
   width: 4px;
   border-radius: 1px;
-  background: #0f172a;
+  background: #16181d;
 }
 .ph__status i:nth-child(1) {
   height: 5px;
@@ -418,7 +418,7 @@ html.dark .store {
   border-radius: 12px;
   background: #fff;
   font-size: 16px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 6px rgba(22, 24, 29, 0.06);
   animation: ring 4s ease-in-out infinite;
 }
 .ph__dot {
@@ -452,9 +452,9 @@ html.dark .store {
   gap: 4px;
   padding: 14px;
   border-radius: 18px;
-  background: linear-gradient(150deg, #4a7cff, #1d44b8);
+  background: linear-gradient(150deg, #2b8e9d, #0b4a55);
   color: #fff;
-  box-shadow: 0 14px 26px -14px rgba(37, 87, 230, 0.9);
+  box-shadow: 0 14px 26px -14px rgba(15, 101, 117, 0.9);
 }
 .ph__trip small {
   opacity: 0.75;
@@ -491,8 +491,8 @@ html.dark .store {
   overflow: hidden;
   border-radius: 16px;
   background:
-    radial-gradient(circle at 1px 1px, #d5dcea 1px, transparent 0) 0 0 / 12px 12px,
-    #e8eef9;
+    radial-gradient(circle at 1px 1px, #d8d6cf 1px, transparent 0) 0 0 / 12px 12px,
+    #ecebe6;
 }
 .ph__map svg {
   width: 100%;
@@ -505,7 +505,7 @@ html.dark .store {
 }
 .route {
   fill: none;
-  stroke: #2557e6;
+  stroke: #0f6575;
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-dasharray: 300;
@@ -592,7 +592,7 @@ html.dark .store {
   --tone: #f59e0b;
 }
 .tone-blue {
-  --tone: #3a6ff8;
+  --tone: #0f6575;
 }
 .tone-green {
   --tone: #16a34a;
@@ -610,10 +610,10 @@ html.dark .store {
   background: #fff;
   color: #94a3b8;
   font-size: 19px;
-  box-shadow: 0 -4px 18px -10px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 -4px 18px -10px rgba(22, 24, 29, 0.2);
 }
 .ph__tabs .on {
-  color: #2557e6;
+  color: #0f6575;
 }
 
 .chip {

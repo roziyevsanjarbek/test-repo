@@ -14,6 +14,7 @@ export default {
       cannot_block_self: 'You cannot block yourself',
       super_admin_role_fixed: 'The super admin role cannot be changed',
       managed_by_izidriver: 'This is done in the IziDriver admin panel',
+      panel_closed: "IziCarrier's admin panel is closed: carriers are managed in the IziDriver admin panel",
       no_recipients: "No carrier matches this choice",
       reference_in_use: "This value is in use — it cannot be deleted, switch it off instead",
       source_unavailable: "This source is not set up on the server",

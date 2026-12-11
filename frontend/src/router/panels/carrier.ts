@@ -52,10 +52,10 @@ export default definePanel({
           meta: { title: 'carrier.menu.trip_jobs', menu: 'trip_jobs' },
         },
         {
+          // Applicants live in the trip's sheet now; old links and notifications land there.
           path: 'trip-jobs/:id/applicants',
           name: 'carrier-trip-applicants',
-          component: () => import('@/views/carrier/TripApplicantsView.vue'),
-          meta: { title: 'carrier.trips.applicants_page.title', menu: 'trip_jobs' },
+          redirect: (to) => ({ name: 'carrier-trip-jobs', query: { open: String(to.params.id), sec: 'applicants' } }),
         },
         {
           path: 'cargos',

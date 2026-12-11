@@ -29,8 +29,12 @@ enum CarrierFeature: string
     case Chat = 'chat';
     case Reviews = 'reviews';
 
-    /** Pages fed by the driver app (drivers apply to vacancies there): off in a standalone IziCarrier. */
-    public const NEEDS_DRIVER_APP = [self::Vacancies, self::Applications];
+    /**
+     * Pages fed by the driver app: off in a standalone IziCarrier. Vacancies
+     * stay on — a carrier posts them now, and drivers start applying once
+     * IziCarrier is connected to IziDriver.
+     */
+    public const NEEDS_DRIVER_APP = [self::Applications];
 
     /**
      * The pages this installation can show at all.

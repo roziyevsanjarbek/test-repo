@@ -2,20 +2,22 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { ArrowDown, Close, Document, MoreFilled, Plus, RefreshRight } from '@element-plus/icons-vue'
+import { ArrowDown, Document, MoreFilled, Plus, RefreshRight } from '@element-plus/icons-vue'
 import { serviceApi } from '@/api/carrier'
 import { parseApiError } from '@/api/errors'
 import { tr } from '@/i18n'
-import PlateBadge from '@/components/carrier/PlateBadge.vue'
 import { RECURRING_SERVICES, SERVICE_TYPES, type ServiceRecord, type ServiceType, type VehicleServiceSummary } from '@/types/carrier'
 import { formatDate, formatMoney } from '@/utils/date'
 import ServiceIcon from './ServiceIcon.vue'
 import ServiceRecordDialog from './ServiceRecordDialog.vue'
 import { agoText, dueText, recordHeadline, wheelLabel } from './service'
 
-/** One vehicle's service state and its whole log, newest first. */
-const props = defineProps<{ vehicleId: number | null; title?: string | null }>()
-const emit = defineEmits<{ close: []; changed: [] }>()
+/**
+ * One vehicle's service state and its whole log, newest first — the
+ * "Service" section of the vehicle sheet.
+ */
+const props = defineProps<{ vehicleId: number | null }>()
+const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
 
 const summary = ref<VehicleServiceSummary | null>(null)
@@ -126,32 +128,23 @@ const isImage = (f: ServiceRecord['files'][number]) => (f.mime_type ?? '').start
 </script>
 
 <template>
-  <el-drawer :model-value="vehicleId !== null" size="720px" :with-header="false" class="vs-drawer" @close="emit('close')">
-    <div class="vsd">
-      <header class="head">
-        <div class="head__main">
-          <div class="head__line">
-            <PlateBadge v-if="v" :plate="v.plate_number" />
-            <span v-if="v" class="pill" :class="`pill--${v.status}`"><i />{{ $t(`carrier.vehicles.status.${v.status}`) }}</span>
-          </div>
-          <h2>{{ title || $t('carrier.service.title') }}</h2>
-          <p class="head__sub">
-            {{ $t('carrier.service.mileage_now', { km: km(v?.mileage) }) }}
-            <template v-if="summary?.costs.length"> · {{ $t('carrier.service.spent', { v: summary.costs.map((c) => formatMoney(c.amount, c.currency)).join(' · ') }) }}</template>
-          </p>
-        </div>
-        <el-dropdown trigger="click" @command="(c: ServiceType) => add(c)">
-          <el-button type="primary" :icon="Plus">{{ $t('carrier.service.add') }}<el-icon class="el-icon--right"><ArrowDown /></el-icon></el-button>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item v-for="tp in SERVICE_TYPES" :key="tp" :command="tp">
-                <span class="dd"><ServiceIcon :type="tp" :size="24" />{{ $t(`carrier.service.types.${tp}`) }}</span>
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-        <button type="button" class="close" :aria-label="$t('carrier.service.close')" @click="emit('close')"><el-icon :size="18"><Close /></el-icon></button>
-      </header>
+  <div class="vsd">
+    <header class="head">
+      <p class="head__sub">
+        {{ $t('carrier.service.mileage_now', { km: km(v?.mileage) }) }}
+        <template v-if="summary?.costs.length"> · {{ $t('carrier.service.spent', { v: summary.costs.map((c) => formatMoney(c.amount, c.currency)).join(' · ') }) }}</template>
+      </p>
+      <el-dropdown trigger="click" @command="(c: ServiceType) => add(c)">
+        <el-button type="primary" :icon="Plus">{{ $t('carrier.service.add') }}<el-icon class="el-icon--right"><ArrowDown /></el-icon></el-button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item v-for="tp in SERVICE_TYPES" :key="tp" :command="tp">
+              <span class="dd"><ServiceIcon :type="tp" :size="24" />{{ $t(`carrier.service.types.${tp}`) }}</span>
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </header>
 
       <el-skeleton v-if="loading && !summary" :rows="10" animated class="body" />
       <div v-else-if="failed" class="body failed">
@@ -297,7 +290,6 @@ const isImage = (f: ServiceRecord['files'][number]) => (f.mime_type ?? '').start
           <el-button v-if="page < lastPage" :loading="loadingMore" class="more" @click="more">{{ $t('carrier.service.more') }}</el-button>
         </section>
       </div>
-    </div>
 
     <ServiceRecordDialog
       :vehicle="dialogOpen ? dialogVehicle : null"
@@ -308,7 +300,7 @@ const isImage = (f: ServiceRecord['files'][number]) => (f.mime_type ?? '').start
       @close="dialogOpen = false"
       @saved="onSaved"
     />
-  </el-drawer>
+  </div>
 </template>
 
 <style scoped>
@@ -320,58 +312,16 @@ const isImage = (f: ServiceRecord['files'][number]) => (f.mime_type ?? '').start
   min-height: 100%;
 }
 .head {
-  position: sticky;
-  top: 0;
-  z-index: 3;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 20px 24px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--dbg);
-}
-.head__main {
-  flex: 1;
-  min-width: 0;
-}
-.head__line {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-}
-.head h2 {
-  margin: 10px 0 0;
-  font-size: 20px;
-  font-weight: 500;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 .head__sub {
   margin: 4px 0 0;
   font-size: 13px;
   color: var(--text-muted);
-}
-.close {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text-muted);
-  cursor: pointer;
-}
-.close:hover {
-  color: var(--text);
-  background: var(--nested-hover);
-}
-html.dark .close {
-  background: rgba(255, 255, 255, 0.1);
-}
-html.dark .close:hover {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
 }
 .dd {
   display: inline-flex;
@@ -413,7 +363,6 @@ html.dark .close:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 20px 24px 28px;
 }
 .failed {
   align-items: center;
@@ -835,17 +784,6 @@ html.dark .rec__meta b {
   }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-</style>
-
-<style>
-.vs-drawer .el-drawer__body {
-  padding: 0;
-}
-@media (max-width: 760px) {
-  .vs-drawer {
-    width: 100% !important;
   }
 }
 </style>

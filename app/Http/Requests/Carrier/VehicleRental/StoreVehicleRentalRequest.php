@@ -31,7 +31,8 @@ class StoreVehicleRentalRequest extends FormRequest
             'driver_id' => [
                 'required',
                 'integer',
-                'exists:drivers,id',
+                // Drivers live in IziDriver, not in this database: an active
+                // employment of this carrier (checked below) is the proof.
                 function ($attribute, $value, $fail) use ($carrierId) {
                     $isEmployed = Employee::query()
                         ->where('carrier_id', $carrierId)
@@ -66,7 +67,6 @@ class StoreVehicleRentalRequest extends FormRequest
 
             'driver_id.required' => 'vehicle_rental.validation.driver_id_required',
             'driver_id.integer' => 'vehicle_rental.validation.driver_id_integer',
-            'driver_id.exists' => 'vehicle_rental.validation.driver_id_exists',
 
             'started_at.date' => 'vehicle_rental.validation.started_at_date',
 

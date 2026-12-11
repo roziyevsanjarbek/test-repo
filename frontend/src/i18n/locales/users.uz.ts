@@ -70,6 +70,7 @@ export default {
     "on_map": "Xaritada",
     "pending_docs": "{n} ta kutmoqda",
     "search": {
+      "drivers_pinfl": "FIO, telefon, mashina raqami, ID yoki PINFL",
       "drivers": "FIO, telefon, mashina raqami yoki ID",
       "carriers": "Kompaniya, STIR, email yoki shahar"
     },
@@ -95,7 +96,238 @@ export default {
       "locations": "Filiallar",
       "contacts": "Aloqa"
     },
+    "modal": {
+      "prev": "Oldingisi (←)",
+      "next": "Keyingisi (→)",
+      "keys": "navbat bo'ylab",
+      "open_profile": "To'liq profil",
+      "approve_next": "Tasdiqlash va keyingisi →",
+      "app_data": "Ilovada kiritilgan ma'lumot",
+      "app_data_hint": "Hujjatdagi bilan solishtiring"
+    },
+    "pinfl": {
+      "title": "PINFL (JShShIR)",
+      "column": "PINFL",
+      "statuses": {
+        "ocr_found": "Tasdiq kutmoqda",
+        "ocr_failed": "O'qib bo'lmadi",
+        "duplicate": "Dublikat",
+        "confirmed": "Tasdiqlangan",
+        "none": "Kiritilmagan"
+      },
+      "sources": {
+        "ocr": "Pasportdan o'qildi (OCR)",
+        "admin": "Admin kiritdi"
+      },
+      "confidence": {
+        "high": "ishonch yuqori",
+        "medium": "ishonch o'rtacha",
+        "low": "ishonch past"
+      },
+      "masked_hint": "To'liq raqamni ko'rish uchun «Haydovchi PINFL — Ko'rish» ruxsati kerak",
+      "check_digit": "Oxirgi (nazorat) raqami mos kelmadi — pasport bilan solishtiring",
+      "duplicate": "Bu PINFL boshqa haydovchida bor:",
+      "confirmed_at": "Tasdiqlangan: {date}",
+      "open_passport": "Pasportni ko'rish",
+      "confirm": "Tasdiqlash",
+      "enter": "Kiritish",
+      "edit": "Tahrirlash",
+      "save": "Saqlash",
+      "cancel": "Bekor qilish",
+      "placeholder": "14 ta raqam",
+      "empty": "PINFL hali yo'q. Pasportga qarab kiriting.",
+      "empty_readonly": "PINFL hali yo'q.",
+      "ocr_failed_hint": "Pasportdan PINFL o'qib bo'lmadi — pasportga qarab kiriting.",
+      "review_hint": "Pasportdagi raqam bilan solishtirib tasdiqlang.",
+      "saved": "PINFL saqlandi va tasdiqlandi",
+      "confirmed": "PINFL tasdiqlandi"
+    },
+    "scan": {
+      "title": "Pasport skaneri",
+      "open": "Pasportni skanerlash",
+      "button": "Skanerlash",
+      "rescan": "Qayta skanerlash",
+      "scanning": "Pasport o'qilmoqda…",
+      "scanning_hint": "OCR odatda 5–15 soniya oladi",
+      "not_found": "Pasportda MRZ (pastki 2 qator) topilmadi. Rasm aniqroq va to'liq bo'lishi kerak.",
+      "as_read": "Ma'lumotlar pasportning MRZ qismidan (pastki qatorlar) o'qildi — rasm bilan solishtiring.",
+      "meta": "{format} · {seconds} s · {ok}/{total} tekshiruv o'tdi",
+      "rotated": "rasm {deg}° burib o'qildi",
+      "fields": {
+        "surname": "Familiya",
+        "given_names": "Ism va otasining ismi",
+        "document_type": "Hujjat turi",
+        "document_number": "Pasport raqami",
+        "issuing_country": "Bergan davlat",
+        "nationality": "Fuqaroligi",
+        "birth_date": "Tug'ilgan sana",
+        "sex": "Jinsi",
+        "expiry_date": "Amal qilish muddati",
+        "personal_number": "JShShIR (PINFL)"
+      },
+      "sexes": {
+        "M": "Erkak",
+        "F": "Ayol"
+      },
+      "expired": "Muddati o'tgan",
+      "valid": "Amalda",
+      "checks_title": "Nazorat raqamlari",
+      "checks": {
+        "document_number": "Pasport raqami",
+        "birth_date": "Tug'ilgan sana",
+        "expiry_date": "Amal muddati",
+        "personal_number": "Shaxsiy raqam",
+        "composite": "Umumiy",
+        "pinfl_birth_date": "PINFL ↔ tug'ilgan sana",
+        "pinfl_sex": "PINFL ↔ jins",
+        "pinfl_check_digit": "PINFL oxirgi raqami"
+      },
+      "app_fio": "Ilovadagi FIO",
+      "matches": "Haydovchidagi PINFL bilan bir xil",
+      "differs": "Haydovchidagi PINFL'dan farq qiladi",
+      "none": "Haydovchida hali PINFL yo'q",
+      "apply": "PINFL'ni saqlash va tasdiqlash",
+      "confirm_existing": "PINFL'ni tasdiqlash",
+      "masked_apply": "Saqlash uchun PINFL'ni to'liq ko'rish ruxsati kerak",
+      "mrz": "MRZ qatorlari",
+      "pinfl_title": "PINFL"
+    },
+    "sheet": {
+      "sections": {
+        "overview": "Umumiy",
+        "documents": "Hujjatlar",
+        "pinfl": "PINFL",
+        "location": "Joylashuv",
+        "drivers": "Haydovchilar",
+        "access": "Paket va sahifalar",
+        "employments": "Kompaniyalar",
+        "trips": "Reyslar",
+        "applications": "Arizalar",
+        "history": "Tarix",
+        "vehicles": "Transport"
+      },
+      "approved": "tasdiqlangan",
+      "pending_n": "{n} tasi tekshiruvda",
+      "reviews_n": "{n} ta baho",
+      "location_known": "oxirgi joylashuv",
+      "updated": "Yangilangan",
+      "coordinates": "Koordinatalar",
+      "on_live_map": "Jonli xaritada",
+      "empty": {
+        "employments": "Haydovchi hali hech bir kompaniyada ishlamagan.",
+        "trips": "Hali reyslar yo'q.",
+        "applications": "Hali arizalar yo'q.",
+        "history": "Hali voqealar yo'q.",
+        "employees": "Kompaniyada hali haydovchi yo'q.",
+        "vehicles": "Hali transport qo'shilmagan."
+      },
+      "length": {
+        "less_month": "1 oydan kam",
+        "years": "{n} yil",
+        "months": "{n} oy"
+      },
+      "until_now": "hozirgacha",
+      "employment_statuses": {
+        "active": "Ishlamoqda",
+        "paused": "To'xtatilgan",
+        "ended": "Tugagan",
+        "terminated": "Bo'shatilgan"
+      },
+      "employment_types": {
+        "full_time": "To'liq stavka",
+        "part_time": "Yarim stavka",
+        "contract": "Shartnoma",
+        "temporary": "Vaqtincha"
+      },
+      "termination_types": {
+        "resigned": "O'z xohishi bilan ketdi",
+        "fired": "Ishdan bo'shatildi",
+        "contract_expired": "Shartnoma muddati tugadi",
+        "mutual_agreement": "Kelishuv asosida",
+        "other": "Boshqa sabab"
+      },
+      "trip_statuses": {
+        "assigned": "Biriktirildi",
+        "accepted": "Qabul qildi",
+        "started": "Yo'lda",
+        "completed": "Yakunlangan",
+        "cancelled": "Bekor qilingan"
+      },
+      "trip": {
+        "cargo": "Yuk",
+        "loading": "Yuklash",
+        "pay": "To'lov"
+      },
+      "application_kinds": {
+        "vacancy": "Vakansiya",
+        "trip": "Reys"
+      },
+      "application_statuses": {
+        "pending": "Yangi",
+        "screening": "Saralash",
+        "interview": "Suhbat",
+        "documents": "Hujjatlar",
+        "trial": "Sinov",
+        "offer": "Taklif",
+        "hired": "Ishga olindi",
+        "rejected": "Rad etildi",
+        "withdrawn": "Qaytarib oldi",
+        "reserve": "Zaxirada",
+        "accepted": "Qabul qilindi"
+      },
+      "history": {
+        "registered": "Ro'yxatdan o'tdi",
+        "document_uploaded": "{document} yuklandi",
+        "document_approved": "{document} tasdiqlandi",
+        "document_rejected": "{document} rad etildi",
+        "pinfl_confirmed": "PINFL tasdiqlandi",
+        "employment_started": "{carrier} kompaniyasida ishga kirdi",
+        "employment_ended": "{carrier} kompaniyasidan ketdi",
+        "application_step": "«{title}» arizasi: {status}",
+        "trip_assigned": "Reys biriktirildi: {title}",
+        "trip_completed": "Reys yakunlandi: {title}",
+        "trip_cancelled": "Reys bekor qilindi: {title}",
+        "by": "{name} tomonidan"
+      },
+      "employees": {
+        "working": "Ishlayotganlar",
+        "gone": "Ketganlar"
+      },
+      "vehicles": {
+        "driven": "Haydovchisi bor",
+        "free": "Bo'sh",
+        "no_driver": "Haydovchi biriktirilmagan",
+        "in_fleet": "parkda"
+      },
+      "vehicle_statuses": {
+        "active": "Faol",
+        "inactive": "Nofaol",
+        "repair": "Ta'mirda",
+        "sold": "Sotilgan"
+      },
+      "carrier_history": {
+        "registered": "Ro'yxatdan o'tdi",
+        "approved": "Tasdiqlandi",
+        "access_changed": "Sahifalar o'zgartirildi",
+        "package_set": "«{package}» paketi berildi",
+        "employee_hired": "{driver} ishga olindi",
+        "employee_left": "{driver} ishdan ketdi",
+        "vehicle_added": "Transport qo'shildi: {plate}"
+      }
+    },
+    "page": {
+      "vehicle": "Transport",
+      "offline": "Oflayn",
+      "now": "Hozir",
+      "doc_state": "Hujjatlar holati",
+      "vehicles": "Transport",
+      "employees": "Xodimlar",
+      "verified": "Tasdiqlangan"
+    },
     "fields": {
+      "fio": "F.I.O.",
+      "registered_at": "Ro'yxatdan o'tgan",
+      "company": "Kompaniya",
       "phone": "Telefon",
       "plate": "Mashina raqami",
       "rating": "Reyting",
@@ -172,7 +404,52 @@ export default {
       "load_failed": "Google xaritani yuklab bo'lmadi. Kalit va uning cheklovlarini tekshiring.",
       "fit_all": "Hammasini ko'rsatish",
       "seen": "Oxirgi lokatsiya",
-      "open_card": "Kartochkani ochish"
+      "open_card": "Kartochkani ochish",
+      "live": {
+        "title": "Jonli xarita",
+        "subtitle": "So'nggi 7 kunda signal bergan mashinalar",
+        "updated": "yangilandi: {time}",
+        "online": "onlayn",
+        "today": "bugun faol",
+        "total": "jami",
+        "fullscreen": "To'liq ekran",
+        "exit_fullscreen": "Chiqish",
+        "open_map": "Xaritani ochish",
+        "profile": "Profilni ochish",
+        "empty": "So'nggi 7 kunda signal bergan mashina yo'q",
+        "failed": "Joylashuvlarni yuklab bo'lmadi, birozdan keyin yana urinadi"
+      }
+    },
+    "route": {
+      "title": "Kunlik yo'l",
+      "open": "Kunlik yo'li",
+      "pick_driver": "Boshqa haydovchi: FIO, raqam yoki telefon",
+      "weekdays": "Du,Se,Ch,Pa,Ju,Sh,Ya",
+      "prev_month": "Oldingi oy",
+      "next_month": "Keyingi oy",
+      "prev_day": "Oldingi kun",
+      "next_day": "Keyingi kun",
+      "today": "bugun",
+      "legend_days": "Nuqta — o'sha kuni ma'lumot bor",
+      "points_n": "{n} ta nuqta",
+      "distance": "Bosib o'tgan yo'l",
+      "km": "{n} km",
+      "active": "Birinchi – oxirgi signal",
+      "stops": "To'xtashlar",
+      "points": "Nuqtalar",
+      "stops_title": "To'xtagan joylari",
+      "no_stops": "Bu kunda 15 daqiqadan uzoq to'xtamagan",
+      "empty_title": "Bu kunda ma'lumot yo'q",
+      "empty_text": "Haydovchi bu kunda joylashuv yubormagan. Kalendarda nuqta bilan belgilangan kunni tanlang.",
+      "go_nearest": "{date} kuniga o'tish",
+      "start": "Boshlanish",
+      "end": "Oxirgi nuqta",
+      "stop": "To'xtash",
+      "play": "Ijro etish",
+      "pause": "To'xtatish",
+      "speed": "Tezlik",
+      "min": "{m} daq",
+      "h_min": "{h} soat {m} daq"
     }
   },
   "carrier_packages": {
@@ -213,6 +490,16 @@ export default {
       "description_max": "Tavsif 255 belgidan oshmasin",
       "unknown_feature": "Noma'lum sahifa",
       "package_missing": "Bunday paket yo'q"
+    }
+  },
+  "response": {
+    "driver": {
+      "pinfl": {
+        "invalid": "PINFL noto'g'ri: 14 ta raqam va haqiqiy tug'ilgan sana bo'lishi kerak",
+        "taken": "Bu PINFL boshqa haydovchida bor",
+        "nothing_to_confirm": "Tasdiqlash uchun PINFL yo'q",
+        "scan_failed": "Pasportni o'qib bo'lmadi (OCR xatosi). Fayl buzilgan bo'lishi mumkin."
+      }
     }
   }
 }

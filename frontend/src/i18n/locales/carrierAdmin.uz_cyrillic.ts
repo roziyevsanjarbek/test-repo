@@ -14,6 +14,7 @@ export default {
       cannot_block_self: 'Ўзингизни блоклай олмайсиз',
       super_admin_role_fixed: 'Супер админ ролини ўзгартириб бўлмайди',
       managed_by_izidriver: 'Бу амал IziDriver админ панелида бажарилади',
+      panel_closed: 'IziCarrier админ панели ёпиқ: ташувчилар IziDriver админ панелида бошқарилади',
       no_recipients: "Бу танлов бўйича бирорта ташувчи топилмади",
       reference_in_use: "Бу қиймат ишлатилмоқда — ўчириб бўлмайди, уни нофаол қилинг",
       source_unavailable: "Бу манба серверда созланмаган",

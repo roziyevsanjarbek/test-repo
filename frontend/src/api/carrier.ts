@@ -237,6 +237,11 @@ export const vehiclesApi = {
     const { data } = await http.carrier.get<Paginated<Vehicle>>('/carrier/vehicles', { params: { ...params, per_page: 1 } })
     return data.pagination.total
   },
+  /** One vehicle with its driver and service state (the vehicle sheet). */
+  async show(id: number): Promise<Vehicle> {
+    const { data } = await http.carrier.get<Envelope<Vehicle>>(`/carrier/vehicles/${id}`)
+    return data.data
+  },
   async create(payload: VehiclePayload): Promise<Vehicle> {
     const { data } = await http.carrier.post<Envelope<Vehicle>>('/carrier/vehicles', payload)
     return data.data

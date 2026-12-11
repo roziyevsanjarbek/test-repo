@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import { useId } from 'vue'
-
-// Each logo needs its own gradient id: a duplicate id inside a hidden
-// (display: none) copy would leave the visible one without a fill.
-const gradientId = `logo-g-${useId()}`
-
+/**
+ * IziCarrier's logo: an amber squircle with a C wrapping a petrol load, and
+ * "izi" whose i-dots wear the family colour (petrol on light, light petrol on
+ * dark). The same family as IziDriver's Z mark.
+ */
 withDefaults(defineProps<{ inverted?: boolean; size?: number }>(), { inverted: false, size: 34 })
 </script>
 
 <template>
   <span class="logo" :class="{ 'logo--inverted': inverted }">
     <svg :width="size" :height="size" viewBox="0 0 40 40" aria-hidden="true">
-      <defs>
-        <linearGradient :id="gradientId" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#5b8cff" />
-          <stop offset="1" stop-color="#2557e6" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" :fill="`url(#${gradientId})`" />
-      <path d="M11 27c4-9 9-13 18-14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 5.2" />
-      <circle cx="11" cy="27" r="3.4" fill="#fff" />
-      <circle cx="29" cy="13" r="3.4" fill="#f5a524" />
+      <path d="M20 0C36.4 0 40 3.6 40 20S36.4 40 20 40 0 36.4 0 20 3.6 0 20 0Z" fill="#f5a524" />
+      <path d="M28.6 13.4A10.2 10.2 0 1 0 28.6 26.6" fill="none" stroke="#16181d" stroke-width="4.4" stroke-linecap="round" />
+      <rect x="16.5" y="16.5" width="7" height="7" rx="1.8" fill="#0f6575" />
     </svg>
-    <span class="logo__text">Izi<b>Driver</b></span>
+    <span class="logo__text" aria-label="IziCarrier">
+      <span class="logo__i" aria-hidden="true">ı</span><span aria-hidden="true">z</span><span class="logo__i" aria-hidden="true">ı</span><b aria-hidden="true">Carrier</b>
+    </span>
   </span>
 </template>
 
@@ -32,17 +26,37 @@ withDefaults(defineProps<{ inverted?: boolean; size?: number }>(), { inverted: f
   align-items: center;
   gap: 10px;
   color: var(--text);
+  --logo-dot: #0f6575;
 }
 .logo--inverted {
   color: #fff;
+  --logo-dot: #5bc0cf;
 }
 .logo__text {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
 }
 .logo__text b {
   font-weight: 800;
+}
+/* a dotless i with the family-coloured dot drawn over it */
+.logo__i {
+  position: relative;
+  display: inline-block;
+}
+.logo__i::after {
+  content: '';
+  position: absolute;
+  top: 0.115em;
+  left: 50%;
+  width: 0.135em;
+  height: 0.135em;
+  margin-left: -0.0675em;
+  border-radius: 50%;
+  background: var(--logo-dot);
 }
 </style>

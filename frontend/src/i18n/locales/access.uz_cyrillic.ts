@@ -68,6 +68,8 @@ export default {
       "role_permissions": "Рол рухсатлари",
       "permission": "Рухсатлар",
       "driver": "Ҳайдовчилар",
+      "driver_pinfl": "Ҳайдовчи ЖШШИР",
+      "driver_location": "Ҳайдовчилар жойлашуви",
       "driver-verify": "Ҳайдовчи верификацияси",
       "carrier": "Ташувчилар",
       "carrier-package": "Ташувчи пакетлари",

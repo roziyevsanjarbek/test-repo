@@ -68,6 +68,8 @@ export default {
       "role_permissions": "Права ролей",
       "permission": "Права",
       "driver": "Водители",
+      "driver_pinfl": "ПИНФЛ водителя",
+      "driver_location": "Местоположение водителей",
       "driver-verify": "Верификация водителей",
       "carrier": "Перевозчики",
       "carrier-package": "Пакеты перевозчиков",

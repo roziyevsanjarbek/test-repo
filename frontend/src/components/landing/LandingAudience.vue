@@ -102,7 +102,7 @@ const cards = [
   transform-style: preserve-3d;
   transition: transform 0.5s var(--lp-ease), box-shadow 0.5s var(--lp-ease);
   clip-path: inset(18% 0 0 0 round 28px);
-  box-shadow: 0 30px 60px -36px rgba(7, 13, 31, 0.6);
+  box-shadow: 0 30px 60px -36px rgba(14, 16, 19, 0.6);
 }
 .aud__slot.is-in .card {
   clip-path: inset(0 0 0 0 round 28px);
@@ -113,7 +113,7 @@ const cards = [
 }
 .card:hover {
   color: #fff;
-  box-shadow: 0 40px 80px -30px rgba(7, 13, 31, 0.7);
+  box-shadow: 0 40px 80px -30px rgba(14, 16, 19, 0.7);
 }
 .card__img {
   position: absolute;
@@ -136,11 +136,11 @@ const cards = [
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(180deg, rgba(7, 13, 31, 0.35) 0%, rgba(7, 13, 31, 0.05) 30%, rgba(7, 13, 31, 0.78) 62%, rgba(7, 13, 31, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(14, 16, 19, 0.35) 0%, rgba(14, 16, 19, 0.05) 30%, rgba(14, 16, 19, 0.78) 62%, rgba(14, 16, 19, 0.96) 100%);
   transition: background-color 0.5s ease;
 }
 .card:hover .card__shade {
-  background-color: rgba(11, 26, 70, 0.25);
+  background-color: rgba(22, 24, 29, 0.25);
 }
 .card__spot {
   position: absolute;
@@ -166,7 +166,7 @@ const cards = [
   padding: 8px 14px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  background: rgba(7, 13, 31, 0.35);
+  background: rgba(14, 16, 19, 0.35);
   backdrop-filter: blur(10px);
   font-size: 13.5px;
   font-weight: 700;
@@ -190,7 +190,7 @@ const cards = [
 }
 .card__desc {
   margin-top: 12px;
-  color: rgba(226, 234, 255, 0.78);
+  color: rgba(233, 236, 239, 0.78);
   font-size: 15px;
   line-height: 1.55;
 }

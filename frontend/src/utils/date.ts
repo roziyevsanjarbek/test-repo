@@ -25,6 +25,14 @@ export function formatLongDay(date: Date): string {
   return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(date)
 }
 
+/** "dekabr 2026" / "декабрь 2026 г." — a month heading. */
+export function formatMonth(date: Date): string {
+  const locale = i18n.global.locale.value as Locale
+  const table = uzTable(locale)
+  if (table) return `${table.months[date.getMonth()]} ${date.getFullYear()}`
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date)
+}
+
 /** "6-okt 2026" style short date; `withTime` adds "14:05". */
 export function formatDate(value: string | Date | null | undefined, withTime = false): string {
   if (!value) return '—'

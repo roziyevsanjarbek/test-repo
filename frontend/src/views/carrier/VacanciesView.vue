@@ -4,14 +4,19 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Calendar, Document, EditPen, Location, MoreFilled, Plus, Refresh, Search, User } from '@element-plus/icons-vue'
 import VacancyDialog from '@/components/carrier/VacancyDialog.vue'
+import VacancySheet from '@/components/carrier/VacancySheet.vue'
 import { lookupApi, vacanciesApi } from '@/api/carrier'
 import { parseApiError } from '@/api/errors'
 import { tr } from '@/i18n'
 import { useQueryState } from '@/composables/useQueryState'
+import { carrierCan } from '@/config/carrierFeatures'
+import { useAuthStore } from '@/stores/auth'
 import { VACANCY_STATUSES, type Page, type Vacancy, type VacancyStatus } from '@/types/carrier'
 import { formatDate, formatMoney } from '@/utils/date'
 
 const { t, te } = useI18n()
+// Standalone IziCarrier: vacancies are posted, applications come once the driver app is connected.
+const canApplications = computed(() => carrierCan(useAuthStore().user('carrier'), 'applications'))
 const { get: q, set: setQuery } = useQueryState()
 
 const status = computed<VacancyStatus | undefined>(() =>
@@ -69,9 +74,23 @@ onMounted(async () => {
   }
 })
 
+/** Bumped on every change, so the open sheet reads its vacancy again. */
+const version = ref(0)
 function refresh(): void {
   load()
   loadCounts()
+  version.value++
+}
+
+/* ---------- the vacancy sheet (?open=, ?sec=) ---------- */
+const openId = computed(() => Number(q('open')) || null)
+const sheetSection = computed(() => q('sec') ?? 'overview')
+const openVacancy = (v: Vacancy) => setQuery({ open: v.id, sec: undefined }, true)
+const setSheetSection = (key: string) => setQuery({ sec: key === 'overview' ? undefined : key })
+const closeSheet = () => setQuery({ open: undefined, sec: undefined })
+function onSheetCommand(v: Vacancy, cmd: 'edit' | 'publish' | 'close' | 'delete'): void {
+  if (cmd === 'edit') dialogTarget.value = v
+  else act(v, cmd)
 }
 
 /* ---------- formatting ---------- */
@@ -123,6 +142,11 @@ function onSaved(): void {
 }
 
 async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<void> {
+  const ok = await run(v, action)
+  if (ok && action === 'delete' && openId.value === v.id) closeSheet()
+}
+
+async function run(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<boolean> {
   if (action !== 'publish') {
     try {
       await ElMessageBox.confirm(
@@ -136,7 +160,7 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
         },
       )
     } catch {
-      return
+      return false
     }
   }
   busy.value = v.id
@@ -146,9 +170,11 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
     else await vacanciesApi.remove(v.id)
     ElMessage.success(t(`carrier.vacancy.done.${action === 'publish' ? 'published' : action === 'close' ? 'closed' : 'deleted'}`))
     refresh()
+    return true
   } catch (e) {
     const parsed = parseApiError(e)
     ElMessage.error(tr(parsed.message, parsed.params))
+    return false
   } finally {
     busy.value = null
   }
@@ -190,16 +216,24 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
     </div>
 
     <div v-else-if="result && result.items.length" v-loading="loading" class="grid">
-      <article v-for="v in result.items" :key="v.id" class="card vac" :class="`vac--${v.status}`">
+      <article
+        v-for="v in result.items"
+        :key="v.id"
+        class="card vac"
+        :class="`vac--${v.status}`"
+        tabindex="0"
+        @click="openVacancy(v)"
+        @keydown.enter.self="openVacancy(v)"
+      >
         <header class="vac__head">
           <span class="pill" :class="`pill--${v.status}`"><i />{{ $t(`carrier.vacancy.status.${v.status}`) }}</span>
           <span v-if="typeLabel(v.employment_type)" class="chip">{{ typeLabel(v.employment_type) }}</span>
           <span class="vac__spacer" />
           <el-tooltip :content="$t('carrier.vacancy.actions.edit')">
-            <el-button :icon="EditPen" circle text @click="dialogTarget = v" />
+            <el-button :icon="EditPen" circle text @click.stop="dialogTarget = v" />
           </el-tooltip>
           <el-dropdown trigger="click" @command="(c: 'publish' | 'close' | 'delete') => act(v, c)">
-            <el-button :icon="MoreFilled" circle text :loading="busy === v.id" />
+            <el-button :icon="MoreFilled" circle text :loading="busy === v.id" @click.stop />
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item v-if="v.status !== 'published'" command="publish">
@@ -212,7 +246,7 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
           </el-dropdown>
         </header>
 
-        <h3 class="vac__title" @click="dialogTarget = v">{{ v.title }}</h3>
+        <h3 class="vac__title">{{ v.title }}</h3>
         <p class="vac__salary" :class="{ 'vac__salary--any': !v.salary_from && !v.salary_to }">{{ salary(v) }}</p>
         <p class="vac__desc">{{ v.description }}</p>
 
@@ -227,13 +261,14 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
           <li v-if="v.requirements.length > 3" class="more">+{{ v.requirements.length - 3 }}</li>
         </ul>
 
-        <div v-if="v.status !== 'draft' && v.funnel" class="funnel" :aria-label="$t('carrier.vacancy.funnel.title')">
+        <div v-if="v.status !== 'draft' && v.funnel && canApplications" class="funnel" :aria-label="$t('carrier.vacancy.funnel.title')">
           <component
             :is="cell.to ? 'router-link' : 'div'"
             v-for="cell in funnel(v)"
             :key="cell.key"
             :to="cell.to ? { name: 'carrier-applications', query: cell.to } : undefined"
             class="funnel__cell"
+            @click="cell.to && $event.stopPropagation()"
             :class="[`funnel__cell--${cell.key}`, { 'funnel__cell--link': cell.to }]"
           >
             <span class="funnel__label">{{ $t(`carrier.vacancy.funnel.${cell.key}`) }}</span>
@@ -243,22 +278,24 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
         </div>
         <p v-else-if="v.status === 'draft'" class="funnel-empty">{{ $t('carrier.vacancy.funnel.draft') }}</p>
 
-        <div v-if="alerts(v).length" class="alerts">
+        <div v-if="canApplications && alerts(v).length" class="alerts">
           <router-link
             v-for="a in alerts(v)"
             :key="a.key"
             :to="{ name: 'carrier-applications', query: a.to }"
             class="alert"
             :class="`alert--${a.tone}`"
+            @click.stop
           >
             {{ $t(`carrier.vacancy.alerts.${a.key}`, { n: a.n }) }}
           </router-link>
         </div>
 
         <footer class="vac__foot">
-          <router-link :to="{ name: 'carrier-applications', query: { vacancy: v.id } }" class="applicants" :class="{ 'applicants--zero': !v.application_count }">
+          <router-link v-if="canApplications" :to="{ name: 'carrier-applications', query: { vacancy: v.id } }" class="applicants" @click.stop :class="{ 'applicants--zero': !v.application_count }">
             <el-icon><User /></el-icon>{{ $t('carrier.vacancy.applications', { n: v.application_count }) }} →
           </router-link>
+          <span v-else-if="v.status !== 'draft'" class="meta"><el-icon><User /></el-icon>{{ $t('carrier.vacancy.applications_later') }}</span>
           <el-tooltip :content="(v.required_documents ?? []).map((d) => $t(`carrier.hiring.document_types.${d}`)).join(', ') || $t('carrier.vacancy.no_documents')">
             <span class="meta"><el-icon><Document /></el-icon>{{ $t('carrier.vacancy.documents_count', { n: v.required_documents?.length ?? 0 }) }}</span>
           </el-tooltip>
@@ -293,6 +330,16 @@ async function act(v: Vacancy, action: 'publish' | 'close' | 'delete'): Promise<
     </footer>
 
     <VacancyDialog :target="dialogTarget" :currencies="currencies" @close="dialogTarget = null" @saved="onSaved" />
+    <VacancySheet
+      :id="openId"
+      :section="sheetSection"
+      :version="version"
+      :busy="busy !== null && busy === openId"
+      :can-applications="canApplications"
+      @update:section="setSheetSection"
+      @close="closeSheet"
+      @command="onSheetCommand"
+    />
   </div>
 </template>
 
@@ -452,6 +499,9 @@ html.dark .tabs__tab--on {
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
+}
+.vac {
+  cursor: pointer;
 }
 .vac__title {
   margin: 12px 0 4px;

@@ -1,5 +1,5 @@
 export default {
-  app: { name: 'IziDriver' },
+  app: { name: 'IziCarrier' },
   ui: { toggle_theme: "Yorug'/qorong'i rejim" },
   roles: {
     admin: 'Administrator',
@@ -73,7 +73,7 @@ export default {
     audience: {
       eyebrow: 'Kim uchun',
       title: "Tashuvchidan haydovchigacha — hammaga o'z ish joyi",
-      subtitle: "IziDriver tashuvchi kompaniya va haydovchini bitta tizimda birlashtiradi: kim reysni tashkil qiladi va kim rulda o'tiradi.",
+      subtitle: "IziCarrier tashuvchi kompaniya va haydovchini bitta tizimda birlashtiradi: kim reysni tashkil qiladi va kim rulda o'tiradi.",
       carrier: {
         role: 'Tashuvchi kompaniya',
         title: 'Butun parkingiz — bitta panelda',
@@ -145,7 +145,7 @@ export default {
     features: {
       eyebrow: 'Imkoniyatlar',
       title: "Yo'lda kerak bo'lgan hamma narsa",
-      subtitle: "Yuklardan tortib chegara navbatlarigacha — IziDriver logistikaning kundalik ishlarini bitta joyga yig'adi.",
+      subtitle: "Yuklardan tortib chegara navbatlarigacha — IziCarrier logistikaning kundalik ishlarini bitta joyga yig'adi.",
       market: {
         title: 'Truck bozori',
         desc: "Yuk mashinalarini sotib oling va soting: fotolar, hujjatlar, texnik holat va narx bir e'londa.",

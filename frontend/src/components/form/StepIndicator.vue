@@ -90,7 +90,7 @@ watch(
 }
 .step--active .step__dot {
   border-color: transparent;
-  background: linear-gradient(160deg, #5b8cff, #2557e6);
+  background: var(--brand-gradient, linear-gradient(160deg, #5b8cff, #2557e6));
   color: #fff;
   transform: scale(1.1);
   box-shadow:

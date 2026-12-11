@@ -1,31 +1,29 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import PlateBadge from '@/components/carrier/PlateBadge.vue'
 import { rentalsApi } from '@/api/carrier'
-import type { Vehicle, VehicleRental } from '@/types/carrier'
+import type { VehicleRental } from '@/types/carrier'
 import { formatDate } from '@/utils/date'
 import { formatMonths, initials, monthsBetween } from '@/utils/carrier'
 
-/** Who drove this vehicle and when. */
-const props = defineProps<{ vehicle: Vehicle | null }>()
-const emit = defineEmits<{ close: [] }>()
+/** Who drove this vehicle and when — the "Drivers" section of the vehicle sheet. */
+const props = defineProps<{ vehicleId: number }>()
 
 const items = ref<VehicleRental[]>([])
 const loading = ref(false)
 
 watch(
-  () => props.vehicle,
-  async (v) => {
-    if (!v) return
+  () => props.vehicleId,
+  async (id) => {
     loading.value = true
     try {
-      items.value = (await rentalsApi.list({ vehicle_id: v.id, per_page: 100 })).items
+      items.value = (await rentalsApi.list({ vehicle_id: id, per_page: 100 })).items
     } catch {
       items.value = []
     } finally {
       loading.value = false
     }
   },
+  { immediate: true },
 )
 
 const duration = (r: VehicleRental) =>
@@ -33,8 +31,7 @@ const duration = (r: VehicleRental) =>
 </script>
 
 <template>
-  <el-dialog :model-value="vehicle !== null" :title="$t('carrier.vehicles.history.title')" width="560px" align-center @close="emit('close')">
-    <div v-if="vehicle" class="top"><PlateBadge :plate="vehicle.plate_number" /> {{ [vehicle.brand, vehicle.model].filter(Boolean).join(' ') }}</div>
+  <div>
     <el-skeleton v-if="loading" :rows="4" animated />
     <el-empty v-else-if="!items.length" :description="$t('carrier.vehicles.history.empty')" :image-size="80" />
     <ol v-else class="list">
@@ -54,17 +51,10 @@ const duration = (r: VehicleRental) =>
         <span class="tag">{{ $t(`carrier.vehicles.history.status.${r.status}`) }}</span>
       </li>
     </ol>
-  </el-dialog>
+  </div>
 </template>
 
 <style scoped>
-.top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  font-weight: 500;
-}
 .list {
   margin: 0;
   padding: 0;
@@ -75,6 +65,8 @@ const duration = (r: VehicleRental) =>
   align-items: center;
   gap: 12px;
   padding: 12px 0;
+}
+.item + .item {
   border-top: 1px solid var(--border);
 }
 .avatar {

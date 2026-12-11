@@ -189,6 +189,9 @@ Route::prefix('admin')
                 Route::get('/', 'index')->middleware('permission:carrier.view');
                 Route::get('/statistics', 'stats')->middleware('permission:carrier.view');
                 Route::get('/{carrier}', 'show')->middleware('permission:carrier.view');
+                Route::get('/{carrier}/employees', 'employees')->middleware('permission:carrier.view');
+                Route::get('/{carrier}/vehicles', 'vehicles')->middleware('permission:carrier.view');
+                Route::get('/{carrier}/history', 'history')->middleware('permission:carrier.view');
                 Route::post('/{carrier}/approve', 'approve')->middleware('permission:carrier.verify');
                 Route::post('/{carrier}/reject', 'reject')->middleware('permission:carrier.verify');
                 Route::patch('/{carrier}', 'update')->middleware('permission:carrier.update');

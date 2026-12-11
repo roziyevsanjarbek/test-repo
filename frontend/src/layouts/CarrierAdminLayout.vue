@@ -9,11 +9,15 @@ import { useAuthStore } from '@/stores/auth'
 import { useChatStore } from '@/stores/chat'
 import { useNotificationsStore } from '@/stores/notifications'
 import { chatApi } from '@/api/chat'
+import { useBrandTheme } from '@/composables/useBrandTheme'
 
 /** IziCarrier's own admin panel: its admins, its menu by their permissions and the mode it runs in. */
 const router = useRouter()
 const auth = useAuthStore()
 const { can, standalone } = useCarrierAdminPermissions()
+
+// The panel wears IziDriver's admin look (styles/brand-theme.css + admin-live.css).
+useBrandTheme()
 
 /* ---------- support (standalone only): the live connection and the menu badge ---------- */
 const chat = useChatStore()

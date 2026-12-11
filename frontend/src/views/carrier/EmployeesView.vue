@@ -13,8 +13,12 @@ import { useQueryState } from '@/composables/useQueryState'
 import { EMPLOYEE_STATUSES, type Employee, type EmployeeStatus, type Page, type VehicleRental } from '@/types/carrier'
 import { formatDate, formatMoney } from '@/utils/date'
 import { formatMonths, initials, monthsBetween } from '@/utils/carrier'
+import { carrierCan } from '@/config/carrierFeatures'
+import { useAuthStore } from '@/stores/auth'
 
 const { t, te } = useI18n()
+// Standalone IziCarrier has no applications page until the driver app is connected.
+const canApplications = computed(() => carrierCan(useAuthStore().user('carrier'), 'applications'))
 const { get: q, set: setQuery } = useQueryState()
 
 const status = computed<EmployeeStatus | undefined>(() =>
@@ -105,8 +109,11 @@ function onAdded(e: Employee): void {
   refresh()
   setQuery({ open: e.id }, true)
 }
-const openDrawer = (id: number) => setQuery({ open: id }, true)
-const closeDrawer = () => setQuery({ open: undefined })
+const openDrawer = (id: number) => setQuery({ open: id, sec: undefined }, true)
+// The driver opens in the wide sheet, on the section in ?sec=.
+const sheetSection = computed(() => q('sec') ?? 'overview')
+const setSheetSection = (key: string) => setQuery({ sec: key === 'overview' ? undefined : key })
+const closeDrawer = () => setQuery({ open: undefined, sec: undefined })
 </script>
 
 <template>
@@ -208,7 +215,7 @@ const closeDrawer = () => setQuery({ open: undefined })
       <span v-if="!q('search') && !status">{{ $t('carrier.employees.empty_text') }}</span>
       <div v-if="!q('search') && !status" class="empty__actions">
         <el-button type="primary" :icon="Plus" @click="formTarget = 'new'">{{ $t('carrier.employees.add') }}</el-button>
-        <router-link :to="{ name: 'carrier-applications' }" class="el-button">{{ $t('carrier.menu.applications') }}</router-link>
+        <router-link v-if="canApplications" :to="{ name: 'carrier-applications' }" class="el-button">{{ $t('carrier.menu.applications') }}</router-link>
       </div>
     </section>
 
@@ -224,7 +231,14 @@ const closeDrawer = () => setQuery({ open: undefined })
     </footer>
 
     <EmployeeFormDialog :target="formTarget" :currencies="currencies" @close="formTarget = null" @saved="onAdded" />
-    <EmployeeDrawer :id="openId" :currencies="currencies" @close="closeDrawer" @changed="refresh" />
+    <EmployeeDrawer
+      :id="openId"
+      :currencies="currencies"
+      :section="sheetSection"
+      @update:section="setSheetSection"
+      @close="closeDrawer"
+      @changed="refresh"
+    />
   </div>
 </template>
 

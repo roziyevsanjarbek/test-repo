@@ -6,9 +6,8 @@ import { Clock, MoreFilled, Plus, Refresh, Search, User, Van } from '@element-pl
 import AssignVehicleDialog from '@/components/carrier/AssignVehicleDialog.vue'
 import PlateBadge from '@/components/carrier/PlateBadge.vue'
 import VehicleDialog from '@/components/carrier/VehicleDialog.vue'
-import VehicleHistoryDialog from '@/components/carrier/VehicleHistoryDialog.vue'
+import VehicleSheet from '@/components/carrier/VehicleSheet.vue'
 import ServiceStrip from '@/components/carrier/service/ServiceStrip.vue'
-import VehicleServiceDrawer from '@/components/carrier/service/VehicleServiceDrawer.vue'
 import { lookupApi, rentalsApi, serviceApi, vehiclesApi } from '@/api/carrier'
 import { parseApiError } from '@/api/errors'
 import { tr } from '@/i18n'
@@ -67,9 +66,12 @@ async function loadCounts(): Promise<void> {
   const totals = await Promise.allSettled(keys.map((k) => vehiclesApi.count({ status: k === 'all' ? undefined : k })))
   totals.forEach((r, i) => r.status === 'fulfilled' && (counts[keys[i]!] = r.value))
 }
+/** Bumped on every change, so the open sheet reads its vehicle again. */
+const version = ref(0)
 function refresh(): void {
   load()
   loadCounts()
+  version.value++
 }
 
 watch([status, assigned, typeId, serviceDue, pageNo, () => q('search')], load)
@@ -81,7 +83,7 @@ onMounted(() => {
   if (recordId) {
     serviceApi
       .get(recordId)
-      .then((r) => setQuery({ service: r.vehicle_id, service_record: undefined }))
+      .then((r) => setQuery({ open: r.vehicle_id, sec: 'service', service_record: undefined }))
       .catch(() => setQuery({ service_record: undefined }))
   }
   if (q('new')) {
@@ -97,7 +99,6 @@ const meta = (v: Vehicle) =>
 
 /* ---------- actions ---------- */
 const dialogTarget = ref<Vehicle | 'new' | null>(null)
-const historyTarget = ref<Vehicle | null>(null)
 const assignTarget = ref<AssignTarget | null>(null)
 const busy = ref<number | null>(null)
 
@@ -132,35 +133,37 @@ async function remove(v: Vehicle): Promise<void> {
   } catch {
     return
   }
-  await run(v, () => vehiclesApi.remove(v.id), 'carrier.vehicles.done.deleted')
+  if ((await run(v, () => vehiclesApi.remove(v.id), 'carrier.vehicles.done.deleted')) && openId.value === v.id) closeSheet()
 }
 
-async function run(v: Vehicle, action: () => Promise<unknown>, doneKey: string): Promise<void> {
+async function run(v: Vehicle, action: () => Promise<unknown>, doneKey: string): Promise<boolean> {
   busy.value = v.id
   try {
     await action()
     ElMessage.success(t(doneKey))
     refresh()
+    return true
   } catch (e) {
     const parsed = parseApiError(e)
     ElMessage.error(tr(parsed.message, parsed.params))
+    return false
   } finally {
     busy.value = null
   }
 }
 
-/* ---------- service log ---------- */
-const serviceId = computed(() => (q('service') ? Number(q('service')) : null))
-const serviceTitle = computed(() => {
-  const v = result.value?.items.find((x) => x.id === serviceId.value)
-  return v ? [v.brand, v.model].filter(Boolean).join(' ') || transportName(v.transport_type) : null
-})
-const openService = (v: Vehicle) => setQuery({ service: v.id })
+/* ---------- the vehicle sheet (?open=, ?sec=) ---------- */
+const openId = computed(() => Number(q('open')) || null)
+const sheetSection = computed(() => q('sec') ?? 'overview')
+const openVehicle = (v: Vehicle, sec?: string) => setQuery({ open: v.id, sec }, true)
+const setSheetSection = (key: string) => setQuery({ sec: key === 'overview' ? undefined : key })
+const closeSheet = () => setQuery({ open: undefined, sec: undefined })
+const openService = (v: Vehicle) => openVehicle(v, 'service')
 
 function onCommand(v: Vehicle, cmd: string): void {
   if (cmd === 'service') openService(v)
   else if (cmd === 'edit') dialogTarget.value = v
-  else if (cmd === 'history') historyTarget.value = v
+  else if (cmd === 'history') openVehicle(v, 'drivers')
   else if (cmd === 'assign') assignTarget.value = { vehicle: v }
   else if (cmd === 'release') release(v)
   else if (cmd === 'delete') remove(v)
@@ -218,7 +221,15 @@ function onCommand(v: Vehicle, cmd: string): void {
     </div>
 
     <div v-else-if="result && result.items.length" v-loading="loading" class="grid">
-      <article v-for="v in result.items" :key="v.id" class="card veh" :class="`veh--${v.status}`">
+      <article
+        v-for="v in result.items"
+        :key="v.id"
+        class="card veh"
+        :class="`veh--${v.status}`"
+        tabindex="0"
+        @click="openVehicle(v)"
+        @keydown.enter.self="openVehicle(v)"
+      >
         <header class="veh__head">
           <span class="veh__type">
             <img v-if="v.transport_type?.image_url" :src="v.transport_type.image_url" alt="" @error="($event.target as HTMLImageElement).style.display = 'none'" />
@@ -229,7 +240,7 @@ function onCommand(v: Vehicle, cmd: string): void {
             <span>{{ transportName(v.transport_type) }}<template v-if="meta(v)"> · {{ meta(v) }}</template></span>
           </div>
           <el-dropdown trigger="click" @command="(c: string) => onCommand(v, c)">
-            <el-button :icon="MoreFilled" circle text :loading="busy === v.id" />
+            <el-button :icon="MoreFilled" circle text :loading="busy === v.id" @click.stop />
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item command="service">{{ $t('carrier.vehicles.actions.service') }}</el-dropdown-item>
@@ -249,7 +260,7 @@ function onCommand(v: Vehicle, cmd: string): void {
         </div>
         <p v-if="!v.is_available && v.status === 'active'" class="unavailable">{{ $t('carrier.vehicles.unavailable') }}</p>
 
-        <button v-if="v.service" type="button" class="veh__service" :aria-label="$t('carrier.vehicles.actions.service')" @click="openService(v)">
+        <button v-if="v.service" type="button" class="veh__service" :aria-label="$t('carrier.vehicles.actions.service')" @click.stop="openService(v)">
           <ServiceStrip :service="v.service" compact />
         </button>
 
@@ -264,13 +275,13 @@ function onCommand(v: Vehicle, cmd: string): void {
               <span>{{ $t('carrier.vehicles.driver_since', { date: formatDate(v.active_rental.started_at) }) }}</span>
             </div>
             <el-tooltip :content="$t('carrier.vehicles.actions.history')">
-              <el-button :icon="Clock" circle text @click="historyTarget = v" />
+              <el-button :icon="Clock" circle text @click.stop="openVehicle(v, 'drivers')" />
             </el-tooltip>
           </template>
           <template v-else>
             <span class="avatar avatar--empty"><el-icon><User /></el-icon></span>
             <div class="veh__who"><span>{{ $t('carrier.vehicles.free') }}</span></div>
-            <el-button v-if="v.status === 'active'" type="primary" plain size="small" @click="assignTarget = { vehicle: v }">
+            <el-button v-if="v.status === 'active'" type="primary" plain size="small" @click.stop="assignTarget = { vehicle: v }">
               {{ $t('carrier.vehicles.actions.assign') }}
             </el-button>
           </template>
@@ -297,9 +308,17 @@ function onCommand(v: Vehicle, cmd: string): void {
     </footer>
 
     <VehicleDialog :target="dialogTarget" :types="types" @close="dialogTarget = null" @saved="onSaved" />
-    <VehicleHistoryDialog :vehicle="historyTarget" @close="historyTarget = null" />
     <AssignVehicleDialog :target="assignTarget" @close="assignTarget = null" @done="assignTarget = null; refresh()" />
-    <VehicleServiceDrawer :vehicle-id="serviceId" :title="serviceTitle" @close="setQuery({ service: undefined })" @changed="refresh" />
+    <VehicleSheet
+      :id="openId"
+      :section="sheetSection"
+      :version="version"
+      :busy="busy !== null && busy === openId"
+      @update:section="setSheetSection"
+      @close="closeSheet"
+      @changed="refresh"
+      @command="onCommand"
+    />
   </div>
 </template>
 
@@ -404,6 +423,9 @@ html.dark .tabs__tab--on {
   flex-direction: column;
   gap: 14px;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.veh {
+  cursor: pointer;
 }
 .veh:hover {
   transform: translateY(-2px);

@@ -14,6 +14,10 @@ import LandingPlatform from '@/components/landing/LandingPlatform.vue'
 import LandingStats from '@/components/landing/LandingStats.vue'
 import LandingSteps from '@/components/landing/LandingSteps.vue'
 import '@/components/landing/landing.css'
+import { useBrandTheme } from '@/composables/useBrandTheme'
+
+// The landing wears the app's colours (styles/brand-theme.css).
+useBrandTheme()
 
 const { t } = useI18n()
 

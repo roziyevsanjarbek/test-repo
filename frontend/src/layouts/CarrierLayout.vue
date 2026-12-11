@@ -13,14 +13,18 @@ import { useAuthStore } from '@/stores/auth'
 import { CARRIER_MENU } from '@/config/carrierMenu'
 import { carrierCan } from '@/config/carrierFeatures'
 import { initTheme, preferTheme } from '@/composables/useTheme'
+import { useBrandTheme } from '@/composables/useBrandTheme'
 import type { AppNotification } from '@/types/notification'
 
 const router = useRouter()
 const auth = useAuthStore()
 
-// The carrier panel wears the CRM theme (styles/crm-theme.css), dark unless the
-// user picked light. Set before the first paint; teleported popups need it on <html>.
+// The carrier panel keeps the CRM theme's parts (styles/crm-theme.css) and wears
+// the admin panel's colours over them (brand-theme.css, admin-live.css,
+// cabinet-brand.css); dark unless the user picked light. Set before the first
+// paint; teleported popups need it on <html>.
 document.documentElement.classList.add('theme-crm')
+useBrandTheme()
 preferTheme('dark')
 onBeforeUnmount(() => {
   document.documentElement.classList.remove('theme-crm')

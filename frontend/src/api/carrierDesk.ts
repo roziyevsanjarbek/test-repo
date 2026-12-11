@@ -6,8 +6,11 @@ import type {
   Carrier,
   CarrierAccess,
   CarrierAccessLog,
+  CarrierEmployee,
+  CarrierHistoryEvent,
   CarrierPackage,
   CarrierPackagePayload,
+  CarrierVehicle,
 } from '@/types/users'
 
 interface Envelope<T> {
@@ -37,6 +40,19 @@ export function carrierDesk(client: AxiosInstance, prefix: string) {
       },
       async show(id: number): Promise<Carrier> {
         const { data } = await client.get<Envelope<Carrier>>(`${carriers}/${id}`)
+        return data.data
+      },
+      /* the carrier sheet's sections */
+      async employees(id: number): Promise<CarrierEmployee[]> {
+        const { data } = await client.get<Envelope<CarrierEmployee[]>>(`${carriers}/${id}/employees`)
+        return data.data
+      },
+      async vehicles(id: number): Promise<CarrierVehicle[]> {
+        const { data } = await client.get<Envelope<CarrierVehicle[]>>(`${carriers}/${id}/vehicles`)
+        return data.data
+      },
+      async history(id: number): Promise<CarrierHistoryEvent[]> {
+        const { data } = await client.get<Envelope<CarrierHistoryEvent[]>>(`${carriers}/${id}/history`)
         return data.data
       },
       async approve(id: number): Promise<void> {
