@@ -27,10 +27,26 @@ mobile-app (IziDriver) bilan bog'lanmaydi.
    ```
    * * * * * cd <papka> && php artisan schedule:run >> /dev/null 2>&1
    ```
-6. **Queue worker** (supervisor orqali):
+6. **Queue worker** (supervisor orqali). Ikkala navbatni tinglaydi: bildirishnomalar `notifications`
+   navbatiga tushadi. `--timeout` eng uzun ishdan (ma'lumot manbalarini yangilash, 30 daqiqa) katta bo'ladi:
    ```
-   php <papka>/artisan queue:work --sleep=3 --tries=1 --max-time=3600
+   php <papka>/artisan queue:work --queue=default,notifications --sleep=3 --tries=1 --timeout=1800 --max-time=3600
    ```
+   `/etc/supervisor/conf.d/izicarrier-worker.conf`:
+   ```ini
+   [program:izicarrier-worker]
+   command=php <papka>/artisan queue:work --queue=default,notifications --sleep=3 --tries=1 --timeout=1800 --max-time=3600
+   directory=<papka>
+   user=www-data
+   numprocs=1
+   autostart=true
+   autorestart=true
+   stopwaitsecs=1810
+   redirect_stderr=true
+   stdout_logfile=<papka>/storage/logs/worker.log
+   ```
+   Keyin: `sudo supervisorctl reread && sudo supervisorctl update && sudo supervisorctl status`.
+   Har deploydan keyin: `php artisan queue:restart`.
 7. **Fayl huquqlari.** `storage` va `bootstrap/cache` papkalariga web server yoza olishi kerak.
 
 ## Dasturchi ishga tushiradi
@@ -57,6 +73,7 @@ DB_USERNAME=izicarrier
 DB_PASSWORD=<server odami bergan parol>
 
 QUEUE_CONNECTION=database
+DB_QUEUE_RETRY_AFTER=1900          # worker --timeout (1800) dan katta: uzun yangilash ikki marta ishlamasin
 BROADCAST_CONNECTION=pusher        # chat real vaqtda ishlashi uchun (+ PUSHER_* kalitlari)
 ZANJEER_API_URL=...                # EGS yuklari
 ZANJEER_API_TOKEN=...

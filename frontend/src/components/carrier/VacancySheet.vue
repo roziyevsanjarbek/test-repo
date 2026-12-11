@@ -33,6 +33,8 @@ const vacancy = ref<Vacancy | null>(null)
 const apps = ref<VacancyApplication[]>([])
 const loading = ref(false)
 const loadError = ref('')
+// the frame the preview is drawn in
+const device = ref<'iphone' | 'samsung'>('iphone')
 
 async function load(id: number): Promise<void> {
   loading.value = true
@@ -342,33 +344,59 @@ const history = computed<TimelineRow[]>(() => {
     <!-- how a driver sees it in the app -->
     <template v-if="vacancy" #section-preview>
       <p class="rs-muted preview-hint">{{ $t('carrier.sheet.vac.preview_hint') }}</p>
-      <div class="phone">
-        <div class="phone__screen">
-          <div class="pv-company">
-            <span class="pv-logo">
-              <img v-if="carrier?.logo?.url" :src="carrier.logo.url" alt="" />
-              <template v-else>{{ initials(carrier?.company_name) }}</template>
+      <div class="device-switch">
+        <button v-for="d in (['iphone', 'samsung'] as const)" :key="d" type="button" :class="{ on: device === d }" @click="device = d">
+          {{ d === 'iphone' ? 'iPhone' : 'Samsung Galaxy' }}
+        </button>
+      </div>
+      <div class="device" :class="`device--${device}`">
+        <span class="device__key device__key--a" />
+        <span class="device__key device__key--b" />
+        <span class="device__key device__key--c" />
+        <span class="device__key device__key--power" />
+        <div class="device__screen">
+          <div class="sbar">
+            <span class="sbar__time">9:41</span>
+            <span class="sbar__cam" />
+            <span class="sbar__icons">
+              <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+              <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.6c2.2 0 4.2.9 5.7 2.3l1.3-1.4A9.8 9.8 0 0 0 8 .7 9.8 9.8 0 0 0 1 3.5l1.3 1.4A8 8 0 0 1 8 2.6Zm0 3.7c1.2 0 2.3.5 3.1 1.2l1.3-1.4A6.4 6.4 0 0 0 8 4.4c-1.7 0-3.2.6-4.4 1.7l1.3 1.4c.8-.7 1.9-1.2 3.1-1.2Zm0 3.6c-.6 0-1 .2-1.4.5L8 11.9l1.4-1.5c-.4-.3-.8-.5-1.4-.5Z" /></svg>
+              <span class="batt"><span /></span>
             </span>
-            <span>{{ carrier?.company_name }}</span>
           </div>
-          <h4 class="pv-title">{{ vacancy.title }}</h4>
-          <p class="pv-pay">{{ salary }}</p>
-          <div class="pv-chips">
-            <span v-if="typeLabel(vacancy.employment_type)">{{ typeLabel(vacancy.employment_type) }}</span>
-            <span v-for="c in vacancy.license_categories" :key="c">{{ c }}</span>
-            <span v-if="vacancy.min_experience_years">{{ $t('carrier.vacancy.min_experience', { n: vacancy.min_experience_years }) }}</span>
-            <span v-for="a in areas.slice(0, 3)" :key="a">{{ a }}</span>
+          <div class="appbar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+            <span>{{ $t('carrier.sheet.kinds.vacancy') }}</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg>
           </div>
-          <p class="pv-text">{{ vacancy.description || $t('carrier.sheet.vac.no_description') }}</p>
-          <template v-if="vacancy.responsibilities?.length">
-            <b class="pv-sub">{{ $t('carrier.sheet.vac.duties') }}</b>
-            <ul class="pv-list"><li v-for="(r, i) in vacancy.responsibilities" :key="i">{{ r }}</li></ul>
-          </template>
-          <template v-if="vacancy.requirements?.length">
-            <b class="pv-sub">{{ $t('carrier.sheet.vac.requirements') }}</b>
-            <ul class="pv-list"><li v-for="(r, i) in vacancy.requirements" :key="i">{{ r }}</li></ul>
-          </template>
-          <span class="pv-apply">{{ $t('carrier.sheet.vac.apply') }}</span>
+          <div class="pv-scroll">
+            <div class="pv-company">
+              <span class="pv-logo">
+                <img v-if="carrier?.logo?.url" :src="carrier.logo.url" alt="" />
+                <template v-else>{{ initials(carrier?.company_name) }}</template>
+              </span>
+              <span>{{ carrier?.company_name }}</span>
+            </div>
+            <h4 class="pv-title">{{ vacancy.title }}</h4>
+            <p class="pv-pay">{{ salary }}</p>
+            <div class="pv-chips">
+              <span v-if="typeLabel(vacancy.employment_type)">{{ typeLabel(vacancy.employment_type) }}</span>
+              <span v-for="c in vacancy.license_categories" :key="c">{{ c }}</span>
+              <span v-if="vacancy.min_experience_years">{{ $t('carrier.vacancy.min_experience', { n: vacancy.min_experience_years }) }}</span>
+              <span v-for="a in areas.slice(0, 3)" :key="a">{{ a }}</span>
+            </div>
+            <p class="pv-text">{{ vacancy.description || $t('carrier.sheet.vac.no_description') }}</p>
+            <template v-if="vacancy.responsibilities?.length">
+              <b class="pv-sub">{{ $t('carrier.sheet.vac.duties') }}</b>
+              <ul class="pv-list"><li v-for="(r, i) in vacancy.responsibilities" :key="i">{{ r }}</li></ul>
+            </template>
+            <template v-if="vacancy.requirements?.length">
+              <b class="pv-sub">{{ $t('carrier.sheet.vac.requirements') }}</b>
+              <ul class="pv-list"><li v-for="(r, i) in vacancy.requirements" :key="i">{{ r }}</li></ul>
+            </template>
+          </div>
+          <div class="pv-foot"><span class="pv-apply">{{ $t('carrier.sheet.vac.apply') }}</span></div>
+          <span class="homebar" />
         </div>
       </div>
     </template>
@@ -652,25 +680,215 @@ const history = computed<TimelineRow[]>(() => {
 .preview-hint {
   margin: 0;
 }
-.phone {
+.device-switch {
+  display: inline-flex;
   align-self: center;
+  padding: 3px;
   border: 1px solid var(--border);
-  width: 360px;
-  max-width: 100%;
-  padding: 12px;
-  border-radius: 36px;
-  background: #11181c;
-  box-shadow: var(--shadow-md);
+  border-radius: 10px;
+  background: var(--nested-bg);
 }
-.phone__screen {
+.device-switch button {
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.device-switch button.on {
+  background: var(--el-color-primary);
+  color: #fff;
+}
+
+/* the handset: a thin metal rim, a black bezel and the screen inside */
+.device {
+  position: relative;
+  align-self: center;
+  width: 330px;
+  max-width: calc(100% - 16px);
+  margin: 6px 0 12px;
+  padding: 10px;
+  border-radius: 55px;
+  background: #050506;
+  box-shadow:
+    0 0 0 2px #9a9ca1,
+    0 0 0 3.5px #5d6065,
+    0 0 0 4px #2a2c30,
+    0 28px 50px -18px rgba(0, 0, 0, 0.5);
+}
+.device--samsung {
+  padding: 7px;
+  border-radius: 38px;
+  box-shadow:
+    0 0 0 2px #3c3f44,
+    0 0 0 3px #1d1f22,
+    0 28px 50px -18px rgba(0, 0, 0, 0.5);
+}
+.device__key {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6d7075, #a5a8ad);
+}
+.device--iphone .device__key--a { left: -7px; top: 112px; height: 26px; }
+.device--iphone .device__key--b { left: -7px; top: 160px; height: 50px; }
+.device--iphone .device__key--c { left: -7px; top: 222px; height: 50px; }
+.device--iphone .device__key--power { right: -7px; top: 180px; height: 78px; transform: scaleX(-1); }
+.device--samsung .device__key { background: linear-gradient(90deg, #2a2c30, #4a4d52); }
+.device--samsung .device__key--a,
+.device--samsung .device__key--b { display: none; }
+.device--samsung .device__key--c { right: -6px; top: 130px; height: 70px; transform: scaleX(-1); }
+.device--samsung .device__key--power { right: -6px; top: 220px; height: 40px; transform: scaleX(-1); }
+
+.device__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border-radius: 45px;
+  background: #fff;
+  color: #11181c;
+}
+.device--samsung .device__screen {
+  border-radius: 31px;
+}
+
+/* status bar: the clock, the camera cut-out, signal, wi-fi and battery */
+.sbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 48px;
+  padding: 0 26px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+.sbar__time { justify-self: center; }
+.sbar__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: center;
+}
+.sbar__icons svg { fill: #11181c; }
+.sbar__cam {
+  width: 96px;
+  height: 28px;
+  border-radius: 999px;
+  background: #000;
+}
+.batt {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 12px;
+  padding: 1.5px;
+  border: 1px solid rgba(17, 24, 28, 0.4);
+  border-radius: 4px;
+}
+.batt::after {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  top: 3.5px;
+  width: 1.5px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(17, 24, 28, 0.4);
+}
+.batt span {
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: 2px;
+  background: #11181c;
+}
+.device--samsung .sbar {
+  height: 34px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.device--samsung .sbar__time { justify-self: start; }
+.device--samsung .sbar__icons { justify-self: end; gap: 4px; }
+.device--samsung .sbar__cam {
+  width: 12px;
+  height: 12px;
+}
+.device--samsung .batt {
+  width: 10px;
+  height: 15px;
+  padding: 1px;
+  border-radius: 2px;
+}
+.device--samsung .batt::after {
+  right: 2.5px;
+  top: -3px;
+  width: 3px;
+  height: 1.5px;
+}
+.device--samsung .batt span {
+  width: 100%;
+  height: 100%;
+  clip-path: inset(20% 0 0 0);
+}
+
+.appbar {
+  display: grid;
+  grid-template-columns: 24px 1fr 24px;
+  align-items: center;
+  padding: 4px 16px 12px;
+  border-bottom: 1px solid #eef1f2;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  flex-shrink: 0;
+}
+.device--samsung .appbar {
+  text-align: left;
+  grid-template-columns: 24px 1fr 24px;
+  gap: 8px;
+}
+.pv-scroll {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 520px;
-  padding: 22px 18px 18px;
-  border-radius: 26px;
+  min-height: 0;
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.pv-scroll::-webkit-scrollbar { display: none; }
+.pv-foot {
+  padding: 10px 16px 30px;
+  border-top: 1px solid #eef1f2;
   background: #fff;
-  color: #11181c;
+  flex-shrink: 0;
+}
+.device--samsung .pv-foot { padding-bottom: 22px; }
+.homebar {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 124px;
+  height: 5px;
+  border-radius: 3px;
+  background: #11181c;
+  transform: translateX(-50%);
+}
+.device--samsung .homebar {
+  width: 90px;
+  height: 4px;
+  bottom: 7px;
+  background: #8a9096;
 }
 .pv-company {
   display: flex;
@@ -696,8 +914,8 @@ const history = computed<TimelineRow[]>(() => {
   height: 100%;
   object-fit: cover;
 }
-.phone__screen .pv-title,
-html.dark .phone__screen .pv-title {
+.device__screen .pv-title,
+html.dark .device__screen .pv-title {
   margin: 0;
   color: #11181c;
   font-size: 20px;
@@ -741,7 +959,7 @@ html.dark .phone__screen .pv-title {
   color: #3a464e;
 }
 .pv-apply {
-  margin-top: auto;
+  display: block;
   padding: 13px;
   border-radius: 14px;
   background: #0b5560;
