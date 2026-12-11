@@ -1,0 +1,4192 @@
+{
+    "GET bakat-kazavtajuli": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "message": "string",
+                "status": "string"
+            }
+        }
+    },
+    "GET chat/conversations": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "avatar": "null",
+                            "id": "number",
+                            "is_muted": "bool",
+                            "is_pinned": "bool",
+                            "is_unclaimed_support": "bool",
+                            "last_message": "null|string",
+                            "last_message_at": "null|string",
+                            "last_message_mine": "bool",
+                            "muted_until": "null",
+                            "name": "string",
+                            "participant": {
+                                "object": {
+                                    "avatar": "null",
+                                    "id": "number",
+                                    "name": "string",
+                                    "type": "string"
+                                },
+                                "nullable": true
+                            },
+                            "pinned_at": "null",
+                            "status": "string",
+                            "type": "string",
+                            "unread_count": "number"
+                        }
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "last_page": "number",
+                        "per_page": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET chat/conversations/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "conversation": {
+                    "object": {
+                        "avatar": "null",
+                        "id": "number",
+                        "name": "string",
+                        "participant": {
+                            "object": {
+                                "avatar": "null",
+                                "id": "number",
+                                "name": "string",
+                                "type": "string"
+                            }
+                        },
+                        "status": "string",
+                        "type": "string"
+                    }
+                },
+                "data": {
+                    "object": {
+                        "current_page": "number",
+                        "data": {
+                            "list": {
+                                "object": {
+                                    "audio_path": "null",
+                                    "audio_url": "null",
+                                    "conversation_id": "number",
+                                    "created_at": "string",
+                                    "edited_at": "null",
+                                    "file_path": "null",
+                                    "file_url": "null",
+                                    "id": "number",
+                                    "is_read": "bool",
+                                    "latitude": "null",
+                                    "longitude": "null",
+                                    "message": "string",
+                                    "reply_to": "null",
+                                    "reply_to_id": "null",
+                                    "sender": {
+                                        "object": {
+                                            "avatar": "null",
+                                            "id": "number",
+                                            "name": "string",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "sender_id": "number",
+                                    "sender_type": "string",
+                                    "type": "string",
+                                    "updated_at": "string"
+                                }
+                            }
+                        },
+                        "first_page_url": "string",
+                        "from": "number",
+                        "last_page": "number",
+                        "last_page_url": "string",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "next_page_url": "null",
+                        "path": "string",
+                        "per_page": "number",
+                        "prev_page_url": "null",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET chat/conversations/{id}/search": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "current_page": "number",
+                        "data": {
+                            "list": {
+                                "object": {
+                                    "audio_path": "null",
+                                    "audio_url": "null",
+                                    "conversation_id": "number",
+                                    "created_at": "string",
+                                    "edited_at": "null",
+                                    "file_path": "null",
+                                    "file_url": "null",
+                                    "id": "number",
+                                    "latitude": "null",
+                                    "longitude": "null",
+                                    "message": "string",
+                                    "reply_to": "null",
+                                    "reply_to_id": "null",
+                                    "sender": {
+                                        "object": {
+                                            "avatar": "null",
+                                            "id": "number",
+                                            "name": "string",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "sender_id": "number",
+                                    "sender_type": "string",
+                                    "type": "string",
+                                    "updated_at": "string"
+                                }
+                            }
+                        },
+                        "first_page_url": "string",
+                        "from": "number",
+                        "last_page": "number",
+                        "last_page_url": "string",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "next_page_url": "null",
+                        "path": "string",
+                        "per_page": "number",
+                        "prev_page_url": "null",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET chat/search": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "conversations": "[]",
+                        "messages": {
+                            "object": {
+                                "current_page": "number",
+                                "data": {
+                                    "list": {
+                                        "object": {
+                                            "audio_path": "null",
+                                            "audio_url": "null",
+                                            "conversation_id": "number",
+                                            "created_at": "string",
+                                            "edited_at": "null",
+                                            "file_path": "null",
+                                            "file_url": "null",
+                                            "id": "number",
+                                            "latitude": "null",
+                                            "longitude": "null",
+                                            "message": "string",
+                                            "reply_to_id": "null",
+                                            "sender": {
+                                                "object": {
+                                                    "avatar": "null",
+                                                    "id": "number",
+                                                    "name": "string",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "sender_id": "number",
+                                            "sender_type": "string",
+                                            "type": "string",
+                                            "updated_at": "string"
+                                        }
+                                    }
+                                },
+                                "first_page_url": "string",
+                                "from": "number",
+                                "last_page": "number",
+                                "last_page_url": "string",
+                                "links": {
+                                    "list": {
+                                        "object": {
+                                            "active": "bool",
+                                            "label": "string",
+                                            "page": "null|number",
+                                            "url": "null|string"
+                                        }
+                                    }
+                                },
+                                "next_page_url": "null",
+                                "path": "string",
+                                "per_page": "number",
+                                "prev_page_url": "null",
+                                "to": "number",
+                                "total": "number"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET chat/unread-stats": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "total": "number",
+                        "unread_by_conversation": {
+                            "map": "number"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/applications": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "applied_at": "string",
+                            "created_at": "string",
+                            "documents_summary": {
+                                "object": {
+                                    "approved": "number",
+                                    "to_review": "number",
+                                    "to_send": "number",
+                                    "total": "number"
+                                }
+                            },
+                            "driver_id": "number",
+                            "id": "number",
+                            "interview": "null",
+                            "is_late": "bool",
+                            "message": "null",
+                            "offer": "null",
+                            "rejection_reason": "null",
+                            "stage_deadline_at": "string",
+                            "status": "string",
+                            "status_changed_at": "string",
+                            "updated_at": "string",
+                            "vacancy": {
+                                "object": {
+                                    "carrier": {
+                                        "object": {
+                                            "company_name": "string",
+                                            "id": "number"
+                                        }
+                                    },
+                                    "employment_type": "null",
+                                    "id": "number",
+                                    "published_at": "string",
+                                    "salary_currency": "null",
+                                    "salary_from": "null",
+                                    "salary_to": "null",
+                                    "status": "string",
+                                    "title": "string"
+                                }
+                            },
+                            "vacancy_id": "number"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/applications/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "applied_at": "string",
+                        "created_at": "string",
+                        "documents": "[]",
+                        "driver_id": "number",
+                        "events": "[]",
+                        "id": "number",
+                        "interview": "null",
+                        "is_late": "bool",
+                        "message": "null",
+                        "offer": "null",
+                        "rejection_reason": "null",
+                        "stage_deadline_at": "string",
+                        "status": "string",
+                        "status_changed_at": "string",
+                        "updated_at": "string",
+                        "vacancy": {
+                            "object": {
+                                "carrier": {
+                                    "object": {
+                                        "company_name": "string",
+                                        "id": "number"
+                                    }
+                                },
+                                "employment_type": "null",
+                                "id": "number",
+                                "published_at": "string",
+                                "salary_currency": "null",
+                                "salary_from": "null",
+                                "salary_to": "null",
+                                "status": "string",
+                                "title": "string"
+                            }
+                        },
+                        "vacancy_id": "number"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/avatar": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/assignments": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "accepted_at": "string",
+                            "assigned_at": "string",
+                            "cancel_reason": "null",
+                            "cancelled_at": "null",
+                            "cargo_trip_job_id": "number",
+                            "carrier": {
+                                "object": {
+                                    "company_name": "string",
+                                    "id": "number"
+                                }
+                            },
+                            "completed_at": "null",
+                            "driver": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "id": "number",
+                            "notes": "null",
+                            "price": {
+                                "object": {
+                                    "advance_amount": "null",
+                                    "amount": "number",
+                                    "currency": "string"
+                                }
+                            },
+                            "started_at": "string",
+                            "status": "string",
+                            "status_label": "string",
+                            "trip_job": {
+                                "object": {
+                                    "advance_amount": "null",
+                                    "cancel_reason": "null",
+                                    "cancelled_at": "null",
+                                    "carrier": {
+                                        "object": {
+                                            "company_name": "string",
+                                            "id": "number"
+                                        }
+                                    },
+                                    "created_at": "string",
+                                    "expires_at": "null",
+                                    "id": "number",
+                                    "pay_amount": "number",
+                                    "pay_currency": {
+                                        "object": {
+                                            "code": "string",
+                                            "id": "number",
+                                            "symbol": "string"
+                                        }
+                                    },
+                                    "payment_terms": "null",
+                                    "published_at": "string",
+                                    "requirements": "null",
+                                    "route": {
+                                        "object": {
+                                            "cargo_name": "string",
+                                            "from": {
+                                                "object": {
+                                                    "address": "string",
+                                                    "city": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "city_id": "number",
+                                                    "country": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "country_id": "number",
+                                                    "id": "number",
+                                                    "latitude": "number",
+                                                    "longitude": "number",
+                                                    "state": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "state_id": "number"
+                                                }
+                                            },
+                                            "loading_at": "string",
+                                            "to": {
+                                                "object": {
+                                                    "address": "string",
+                                                    "city": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "city_id": "number",
+                                                    "country": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "country_id": "number",
+                                                    "id": "number",
+                                                    "latitude": "number",
+                                                    "longitude": "number",
+                                                    "state": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "state_id": "number"
+                                                }
+                                            },
+                                            "transport_type": "null",
+                                            "unloading_at": "null",
+                                            "weight": "null"
+                                        }
+                                    },
+                                    "status": "string",
+                                    "status_label": "string",
+                                    "vehicle": "null"
+                                }
+                            },
+                            "vehicle": "null"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/assignments/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "accepted_at": "string",
+                        "assigned_at": "string",
+                        "cancel_reason": "null",
+                        "cancelled_at": "null",
+                        "cargo_trip_job_id": "number",
+                        "carrier": {
+                            "object": {
+                                "company_name": "string",
+                                "id": "number"
+                            }
+                        },
+                        "completed_at": "null",
+                        "driver": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "id": "number",
+                        "notes": "null",
+                        "price": {
+                            "object": {
+                                "advance_amount": "null",
+                                "amount": "number",
+                                "currency": "string"
+                            }
+                        },
+                        "started_at": "string",
+                        "status": "string",
+                        "status_label": "string",
+                        "trip_job": {
+                            "object": {
+                                "advance_amount": "null",
+                                "cancel_reason": "null",
+                                "cancelled_at": "null",
+                                "carrier": {
+                                    "object": {
+                                        "company_name": "string",
+                                        "id": "number"
+                                    }
+                                },
+                                "created_at": "string",
+                                "expires_at": "null",
+                                "id": "number",
+                                "pay_amount": "number",
+                                "pay_currency": {
+                                    "object": {
+                                        "code": "string",
+                                        "id": "number",
+                                        "symbol": "string"
+                                    }
+                                },
+                                "payment_terms": "null",
+                                "published_at": "string",
+                                "requirements": "null",
+                                "route": {
+                                    "object": {
+                                        "cargo_name": "string",
+                                        "from": {
+                                            "object": {
+                                                "address": "string",
+                                                "city": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "city_id": "number",
+                                                "country": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "country_id": "number",
+                                                "id": "number",
+                                                "latitude": "number",
+                                                "longitude": "number",
+                                                "state": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "state_id": "number"
+                                            }
+                                        },
+                                        "loading_at": "string",
+                                        "to": {
+                                            "object": {
+                                                "address": "string",
+                                                "city": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "city_id": "number",
+                                                "country": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "country_id": "number",
+                                                "id": "number",
+                                                "latitude": "number",
+                                                "longitude": "number",
+                                                "state": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "state_id": "number"
+                                            }
+                                        },
+                                        "transport_type": "null",
+                                        "unloading_at": "null",
+                                        "weight": "null"
+                                    }
+                                },
+                                "status": "string",
+                                "status_label": "string",
+                                "vehicle": "null"
+                            }
+                        },
+                        "vehicle": "null"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/assignments/{id}/tracking": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "assignment_id": "number",
+                        "route": {
+                            "object": {
+                                "from": {
+                                    "object": {
+                                        "address": "string",
+                                        "city": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "city_id": "number",
+                                        "country": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "country_id": "number",
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "state": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "state_id": "number"
+                                    }
+                                },
+                                "to": {
+                                    "object": {
+                                        "address": "string",
+                                        "city": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "city_id": "number",
+                                        "country": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "country_id": "number",
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "state": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "state_id": "number"
+                                    }
+                                }
+                            }
+                        },
+                        "status_history": "[]"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/trip-job-applications": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "cargo_trip_job_id": "number",
+                            "created_at": "string",
+                            "driver": {
+                                "object": {
+                                    "avatar": "null",
+                                    "experience_years": "number",
+                                    "id": "number",
+                                    "name": "string",
+                                    "phone_number": "string",
+                                    "rating": "number",
+                                    "rating_count": "number"
+                                }
+                            },
+                            "id": "number",
+                            "job": {
+                                "object": {
+                                    "advance_amount": "null",
+                                    "cancel_reason": "null",
+                                    "cancelled_at": "null",
+                                    "carrier": {
+                                        "object": {
+                                            "company_name": "string",
+                                            "id": "number"
+                                        }
+                                    },
+                                    "created_at": "string",
+                                    "expires_at": "null",
+                                    "id": "number",
+                                    "pay_amount": "number",
+                                    "pay_currency": {
+                                        "object": {
+                                            "code": "string",
+                                            "id": "number",
+                                            "symbol": "string"
+                                        }
+                                    },
+                                    "payment_terms": "null",
+                                    "published_at": "string",
+                                    "requirements": "null",
+                                    "route": {
+                                        "object": {
+                                            "cargo_name": "string",
+                                            "from": {
+                                                "object": {
+                                                    "address": "string",
+                                                    "city": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "city_id": "number",
+                                                    "country": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "country_id": "number",
+                                                    "id": "number",
+                                                    "latitude": "number",
+                                                    "longitude": "number",
+                                                    "state": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "state_id": "number"
+                                                }
+                                            },
+                                            "loading_at": "string",
+                                            "to": {
+                                                "object": {
+                                                    "address": "string",
+                                                    "city": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "city_id": "number",
+                                                    "country": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "country_id": "number",
+                                                    "id": "number",
+                                                    "latitude": "number",
+                                                    "longitude": "number",
+                                                    "state": {
+                                                        "object": {
+                                                            "id": "number",
+                                                            "name": "string"
+                                                        }
+                                                    },
+                                                    "state_id": "number"
+                                                }
+                                            },
+                                            "transport_type": "null",
+                                            "unloading_at": "null",
+                                            "weight": "null"
+                                        }
+                                    },
+                                    "status": "string",
+                                    "status_label": "string"
+                                }
+                            },
+                            "message": "null",
+                            "rejection_reason": "null",
+                            "responded_at": "null",
+                            "status": "string",
+                            "status_label": "string"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/trip-job-applications/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "cargo_trip_job_id": "number",
+                        "created_at": "string",
+                        "driver": {
+                            "object": {
+                                "avatar": "null",
+                                "experience_years": "number",
+                                "id": "number",
+                                "name": "string",
+                                "phone_number": "string",
+                                "rating": "number",
+                                "rating_count": "number"
+                            }
+                        },
+                        "id": "number",
+                        "job": {
+                            "object": {
+                                "advance_amount": "null",
+                                "cancel_reason": "null",
+                                "cancelled_at": "null",
+                                "carrier": {
+                                    "object": {
+                                        "company_name": "string",
+                                        "id": "number"
+                                    }
+                                },
+                                "created_at": "string",
+                                "expires_at": "null",
+                                "id": "number",
+                                "pay_amount": "number",
+                                "pay_currency": {
+                                    "object": {
+                                        "code": "string",
+                                        "id": "number",
+                                        "symbol": "string"
+                                    }
+                                },
+                                "payment_terms": "null",
+                                "published_at": "string",
+                                "requirements": "null",
+                                "route": {
+                                    "object": {
+                                        "cargo_name": "string",
+                                        "from": {
+                                            "object": {
+                                                "address": "string",
+                                                "city": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "city_id": "number",
+                                                "country": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "country_id": "number",
+                                                "id": "number",
+                                                "latitude": "number",
+                                                "longitude": "number",
+                                                "state": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "state_id": "number"
+                                            }
+                                        },
+                                        "loading_at": "string",
+                                        "to": {
+                                            "object": {
+                                                "address": "string",
+                                                "city": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "city_id": "number",
+                                                "country": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "country_id": "number",
+                                                "id": "number",
+                                                "latitude": "number",
+                                                "longitude": "number",
+                                                "state": {
+                                                    "object": {
+                                                        "id": "number",
+                                                        "name": "string"
+                                                    }
+                                                },
+                                                "state_id": "number"
+                                            }
+                                        },
+                                        "transport_type": "null",
+                                        "unloading_at": "null",
+                                        "weight": "null"
+                                    }
+                                },
+                                "status": "string",
+                                "status_label": "string"
+                            }
+                        },
+                        "message": "null",
+                        "rejection_reason": "null",
+                        "responded_at": "null",
+                        "status": "string",
+                        "status_label": "string"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/trip-jobs": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "advance_amount": "null|number",
+                            "cancel_reason": "null",
+                            "cancelled_at": "null",
+                            "carrier": {
+                                "object": {
+                                    "company_name": "string",
+                                    "id": "number"
+                                }
+                            },
+                            "created_at": "string",
+                            "expires_at": "null",
+                            "id": "number",
+                            "pay_amount": "number",
+                            "pay_currency": {
+                                "object": {
+                                    "code": "string",
+                                    "id": "number",
+                                    "symbol": "string"
+                                }
+                            },
+                            "payment_terms": "null|string",
+                            "published_at": "string",
+                            "requirements": "null|string",
+                            "route": {
+                                "object": {
+                                    "cargo_name": "string",
+                                    "from": {
+                                        "object": {
+                                            "address": "string",
+                                            "city": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "city_id": "number",
+                                            "country": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "country_id": "number",
+                                            "id": "number",
+                                            "latitude": "number",
+                                            "longitude": "number",
+                                            "state": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "state_id": "number"
+                                        }
+                                    },
+                                    "loading_at": "string",
+                                    "to": {
+                                        "object": {
+                                            "address": "null|string",
+                                            "city": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "city_id": "number",
+                                            "country": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "country_id": "number",
+                                            "id": "number",
+                                            "latitude": "number",
+                                            "longitude": "number",
+                                            "state": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "state_id": "number"
+                                        }
+                                    },
+                                    "transport_type": {
+                                        "object": {
+                                            "id": "number",
+                                            "name": "string"
+                                        },
+                                        "nullable": true
+                                    },
+                                    "unloading_at": "null",
+                                    "weight": "null|number"
+                                }
+                            },
+                            "status": "string",
+                            "status_label": "string",
+                            "vehicle": "null"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/marketplace/trip-jobs/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "advance_amount": "null",
+                        "cancel_reason": "null",
+                        "cancelled_at": "null",
+                        "carrier": {
+                            "object": {
+                                "company_name": "string",
+                                "id": "number"
+                            }
+                        },
+                        "created_at": "string",
+                        "expires_at": "null",
+                        "id": "number",
+                        "pay_amount": "number",
+                        "pay_currency": {
+                            "object": {
+                                "code": "string",
+                                "id": "number",
+                                "symbol": "string"
+                            }
+                        },
+                        "payment_terms": "null",
+                        "published_at": "string",
+                        "requirements": "null",
+                        "route": {
+                            "object": {
+                                "cargo_name": "string",
+                                "from": {
+                                    "object": {
+                                        "address": "string",
+                                        "city": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "city_id": "number",
+                                        "country": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "country_id": "number",
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "state": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "state_id": "number"
+                                    }
+                                },
+                                "loading_at": "string",
+                                "to": {
+                                    "object": {
+                                        "address": "string",
+                                        "city": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "city_id": "number",
+                                        "country": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "country_id": "number",
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "state": {
+                                            "object": {
+                                                "id": "number",
+                                                "name": "string"
+                                            }
+                                        },
+                                        "state_id": "number"
+                                    }
+                                },
+                                "transport_type": "null",
+                                "unloading_at": "null",
+                                "weight": "null"
+                            }
+                        },
+                        "status": "string",
+                        "status_label": "string",
+                        "vehicle": "null"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/my-documents": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": {
+                    "object": {
+                        "key": "string",
+                        "params": "[]"
+                    }
+                },
+                "status": "bool"
+            }
+        }
+    },
+    "GET driver/nearby": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "checkpoints": {
+                            "list": {
+                                "object": {
+                                    "canceled": "number",
+                                    "country": {
+                                        "object": {
+                                            "code": "string",
+                                            "flag": "string",
+                                            "name": "null|string"
+                                        }
+                                    },
+                                    "date": "string",
+                                    "distance_km": "number",
+                                    "id": "number",
+                                    "in_queue": "number",
+                                    "latitude": "number",
+                                    "longitude": "number",
+                                    "name": "string",
+                                    "passed": "number",
+                                    "updated_at": "null"
+                                }
+                            }
+                        },
+                        "fuel_station": {
+                            "object": {
+                                "address": "null",
+                                "brand": "null",
+                                "country": {
+                                    "object": {
+                                        "code": "string",
+                                        "flag": "string",
+                                        "name": "null"
+                                    }
+                                },
+                                "distance_km": "number",
+                                "fuel_types": "[]",
+                                "fuels": "[]",
+                                "id": "number",
+                                "latitude": "number",
+                                "longitude": "number",
+                                "name": "string",
+                                "synced_at": "null"
+                            }
+                        },
+                        "location": {
+                            "object": {
+                                "lat": "number",
+                                "lng": "number"
+                            }
+                        },
+                        "parking": {
+                            "object": {
+                                "address": "null",
+                                "assessment": "null",
+                                "comfort_level": "number",
+                                "company": "null",
+                                "contacts": {
+                                    "object": {
+                                        "email": "null",
+                                        "phone": "null",
+                                        "website": "null"
+                                    }
+                                },
+                                "country": {
+                                    "object": {
+                                        "code": "string",
+                                        "flag": "string",
+                                        "name": "null"
+                                    }
+                                },
+                                "distance_km": "number",
+                                "id": "number",
+                                "latitude": "number",
+                                "longitude": "number",
+                                "name": "string",
+                                "nearest_town": "null",
+                                "road": "null",
+                                "security_level": "number",
+                                "services": {
+                                    "list": "string"
+                                },
+                                "slots": "null",
+                                "source": "string",
+                                "synced_at": "null",
+                                "tariff": {
+                                    "object": {
+                                        "currency": "null",
+                                        "day": "null",
+                                        "hour": "null"
+                                    }
+                                },
+                                "zip": "null"
+                            }
+                        }
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/nearest-queries": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "current_page": "number",
+                "data": "[]",
+                "last_page": "number",
+                "per_page": "number",
+                "success": "bool",
+                "total": "number"
+            }
+        }
+    },
+    "GET driver/notifications": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "current_page": "number",
+                "data": {
+                    "list": {
+                        "object": {
+                            "created_at": "string",
+                            "driver_id": "number",
+                            "id": "number",
+                            "is_read": "number",
+                            "message": "string",
+                            "notifiable_id": "number",
+                            "notifiable_type": "string",
+                            "read_at": "null",
+                            "recipient_id": "number",
+                            "recipient_type": "string",
+                            "title": "string",
+                            "type": "string",
+                            "updated_at": "string"
+                        }
+                    }
+                },
+                "first_page_url": "string",
+                "from": "number",
+                "last_page": "number",
+                "last_page_url": "string",
+                "links": {
+                    "list": {
+                        "object": {
+                            "active": "bool",
+                            "label": "string",
+                            "page": "null|number",
+                            "url": "null|string"
+                        }
+                    }
+                },
+                "next_page_url": "null",
+                "path": "string",
+                "per_page": "number",
+                "prev_page_url": "null",
+                "to": "number",
+                "total": "number"
+            }
+        }
+    },
+    "GET driver/notifications/settings": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "categories": {
+                            "list": {
+                                "object": {
+                                    "description": "string",
+                                    "enabled": "bool",
+                                    "key": "string",
+                                    "label": "string"
+                                }
+                            }
+                        },
+                        "has_push_token": "bool",
+                        "push_enabled": "bool"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/notifications/undercount": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "count": "number",
+                            "service": "string"
+                        }
+                    }
+                },
+                "status": "bool",
+                "total": "number"
+            }
+        }
+    },
+    "GET driver/notifications/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "created_at": "string",
+                "driver_id": "number",
+                "id": "number",
+                "is_read": "bool",
+                "message": "string",
+                "notifiable_id": "number",
+                "notifiable_type": "string",
+                "read_at": "string",
+                "recipient_id": "number",
+                "recipient_type": "string",
+                "title": "string",
+                "type": "string",
+                "updated_at": "string"
+            }
+        }
+    },
+    "GET driver/parkings": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "address": "null",
+                            "assessment": "null",
+                            "comfort_level": "number",
+                            "company": "null",
+                            "contacts": {
+                                "object": {
+                                    "email": "null",
+                                    "phone": "null",
+                                    "website": "null"
+                                }
+                            },
+                            "country": {
+                                "object": {
+                                    "code": "string",
+                                    "flag": "string",
+                                    "name": "null"
+                                }
+                            },
+                            "distance_km": "number",
+                            "id": "number",
+                            "latitude": "number",
+                            "longitude": "number",
+                            "name": "string",
+                            "nearest_town": "null",
+                            "road": "null",
+                            "security_level": "number",
+                            "services": {
+                                "list": "string"
+                            },
+                            "slots": "null",
+                            "source": "string",
+                            "synced_at": "null",
+                            "tariff": {
+                                "object": {
+                                    "currency": "null",
+                                    "day": "null",
+                                    "hour": "null"
+                                }
+                            },
+                            "zip": "null"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/parkings/map": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "comfort_level": "number",
+                            "id": "number",
+                            "lat": "number",
+                            "lng": "number",
+                            "name": "string",
+                            "security_level": "number",
+                            "type": "string"
+                        }
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/parkings/summary": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "countries": {
+                            "list": {
+                                "object": {
+                                    "code": "string",
+                                    "flag": "string",
+                                    "name": "null|string",
+                                    "total": "number"
+                                }
+                            }
+                        },
+                        "security_levels": {
+                            "list": "number"
+                        },
+                        "services": {
+                            "list": {
+                                "object": {
+                                    "count": "number",
+                                    "key": "string"
+                                }
+                            }
+                        },
+                        "source": "string",
+                        "synced_at": "string",
+                        "total": "number",
+                        "with_details": "number"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/parkings/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "address": "null",
+                        "assessment": "null",
+                        "comfort_level": "number",
+                        "company": "null",
+                        "contacts": {
+                            "object": {
+                                "email": "null",
+                                "phone": "null",
+                                "website": "null"
+                            }
+                        },
+                        "country": {
+                            "object": {
+                                "code": "string",
+                                "flag": "string",
+                                "name": "null"
+                            }
+                        },
+                        "distance_km": "null",
+                        "id": "number",
+                        "latitude": "number",
+                        "longitude": "number",
+                        "name": "string",
+                        "nearby": "[]",
+                        "nearest_town": "null",
+                        "road": "null",
+                        "security_level": "number",
+                        "services": {
+                            "list": "string"
+                        },
+                        "slots": "null",
+                        "source": "string",
+                        "synced_at": "null",
+                        "tariff": {
+                            "object": {
+                                "currency": "null",
+                                "day": "null",
+                                "hour": "null"
+                            }
+                        },
+                        "zip": "null"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/privacy-policy": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "accepted_at": "null",
+                        "accepted_version": "null",
+                        "current_version": "string",
+                        "needs_acceptance": "bool",
+                        "url": "string"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/profile": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "driver": {
+                    "object": {
+                        "additional_info": "null",
+                        "avatar": "null",
+                        "created_at": "string",
+                        "deleted_at": "null",
+                        "documents": "[]",
+                        "fio": "string",
+                        "id": "number",
+                        "is_online": "number",
+                        "is_verified": "string",
+                        "last_login_at": "null",
+                        "number": "null",
+                        "phone_number": "string",
+                        "telegram_chat_id": "null",
+                        "updated_at": "string"
+                    }
+                },
+                "message": {
+                    "object": {
+                        "key": "string",
+                        "params": "[]"
+                    }
+                },
+                "status": "bool"
+            }
+        }
+    },
+    "GET driver/raffle-tickets": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "created_at": "string",
+                            "id": "number",
+                            "is_winner": "bool",
+                            "period": "null",
+                            "ticket_code": "string",
+                            "trip_declaration": {
+                                "object": {
+                                    "id": "number",
+                                    "plate_number": "string"
+                                }
+                            },
+                            "won_at": "null"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/raffle-tickets/{id}/qr-code": {
+        "status": 200,
+        "type": "image/svg+xml"
+    },
+    "GET driver/resume/me": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "address": "null",
+                        "birth_date": "string",
+                        "description": "string",
+                        "desired_salary_from": "string",
+                        "experience_years": "number",
+                        "license_categories": {
+                            "list": "string"
+                        },
+                        "salary_currency": "string",
+                        "transport_types": "[]",
+                        "work_formats": "[]"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/saved-searches": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "created_at": "string",
+                            "filters": "null",
+                            "id": "number",
+                            "is_active": "bool",
+                            "last_notified_at": "null",
+                            "matches_count": "number",
+                            "name": "string",
+                            "notify_push": "bool",
+                            "notify_telegram": "bool",
+                            "search_type": "string"
+                        }
+                    }
+                },
+                "links": {
+                    "object": {
+                        "first": "string",
+                        "last": "string",
+                        "next": "null",
+                        "prev": "null"
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "path": "string",
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/saved-searches/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "created_at": "string",
+                        "filters": "null",
+                        "from_city": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "id": "number",
+                        "is_active": "bool",
+                        "last_notified_at": "null",
+                        "matches_count": "number",
+                        "name": "string",
+                        "notify_push": "bool",
+                        "notify_telegram": "bool",
+                        "search_type": "string",
+                        "to_city": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/service": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "service_active_count": "number",
+                        "service_completed_count": "number",
+                        "service_count": "number",
+                        "service_rejected_count": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/service-card-info/{key}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "card_holder_name": "string",
+                        "card_number": "string",
+                        "condition": "string",
+                        "created_at": "null",
+                        "id": "number",
+                        "is_active": "bool",
+                        "label": "string",
+                        "price": "string",
+                        "service_key": "string",
+                        "updated_at": "null"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/service-details": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "id": "number",
+                            "label": "string",
+                            "price": "string",
+                            "service_key": "string"
+                        }
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/service-history": {
+        "status": 500,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "exception": "string",
+                "file": "string",
+                "line": "number",
+                "message": "string",
+                "trace": {
+                    "list": {
+                        "object": {
+                            "class": "string",
+                            "file": "string",
+                            "function": "string",
+                            "line": "number",
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/services": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "border_name": "string",
+                            "completed_at": "null",
+                            "created_at": "string",
+                            "currency": "string",
+                            "details": {
+                                "object": {
+                                    "variant": "string"
+                                }
+                            },
+                            "documents": "[]",
+                            "driver_id": "number",
+                            "id": "number",
+                            "paid_at": "null",
+                            "price": "string",
+                            "rejection_reason": "null",
+                            "reviewed_at": "null",
+                            "service_date": "string",
+                            "status": "string",
+                            "status_label": "string",
+                            "time_from": "null",
+                            "time_to": "null",
+                            "type": "string",
+                            "type_label": "string"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/services/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "border_name": "string",
+                        "completed_at": "null",
+                        "created_at": "string",
+                        "currency": "string",
+                        "details": {
+                            "object": {
+                                "variant": "string"
+                            }
+                        },
+                        "documents": "[]",
+                        "driver_id": "number",
+                        "id": "number",
+                        "paid_at": "null",
+                        "price": "string",
+                        "rejection_reason": "null",
+                        "reviewed_at": "null",
+                        "service_date": "string",
+                        "status": "string",
+                        "status_history": {
+                            "list": {
+                                "object": {
+                                    "changed_by": "null",
+                                    "comment": "null",
+                                    "created_at": "string",
+                                    "from_status": "null",
+                                    "id": "number",
+                                    "to_status": "string",
+                                    "to_status_label": "string"
+                                }
+                            }
+                        },
+                        "status_label": "string",
+                        "time_from": "null",
+                        "time_to": "null",
+                        "type": "string",
+                        "type_label": "string"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/services/{id}/click-link": {
+        "status": 404,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/services/{type}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "active": {
+                            "object": {
+                                "border_name": "string",
+                                "completed_at": "null",
+                                "created_at": "string",
+                                "currency": "string",
+                                "details": {
+                                    "object": {
+                                        "variant": "string"
+                                    }
+                                },
+                                "documents": "[]",
+                                "driver_id": "number",
+                                "id": "number",
+                                "paid_at": "null",
+                                "price": "string",
+                                "rejection_reason": "null",
+                                "reviewed_at": "null",
+                                "service_date": "string",
+                                "status": "string",
+                                "status_history": {
+                                    "list": {
+                                        "object": {
+                                            "changed_by": "null",
+                                            "comment": "null",
+                                            "created_at": "string",
+                                            "from_status": "null",
+                                            "id": "number",
+                                            "to_status": "string",
+                                            "to_status_label": "string"
+                                        }
+                                    }
+                                },
+                                "status_label": "string",
+                                "time_from": "null",
+                                "time_to": "null",
+                                "type": "string",
+                                "type_label": "string"
+                            }
+                        },
+                        "pricing": "[]"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/services/{type}/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "border_name": "string",
+                        "completed_at": "null",
+                        "created_at": "string",
+                        "currency": "string",
+                        "details": {
+                            "object": {
+                                "variant": "string"
+                            }
+                        },
+                        "documents": "[]",
+                        "driver_id": "number",
+                        "id": "number",
+                        "paid_at": "null",
+                        "price": "string",
+                        "rejection_reason": "null",
+                        "reviewed_at": "null",
+                        "service_date": "string",
+                        "status": "string",
+                        "status_history": {
+                            "list": {
+                                "object": {
+                                    "changed_by": "null",
+                                    "comment": "null",
+                                    "created_at": "string",
+                                    "from_status": "null",
+                                    "id": "number",
+                                    "to_status": "string",
+                                    "to_status_label": "string"
+                                }
+                            }
+                        },
+                        "status_label": "string",
+                        "time_from": "null",
+                        "time_to": "null",
+                        "type": "string",
+                        "type_label": "string"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/trip-declarations": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "cmr_file_url": "string",
+                            "created_at": "string",
+                            "driver": {
+                                "object": {
+                                    "fio": "string",
+                                    "id": "number"
+                                }
+                            },
+                            "from": {
+                                "object": {
+                                    "city": "string",
+                                    "city_id": "number",
+                                    "country": "string",
+                                    "country_id": "number"
+                                }
+                            },
+                            "id": "number",
+                            "plate_number": "string",
+                            "raffle_ticket": {
+                                "object": {
+                                    "created_at": "string",
+                                    "id": "number",
+                                    "is_winner": "bool",
+                                    "ticket_code": "string",
+                                    "won_at": "null"
+                                }
+                            },
+                            "rejection_reason": "null",
+                            "reviewed_at": "null",
+                            "status": "string",
+                            "status_label": "string",
+                            "to": {
+                                "object": {
+                                    "city": "string",
+                                    "city_id": "number",
+                                    "country": "string",
+                                    "country_id": "number"
+                                }
+                            },
+                            "trailer_number": "null",
+                            "unloading_date": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/trip-declarations/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "cmr_file_url": "string",
+                        "created_at": "string",
+                        "driver": {
+                            "object": {
+                                "fio": "string",
+                                "id": "number"
+                            }
+                        },
+                        "from": {
+                            "object": {
+                                "city": "string",
+                                "city_id": "number",
+                                "country": "string",
+                                "country_id": "number"
+                            }
+                        },
+                        "id": "number",
+                        "plate_number": "string",
+                        "raffle_ticket": {
+                            "object": {
+                                "created_at": "string",
+                                "id": "number",
+                                "is_winner": "bool",
+                                "period": "null",
+                                "ticket_code": "string",
+                                "won_at": "null"
+                            }
+                        },
+                        "rejection_reason": "null",
+                        "reviewed_at": "null",
+                        "status": "string",
+                        "status_label": "string",
+                        "to": {
+                            "object": {
+                                "city": "string",
+                                "city_id": "number",
+                                "country": "string",
+                                "country_id": "number"
+                            }
+                        },
+                        "trailer_number": "null",
+                        "unloading_date": "string"
+                    }
+                }
+            }
+        }
+    },
+    "GET driver/truck-listings": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "barter_allowed": "bool",
+                            "brand": "string",
+                            "city": {
+                                "object": {
+                                    "id": "number",
+                                    "latitude": "number",
+                                    "longitude": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "city_id": "number",
+                            "completeness_percent": "number",
+                            "contact_phone": "string",
+                            "country": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "country_id": "number",
+                            "cover_url": "null",
+                            "created_at": "string",
+                            "credit_allowed": "bool",
+                            "currency": {
+                                "object": {
+                                    "code": "string",
+                                    "id": "number",
+                                    "symbol": "string"
+                                }
+                            },
+                            "currency_id": "number",
+                            "engine_condition_quick": "string",
+                            "had_accident_quick": "string",
+                            "id": "number",
+                            "installment_allowed": "bool",
+                            "media": "[]",
+                            "media_count": "number",
+                            "mileage_at_last_service": "null",
+                            "mileage_km": "number",
+                            "mileage_status": "string",
+                            "model": "string",
+                            "plate_hidden": "bool",
+                            "plate_number": "string",
+                            "price": "string",
+                            "price_type": "string",
+                            "published_at": "string",
+                            "rejection_reason": "null",
+                            "seller": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "rating": "number",
+                                    "rating_count": "number",
+                                    "type": "string"
+                                }
+                            },
+                            "service_history_exists": "string",
+                            "state": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "state_id": "number",
+                            "status": "string",
+                            "tires_condition_quick": "string",
+                            "transmission_condition_quick": "string",
+                            "transport_type": {
+                                "object": {
+                                    "id": "number",
+                                    "image_url": "string",
+                                    "name": "string"
+                                }
+                            },
+                            "transport_type_id": "number",
+                            "trust_score": "number",
+                            "vin": "string",
+                            "vin_verified": "bool",
+                            "year_commissioned": "null",
+                            "year_manufactured": "number"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "barter_allowed": "bool",
+                        "brand": "string",
+                        "city": {
+                            "object": {
+                                "id": "number",
+                                "latitude": "number",
+                                "longitude": "number",
+                                "name": "string"
+                            }
+                        },
+                        "city_id": "number",
+                        "completeness_percent": "number",
+                        "contact_phone": "string",
+                        "country": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "country_id": "number",
+                        "cover_url": "null",
+                        "created_at": "string",
+                        "credit_allowed": "bool",
+                        "currency": {
+                            "object": {
+                                "code": "string",
+                                "id": "number",
+                                "symbol": "string"
+                            }
+                        },
+                        "currency_id": "number",
+                        "details": {
+                            "object": {
+                                "accident_history": "null",
+                                "axle": "null",
+                                "brakes": "null",
+                                "cabin": "null",
+                                "defects": "[]",
+                                "electronics": "null",
+                                "engine": "null",
+                                "fuel_system": "null",
+                                "maintenance_records": "[]",
+                                "suspension_components": "[]",
+                                "tires": "[]",
+                                "transmission": "null"
+                            }
+                        },
+                        "documents": "[]",
+                        "engine_condition_quick": "string",
+                        "had_accident_quick": "string",
+                        "id": "number",
+                        "installment_allowed": "bool",
+                        "media": "[]",
+                        "media_count": "number",
+                        "mileage_at_last_service": "null",
+                        "mileage_km": "number",
+                        "mileage_status": "string",
+                        "model": "string",
+                        "plate_hidden": "bool",
+                        "plate_number": "string",
+                        "price": "string",
+                        "price_type": "string",
+                        "published_at": "string",
+                        "rejection_reason": "null",
+                        "seller": {
+                            "object": {
+                                "id": "number",
+                                "name": "string",
+                                "rating": "number",
+                                "rating_count": "number",
+                                "type": "string"
+                            }
+                        },
+                        "service_history_exists": "string",
+                        "state": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "state_id": "number",
+                        "status": "string",
+                        "tires_condition_quick": "string",
+                        "transmission_condition_quick": "string",
+                        "transport_type": {
+                            "object": {
+                                "id": "number",
+                                "image_url": "string",
+                                "name": "string"
+                            }
+                        },
+                        "transport_type_id": "number",
+                        "trust_score": "number",
+                        "vin": "string",
+                        "vin_verified": "bool",
+                        "year_commissioned": "null",
+                        "year_manufactured": "number"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}/defects": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}/documents": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}/maintenance-records": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}/media": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}/suspension-components": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/truck-listings/{id}/tires": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]",
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/vacancies": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "application_count": "number",
+                            "carrier": {
+                                "object": {
+                                    "company_name": "string",
+                                    "id": "number",
+                                    "locations": {
+                                        "list": {
+                                            "object": {
+                                                "address_line1": "string",
+                                                "city": "string",
+                                                "created_at": "string",
+                                                "id": "number",
+                                                "is_primary": "bool",
+                                                "name": "string",
+                                                "phone": "string",
+                                                "region": "string",
+                                                "updated_at": "string"
+                                            }
+                                        }
+                                    },
+                                    "logo": {
+                                        "object": {
+                                            "id": "number",
+                                            "url": "string"
+                                        },
+                                        "nullable": true
+                                    },
+                                    "years_in_business": "null|string"
+                                }
+                            },
+                            "created_at": "string",
+                            "description": "string",
+                            "employment_type": "null|string",
+                            "expires_at": "null|string",
+                            "has_trial": "bool",
+                            "id": "number",
+                            "is_favorite": "bool",
+                            "license_categories": "[]",
+                            "min_experience_years": "number",
+                            "my_application": {
+                                "object": {
+                                    "applied_at": "string",
+                                    "created_at": "string",
+                                    "driver_id": "number",
+                                    "id": "number",
+                                    "interview": "null",
+                                    "is_late": "bool",
+                                    "message": "null",
+                                    "offer": "null",
+                                    "rejection_reason": "null",
+                                    "stage_deadline_at": "string",
+                                    "status": "string",
+                                    "status_changed_at": "string",
+                                    "updated_at": "string",
+                                    "vacancy_id": "number"
+                                },
+                                "nullable": true
+                            },
+                            "published_at": "string",
+                            "required_documents": {
+                                "list": "string"
+                            },
+                            "requirements": {
+                                "list": "string",
+                                "nullable": true
+                            },
+                            "responsibilities": {
+                                "list": "string",
+                                "nullable": true
+                            },
+                            "salary_currency": "null|string",
+                            "salary_from": "null|number",
+                            "salary_to": "null|number",
+                            "states": "[]",
+                            "status": "string",
+                            "title": "string",
+                            "view_count": "number"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "string",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/vacancies/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "application_count": "number",
+                        "carrier": {
+                            "object": {
+                                "company_name": "string",
+                                "id": "number",
+                                "locations": "[]",
+                                "logo": "null",
+                                "years_in_business": "null"
+                            }
+                        },
+                        "created_at": "string",
+                        "description": "string",
+                        "employment_type": "null",
+                        "expires_at": "null",
+                        "has_trial": "bool",
+                        "id": "number",
+                        "is_favorite": "bool",
+                        "license_categories": "[]",
+                        "min_experience_years": "number",
+                        "my_application": {
+                            "object": {
+                                "applied_at": "string",
+                                "created_at": "string",
+                                "driver_id": "number",
+                                "id": "number",
+                                "interview": "null",
+                                "is_late": "bool",
+                                "message": "null",
+                                "offer": "null",
+                                "rejection_reason": "null",
+                                "stage_deadline_at": "string",
+                                "status": "string",
+                                "status_changed_at": "string",
+                                "updated_at": "string",
+                                "vacancy_id": "number"
+                            }
+                        },
+                        "published_at": "string",
+                        "required_documents": {
+                            "list": "string"
+                        },
+                        "requirements": "null",
+                        "responsibilities": "null",
+                        "salary_currency": "null",
+                        "salary_from": "null",
+                        "salary_to": "null",
+                        "states": "[]",
+                        "status": "string",
+                        "title": "string",
+                        "view_count": "number"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/wallet": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "balance": "number",
+                        "transactions": "[]"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET driver/wallet/click-link": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "click_transaction_id": "number",
+                        "url": "string"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET fuel-stations": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "address": "null",
+                            "brand": "null",
+                            "country_code": "string",
+                            "country_flag": "string",
+                            "country_name": "null",
+                            "distance_km": "number",
+                            "fuel_types": "[]",
+                            "id": "number",
+                            "last_synced_at": "null",
+                            "latitude": "number",
+                            "longitude": "number",
+                            "name": "string"
+                        }
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "total_stations": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET fuel-stations/map": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "brand": "null",
+                            "id": "number",
+                            "lat": "number",
+                            "lng": "number",
+                            "name": "string",
+                            "type": "string"
+                        }
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET guarantee": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "message": "string",
+                "price": "string",
+                "status": "string"
+            }
+        }
+    },
+    "GET insurance": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "card_holder_name": "string",
+                "card_number": "string",
+                "message": "string",
+                "price": "string",
+                "status": "string"
+            }
+        }
+    },
+    "GET kazepi": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "message": "string",
+                "price": "string",
+                "status": "string"
+            }
+        }
+    },
+    "GET loads": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]"
+            }
+        }
+    },
+    "GET loads/latest": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]"
+            }
+        }
+    },
+    "GET lookup/cities": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "list": {
+                "object": {
+                    "country_id": "number",
+                    "id": "number",
+                    "latitude": "string",
+                    "longitude": "string",
+                    "name": "string",
+                    "state_id": "number"
+                }
+            }
+        }
+    },
+    "GET lookup/countries": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "list": {
+                "object": {
+                    "id": "number",
+                    "latitude": "string",
+                    "longitude": "string",
+                    "name": "string"
+                }
+            }
+        }
+    },
+    "GET lookup/currencies": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "list": {
+                "object": {
+                    "code": "string",
+                    "id": "number",
+                    "name": "string",
+                    "name_en": "string",
+                    "name_ru": "string",
+                    "symbol": "string"
+                }
+            }
+        }
+    },
+    "GET lookup/states": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "list": {
+                "object": {
+                    "country_id": "number",
+                    "id": "number",
+                    "latitude": "string",
+                    "longitude": "string",
+                    "name": "string"
+                }
+            }
+        }
+    },
+    "GET lookup/transport-types": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "list": {
+                "object": {
+                    "created_at": "string",
+                    "height": "null|string",
+                    "id": "number",
+                    "image_url": "string",
+                    "is_active": "number",
+                    "length": "null|string",
+                    "name": "string",
+                    "name_ru": "string",
+                    "slug": "string",
+                    "sort_order": "number",
+                    "tonnage": "null|string",
+                    "translations": "string",
+                    "updated_at": "string",
+                    "volume": "null|string",
+                    "width": "null|string"
+                }
+            }
+        }
+    },
+    "GET orders/upload-files": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "driver": {
+                    "object": {
+                        "fio": "string",
+                        "id": "number",
+                        "number": "null",
+                        "phone_number": "string"
+                    }
+                },
+                "files": "[]",
+                "message": "string",
+                "status": "bool"
+            }
+        }
+    },
+    "GET queue": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "message": "string",
+                "price": {
+                    "object": {
+                        "with_cmr": "string",
+                        "without_cmr": "string"
+                    }
+                },
+                "status": "string"
+            }
+        }
+    },
+    "GET reviews": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "categories": "null",
+                            "comment": "string",
+                            "created_at": "string",
+                            "id": "number",
+                            "is_anonymous": "bool",
+                            "is_visible": "bool",
+                            "rating": "number",
+                            "replied_at": "null",
+                            "reply": "null",
+                            "reviewer": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "links": {
+                    "object": {
+                        "first": "string",
+                        "last": "string",
+                        "next": "null",
+                        "prev": "null"
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "path": "string",
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "summary": {
+                    "object": {
+                        "average": "number",
+                        "count": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET reviews/mine": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "categories": "null",
+                            "comment": "string",
+                            "context": "null",
+                            "created_at": "string",
+                            "id": "number",
+                            "is_anonymous": "bool",
+                            "is_visible": "bool",
+                            "my_report": "null",
+                            "rating": "number",
+                            "replied_at": "null",
+                            "reply": "null",
+                            "reviewee": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "type": "string"
+                                }
+                            },
+                            "reviewer": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "links": {
+                    "object": {
+                        "first": "string",
+                        "last": "string",
+                        "next": "null",
+                        "prev": "null"
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "path": "string",
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET reviews/mine/summary": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "average": "number",
+                        "categories": {
+                            "object": {
+                                "cargo_condition": "null",
+                                "communication": "null",
+                                "professionalism": "null",
+                                "punctuality": "null"
+                            }
+                        },
+                        "count": "number",
+                        "distribution": {
+                            "map": "number"
+                        },
+                        "given": "number",
+                        "unanswered": "number"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET russia-queue": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "card_holder_name": "string",
+                "card_number": "string",
+                "message": "string",
+                "price": "string",
+                "status": "string"
+            }
+        }
+    },
+    "GET track-location": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "latitude": "number",
+                        "longitude": "number",
+                        "tracked_at": "string"
+                    }
+                },
+                "message": "string",
+                "status": "bool"
+            }
+        }
+    },
+    "GET transport-offer-requests": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "cargo_volume": "null",
+                            "cargo_weight": "string",
+                            "completed_at": "null",
+                            "created_at": "string",
+                            "id": "number",
+                            "message": "string",
+                            "rejection_reason": "null",
+                            "requester": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "rating": "number",
+                                    "rating_count": "number",
+                                    "type": "string"
+                                }
+                            },
+                            "responded_at": "null",
+                            "status": "string",
+                            "transport_offer": {
+                                "object": {
+                                    "additional_info": "null",
+                                    "advance_amount": "null",
+                                    "available_date": "string",
+                                    "capacity_volume": "null",
+                                    "capacity_weight": "string",
+                                    "created_at": "string",
+                                    "from": {
+                                        "object": {
+                                            "city": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "latitude": "number",
+                                                    "longitude": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "country_id": "number",
+                                            "state_id": "null"
+                                        }
+                                    },
+                                    "has_partial_cargo": "bool",
+                                    "id": "number",
+                                    "payment_type": "null",
+                                    "price": "string",
+                                    "status": "string",
+                                    "to": {
+                                        "object": {
+                                            "city": {
+                                                "object": {
+                                                    "id": "number",
+                                                    "latitude": "number",
+                                                    "longitude": "number",
+                                                    "name": "string"
+                                                }
+                                            },
+                                            "country_id": "number",
+                                            "state_id": "null"
+                                        }
+                                    },
+                                    "updated_at": "string"
+                                }
+                            },
+                            "updated_at": "string"
+                        }
+                    }
+                },
+                "links": {
+                    "object": {
+                        "first": "string",
+                        "last": "string",
+                        "next": "null",
+                        "prev": "null"
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "path": "string",
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET transport-offers": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "additional_info": "null",
+                            "advance_amount": "null",
+                            "available_date": "string",
+                            "capacity_volume": "null",
+                            "capacity_weight": "string",
+                            "created_at": "string",
+                            "currency": {
+                                "object": {
+                                    "code": "string",
+                                    "id": "number"
+                                }
+                            },
+                            "from": {
+                                "object": {
+                                    "city": {
+                                        "object": {
+                                            "id": "number",
+                                            "latitude": "number",
+                                            "longitude": "number",
+                                            "name": "string"
+                                        }
+                                    },
+                                    "country_id": "number",
+                                    "state_id": "null"
+                                }
+                            },
+                            "has_partial_cargo": "bool",
+                            "id": "number",
+                            "payment_type": "null",
+                            "pending_requests_count": "number",
+                            "price": "string",
+                            "requests_count": "number",
+                            "status": "string",
+                            "to": {
+                                "object": {
+                                    "city": {
+                                        "object": {
+                                            "id": "number",
+                                            "latitude": "number",
+                                            "longitude": "number",
+                                            "name": "string"
+                                        }
+                                    },
+                                    "country_id": "number",
+                                    "state_id": "null"
+                                }
+                            },
+                            "transport_type": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "updated_at": "string"
+                        }
+                    }
+                },
+                "links": {
+                    "object": {
+                        "first": "string",
+                        "last": "string",
+                        "next": "null",
+                        "prev": "null"
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "path": "string",
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET transport-offers/browse": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "additional_info": "null|string",
+                            "advance_amount": "null|string",
+                            "available_date": "string",
+                            "capacity_volume": "null|string",
+                            "capacity_weight": "string",
+                            "created_at": "string",
+                            "currency": {
+                                "object": {
+                                    "code": "string",
+                                    "id": "number"
+                                }
+                            },
+                            "from": {
+                                "object": {
+                                    "city": {
+                                        "object": {
+                                            "id": "number",
+                                            "latitude": "number",
+                                            "longitude": "number",
+                                            "name": "string"
+                                        }
+                                    },
+                                    "country_id": "number",
+                                    "state_id": "null|number"
+                                }
+                            },
+                            "has_partial_cargo": "bool",
+                            "id": "number",
+                            "owner": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "rating": "null|number",
+                                    "rating_count": "number",
+                                    "type": "string"
+                                }
+                            },
+                            "payment_type": "null|string",
+                            "price": "string",
+                            "status": "string",
+                            "to": {
+                                "object": {
+                                    "city": {
+                                        "object": {
+                                            "id": "number",
+                                            "latitude": "number",
+                                            "longitude": "number",
+                                            "name": "string"
+                                        }
+                                    },
+                                    "country_id": "number",
+                                    "state_id": "null|number"
+                                }
+                            },
+                            "transport_type": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "updated_at": "string"
+                        }
+                    }
+                },
+                "links": {
+                    "object": {
+                        "first": "string",
+                        "last": "string",
+                        "next": "string",
+                        "prev": "null"
+                    }
+                },
+                "meta": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "list": {
+                                "object": {
+                                    "active": "bool",
+                                    "label": "string",
+                                    "page": "null|number",
+                                    "url": "null|string"
+                                }
+                            }
+                        },
+                        "path": "string",
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                }
+            }
+        }
+    },
+    "GET transport-offers/browse/map": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "count": "number",
+                            "lat": "number",
+                            "lng": "number",
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET transport-offers/browse/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "additional_info": "null",
+                        "advance_amount": "null",
+                        "available_date": "string",
+                        "capacity_volume": "null",
+                        "capacity_weight": "string",
+                        "created_at": "string",
+                        "currency": {
+                            "object": {
+                                "code": "string",
+                                "id": "number"
+                            }
+                        },
+                        "from": {
+                            "object": {
+                                "city": {
+                                    "object": {
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "name": "string"
+                                    }
+                                },
+                                "country_id": "number",
+                                "state_id": "null"
+                            }
+                        },
+                        "has_partial_cargo": "bool",
+                        "id": "number",
+                        "owner": {
+                            "object": {
+                                "id": "number",
+                                "name": "string",
+                                "rating": "number",
+                                "rating_count": "number",
+                                "type": "string"
+                            }
+                        },
+                        "payment_type": "null",
+                        "price": "string",
+                        "status": "string",
+                        "to": {
+                            "object": {
+                                "city": {
+                                    "object": {
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "name": "string"
+                                    }
+                                },
+                                "country_id": "number",
+                                "state_id": "null"
+                            }
+                        },
+                        "transport_type": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "updated_at": "string"
+                    }
+                }
+            }
+        }
+    },
+    "GET transport-offers/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "additional_info": "null",
+                        "advance_amount": "null",
+                        "available_date": "string",
+                        "capacity_volume": "null",
+                        "capacity_weight": "string",
+                        "created_at": "string",
+                        "currency": {
+                            "object": {
+                                "code": "string",
+                                "id": "number"
+                            }
+                        },
+                        "from": {
+                            "object": {
+                                "city": {
+                                    "object": {
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "name": "string"
+                                    }
+                                },
+                                "country_id": "number",
+                                "state_id": "null"
+                            }
+                        },
+                        "has_partial_cargo": "bool",
+                        "id": "number",
+                        "payment_type": "null",
+                        "price": "string",
+                        "status": "string",
+                        "to": {
+                            "object": {
+                                "city": {
+                                    "object": {
+                                        "id": "number",
+                                        "latitude": "number",
+                                        "longitude": "number",
+                                        "name": "string"
+                                    }
+                                },
+                                "country_id": "number",
+                                "state_id": "null"
+                            }
+                        },
+                        "transport_type": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "updated_at": "string"
+                    }
+                }
+            }
+        }
+    },
+    "GET transport-types": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "height": "null|string",
+                            "id": "number",
+                            "image_url": "string",
+                            "is_active": "bool",
+                            "length": "null|string",
+                            "name": "string",
+                            "name_ru": "string",
+                            "slug": "string",
+                            "sort_order": "number",
+                            "tonnage": "null|string",
+                            "translations": {
+                                "object": {
+                                    "en": "string",
+                                    "kk": "string",
+                                    "kr": "string",
+                                    "ky": "string",
+                                    "ru": "string",
+                                    "tj": "string",
+                                    "tk": "string",
+                                    "tr": "string",
+                                    "uz": "string",
+                                    "uzcyrl": "string"
+                                },
+                                "optional": [
+                                    "kr"
+                                ]
+                            },
+                            "volume": "null|string",
+                            "width": "null|string"
+                        }
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET trip-declarations/stats/by-city": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": "[]"
+            }
+        }
+    },
+    "GET truck-listings": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "barter_allowed": "bool",
+                            "brand": "string",
+                            "city": {
+                                "object": {
+                                    "id": "number",
+                                    "latitude": "number",
+                                    "longitude": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "city_id": "number",
+                            "completeness_percent": "number",
+                            "contact_phone": "null",
+                            "country": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "country_id": "number",
+                            "cover_url": "null|string",
+                            "created_at": "string",
+                            "credit_allowed": "bool",
+                            "currency": {
+                                "object": {
+                                    "code": "string",
+                                    "id": "number",
+                                    "symbol": "string"
+                                }
+                            },
+                            "currency_id": "number",
+                            "engine_condition_quick": "string",
+                            "had_accident_quick": "string",
+                            "id": "number",
+                            "installment_allowed": "bool",
+                            "media": {
+                                "list": {
+                                    "object": {
+                                        "category": "string",
+                                        "id": "number",
+                                        "media_type": "string",
+                                        "mime_type": "string",
+                                        "sort_order": "number",
+                                        "url": "string"
+                                    }
+                                }
+                            },
+                            "media_count": "number",
+                            "mileage_at_last_service": "null|number",
+                            "mileage_km": "number",
+                            "mileage_status": "string",
+                            "model": "string",
+                            "plate_hidden": "bool",
+                            "plate_number": "null",
+                            "price": "string",
+                            "price_type": "string",
+                            "published_at": "string",
+                            "rejection_reason": "null",
+                            "seller": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "rating": "null|number",
+                                    "rating_count": "number",
+                                    "type": "string"
+                                }
+                            },
+                            "service_history_exists": "string",
+                            "state": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "state_id": "number",
+                            "status": "string",
+                            "tires_condition_quick": "string",
+                            "transmission_condition_quick": "string",
+                            "transport_type": {
+                                "object": {
+                                    "id": "number",
+                                    "image_url": "string",
+                                    "name": "string"
+                                }
+                            },
+                            "transport_type_id": "number",
+                            "trust_score": "number",
+                            "vin": "string",
+                            "vin_verified": "bool",
+                            "year_commissioned": "null|number",
+                            "year_manufactured": "number"
+                        }
+                    }
+                },
+                "message": "string",
+                "pagination": {
+                    "object": {
+                        "current_page": "number",
+                        "from": "number",
+                        "last_page": "number",
+                        "links": {
+                            "object": {
+                                "first": "string",
+                                "last": "string",
+                                "next": "null",
+                                "prev": "null"
+                            }
+                        },
+                        "per_page": "number",
+                        "to": "number",
+                        "total": "number"
+                    }
+                },
+                "success": "bool"
+            }
+        }
+    },
+    "GET truck-listings/{id}": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "object": {
+                        "barter_allowed": "bool",
+                        "brand": "string",
+                        "city": {
+                            "object": {
+                                "id": "number",
+                                "latitude": "number",
+                                "longitude": "number",
+                                "name": "string"
+                            }
+                        },
+                        "city_id": "number",
+                        "completeness_percent": "number",
+                        "contact_phone": "string",
+                        "country": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "country_id": "number",
+                        "cover_url": "null",
+                        "created_at": "string",
+                        "credit_allowed": "bool",
+                        "currency": {
+                            "object": {
+                                "code": "string",
+                                "id": "number",
+                                "symbol": "string"
+                            }
+                        },
+                        "currency_id": "number",
+                        "details": {
+                            "object": {
+                                "accident_history": "null",
+                                "axle": "null",
+                                "brakes": "null",
+                                "cabin": "null",
+                                "defects": "[]",
+                                "electronics": "null",
+                                "engine": "null",
+                                "fuel_system": "null",
+                                "maintenance_records": "[]",
+                                "suspension_components": "[]",
+                                "tires": "[]",
+                                "transmission": "null"
+                            }
+                        },
+                        "documents": "[]",
+                        "engine_condition_quick": "string",
+                        "had_accident_quick": "string",
+                        "id": "number",
+                        "installment_allowed": "bool",
+                        "media": "[]",
+                        "media_count": "number",
+                        "mileage_at_last_service": "null",
+                        "mileage_km": "number",
+                        "mileage_status": "string",
+                        "model": "string",
+                        "plate_hidden": "bool",
+                        "plate_number": "null",
+                        "price": "string",
+                        "price_type": "string",
+                        "published_at": "string",
+                        "rejection_reason": "null",
+                        "seller": {
+                            "object": {
+                                "id": "number",
+                                "name": "string",
+                                "rating": "number",
+                                "rating_count": "number",
+                                "type": "string"
+                            }
+                        },
+                        "service_history_exists": "string",
+                        "state": {
+                            "object": {
+                                "id": "number",
+                                "name": "string"
+                            }
+                        },
+                        "state_id": "number",
+                        "status": "string",
+                        "tires_condition_quick": "string",
+                        "transmission_condition_quick": "string",
+                        "transport_type": {
+                            "object": {
+                                "id": "number",
+                                "image_url": "string",
+                                "name": "string"
+                            }
+                        },
+                        "transport_type_id": "number",
+                        "trust_score": "number",
+                        "vin": "string",
+                        "vin_verified": "bool",
+                        "year_commissioned": "null",
+                        "year_manufactured": "number"
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET truck-listings/{id}/similar": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "barter_allowed": "bool",
+                            "brand": "string",
+                            "city": {
+                                "object": {
+                                    "id": "number",
+                                    "latitude": "number",
+                                    "longitude": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "city_id": "number",
+                            "completeness_percent": "number",
+                            "contact_phone": "null",
+                            "country": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "country_id": "number",
+                            "cover_url": "null",
+                            "created_at": "string",
+                            "credit_allowed": "bool",
+                            "currency": {
+                                "object": {
+                                    "code": "string",
+                                    "id": "number",
+                                    "symbol": "string"
+                                }
+                            },
+                            "currency_id": "number",
+                            "engine_condition_quick": "string",
+                            "had_accident_quick": "string",
+                            "id": "number",
+                            "installment_allowed": "bool",
+                            "media": "[]",
+                            "media_count": "number",
+                            "mileage_at_last_service": "null|number",
+                            "mileage_km": "number",
+                            "mileage_status": "string",
+                            "model": "string",
+                            "plate_hidden": "bool",
+                            "plate_number": "null",
+                            "price": "string",
+                            "price_type": "string",
+                            "published_at": "string",
+                            "rejection_reason": "null",
+                            "seller": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string",
+                                    "rating": "null|number",
+                                    "rating_count": "number",
+                                    "type": "string"
+                                }
+                            },
+                            "service_history_exists": "string",
+                            "state": {
+                                "object": {
+                                    "id": "number",
+                                    "name": "string"
+                                }
+                            },
+                            "state_id": "number",
+                            "status": "string",
+                            "tires_condition_quick": "string",
+                            "transmission_condition_quick": "string",
+                            "transport_type": {
+                                "object": {
+                                    "id": "number",
+                                    "image_url": "string",
+                                    "name": "string"
+                                }
+                            },
+                            "transport_type_id": "number",
+                            "trust_score": "number",
+                            "vin": "string",
+                            "vin_verified": "bool",
+                            "year_commissioned": "null",
+                            "year_manufactured": "number"
+                        }
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    },
+    "GET user": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "created_at": "string",
+                "fio": "string",
+                "id": "number",
+                "is_verified": "string",
+                "language": "string",
+                "phone_number": "string",
+                "updated_at": "string"
+            }
+        }
+    },
+    "GET uzepi": {
+        "status": 500,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "exception": "string",
+                "file": "string",
+                "line": "number",
+                "message": "string",
+                "trace": {
+                    "list": {
+                        "object": {
+                            "class": "string",
+                            "file": "string",
+                            "function": "string",
+                            "line": "number",
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "GET work-formats": {
+        "status": 200,
+        "type": "application/json",
+        "shape": {
+            "object": {
+                "data": {
+                    "list": {
+                        "object": {
+                            "id": "number",
+                            "meta": "null",
+                            "name_key": "string"
+                        }
+                    }
+                },
+                "message": "string",
+                "success": "bool"
+            }
+        }
+    }
+}

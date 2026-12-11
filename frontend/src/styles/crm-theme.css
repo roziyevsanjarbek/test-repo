@@ -1,0 +1,408 @@
+/* ------------------------------------------------------------------
+   CRM theme — the carrier panel's look, after the company CRM: dark
+   first, calm gray-blue surfaces, one sky/cyan accent, soft tinted
+   badges (`bg-X-400/40 text-X-200`), flat cards and dense type.
+
+   CarrierLayout puts `theme-crm` on <html> while it is mounted, so
+   teleported dialogs, drawers and dropdowns are themed too; every other
+   panel keeps the base tokens from main.css. Values are the Tailwind
+   gray / sky / cyan steps the CRM uses.
+------------------------------------------------------------------- */
+
+/* ---------- light ---------- */
+html.theme-crm {
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+
+  --brand-50: #e0f2fe;
+  --brand-100: #bae6fd;
+  --brand-400: #38bdf8;
+  --brand-500: #0ea5e9;
+  --brand-600: #0284c7;
+  --brand-700: #0369a1;
+  --accent-text: #0369a1;
+
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-muted: #f9fafb;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --text-soft: #9ca3af;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --ring: rgba(2, 132, 199, 0.25);
+  --shadow-sm: none;
+  --shadow-md: 0 10px 15px -3px rgba(17, 24, 39, 0.08), 0 4px 6px -4px rgba(17, 24, 39, 0.06);
+  --shadow-lg: 0 20px 25px -5px rgba(17, 24, 39, 0.12), 0 8px 10px -6px rgba(17, 24, 39, 0.08);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --side-bg: #ffffff;
+  --side-border: #e5e7eb;
+  --side-fg: #374151;
+  --side-fg-hover: #111827;
+  --side-hover-bg: #f3f4f6;
+  --side-muted: #9ca3af;
+  --side-divider: #e5e7eb;
+  --side-active-bg: #e0f2fe;
+  --side-active-fg: #0369a1;
+  --side-active-icon: #0284c7;
+  --side-active-bar: #0284c7;
+  --side-badge-bg: #fee2e2;
+  --side-badge-fg: #991b1b;
+  --top-bg: #ffffff;
+  --avatar-bg: #4b5563;
+
+  /* soft tones: badge (bg/fg) and icon circle (ico-bg/ico-fg) */
+  --tone-green-bg: #dcfce7;   --tone-green-fg: #166534;   --tone-green-ico-bg: #dcfce7;   --tone-green-ico-fg: #16a34a;
+  --tone-red-bg: #fee2e2;     --tone-red-fg: #991b1b;     --tone-red-ico-bg: #fee2e2;     --tone-red-ico-fg: #dc2626;
+  --tone-blue-bg: #dbeafe;    --tone-blue-fg: #1e40af;    --tone-blue-ico-bg: #dbeafe;    --tone-blue-ico-fg: #2563eb;
+  --tone-amber-bg: #fef3c7;   --tone-amber-fg: #92400e;   --tone-amber-ico-bg: #fef3c7;   --tone-amber-ico-fg: #d97706;
+  --tone-orange-bg: #ffedd5;  --tone-orange-fg: #9a3412;  --tone-orange-ico-bg: #ffedd5;  --tone-orange-ico-fg: #ea580c;
+  --tone-violet-bg: #ede9fe;  --tone-violet-fg: #5b21b6;  --tone-violet-ico-bg: #ede9fe;  --tone-violet-ico-fg: #7c3aed;
+  --tone-cyan-bg: #cffafe;    --tone-cyan-fg: #155e75;    --tone-cyan-ico-bg: #cffafe;    --tone-cyan-ico-fg: #0891b2;
+  --tone-neutral-bg: #f3f4f6; --tone-neutral-fg: #374151; --tone-neutral-ico-bg: #f3f4f6; --tone-neutral-ico-fg: #4b5563;
+  --pos: #16a34a;
+  --neg: #dc2626;
+
+  /* charts: accent + green, validated (dataviz) on white and on the dark card */
+  --chart-1: #0284c7;
+  --chart-2: #16a34a;
+  --track: #e5e7eb;
+  --status-good: #16a34a;
+  --status-warn: #d97706;
+  --status-muted: #9ca3af;
+  --status-muted-2: #e5e7eb;
+  --warn-text: #b45309;
+  /* L3: a row nested inside a card */
+  --nested-bg: #f9fafb;
+  --nested-border: #e5e7eb;
+  --nested-hover: #f3f4f6;
+  /* shared chat (components/chat): flat accent instead of the blue→violet gradient */
+  --chat-mine-bg: var(--el-color-primary);
+  --chat-accent-bg: var(--el-color-primary);
+
+  /* Element Plus */
+  --el-color-primary: #0284c7;
+  --el-color-primary-light-3: #4ea9d8;
+  --el-color-primary-light-5: #81c2e3;
+  --el-color-primary-light-7: #b3daee;
+  --el-color-primary-light-8: #cce6f4;
+  --el-color-primary-light-9: #e6f3f9;
+  --el-color-primary-dark-2: #026a9f;
+  --el-color-success: #16a34a;
+  --el-color-warning: #d97706;
+  --el-color-danger: #dc2626;
+  --el-color-error: #dc2626;
+  --el-font-family: var(--font-sans);
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 6px;
+  --el-border-color-hover: #9ca3af;
+  --el-border-color-light: #e5e7eb;
+  --el-border-color-lighter: #f3f4f6;
+  --el-fill-color-light: #f3f4f6;
+  --el-fill-color-lighter: #f9fafb;
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #9ca3af;
+}
+
+/* ---------- dark (the default for the carrier panel) ---------- */
+html.theme-crm.dark {
+  --brand-50: rgba(2, 132, 199, 0.2);
+  --brand-100: rgba(34, 211, 238, 0.25);
+  --accent-text: #22d3ee;
+
+  /* L0 gray-900 frame, L1 gray-800 content, L2 card = white/10 on gray-800
+     (opaque, so overlays and stacked cards stay solid), L3 nested gray-800. */
+  --bg: #1f2937;
+  --surface: #353d4b;
+  --surface-muted: #1f2937;
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+  --text-soft: #6b7280;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --ring: rgba(2, 132, 199, 0.35);
+  --shadow-sm: none;
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+
+  --side-bg: #111827;
+  --side-border: rgba(255, 255, 255, 0.1);
+  --side-fg: rgba(255, 255, 255, 0.8);
+  --side-fg-hover: #fff;
+  --side-hover-bg: rgba(255, 255, 255, 0.07);
+  --side-muted: #6b7280;
+  --side-divider: rgba(255, 255, 255, 0.1);
+  --side-active-bg: rgba(2, 132, 199, 0.2);
+  --side-active-fg: #22d3ee;
+  --side-active-icon: #22d3ee;
+  --side-active-bar: #22d3ee;
+  --side-badge-bg: rgba(248, 113, 113, 0.4);
+  --side-badge-fg: #fecaca;
+  --top-bg: #111827;
+  --avatar-bg: #4b5563;
+
+  --tone-green-bg: rgba(74, 222, 128, 0.4);   --tone-green-fg: #bbf7d0;   --tone-green-ico-bg: rgba(5, 46, 22, 0.4);    --tone-green-ico-fg: #4ade80;
+  --tone-red-bg: rgba(248, 113, 113, 0.4);    --tone-red-fg: #fecaca;     --tone-red-ico-bg: rgba(69, 10, 10, 0.4);     --tone-red-ico-fg: #f87171;
+  --tone-blue-bg: rgba(96, 165, 250, 0.4);    --tone-blue-fg: #bfdbfe;    --tone-blue-ico-bg: rgba(23, 37, 84, 0.4);    --tone-blue-ico-fg: #60a5fa;
+  --tone-amber-bg: rgba(251, 191, 36, 0.4);   --tone-amber-fg: #fde68a;   --tone-amber-ico-bg: rgba(69, 26, 3, 0.4);    --tone-amber-ico-fg: #fbbf24;
+  --tone-orange-bg: rgba(251, 146, 60, 0.4);  --tone-orange-fg: #fed7aa;  --tone-orange-ico-bg: rgba(67, 20, 7, 0.4);    --tone-orange-ico-fg: #fb923c;
+  --tone-violet-bg: rgba(167, 139, 250, 0.4); --tone-violet-fg: #ddd6fe;  --tone-violet-ico-bg: rgba(46, 16, 101, 0.4);  --tone-violet-ico-fg: #a78bfa;
+  --tone-cyan-bg: rgba(34, 211, 238, 0.4);    --tone-cyan-fg: #cffafe;    --tone-cyan-ico-bg: rgba(8, 51, 68, 0.4);     --tone-cyan-ico-fg: #22d3ee;
+  --tone-neutral-bg: #374151;                 --tone-neutral-fg: #e5e7eb; --tone-neutral-ico-bg: #1f2937;               --tone-neutral-ico-fg: #d1d5db;
+  --pos: #34d399;
+  --neg: #f87171;
+
+  --chart-1: #0284c7;
+  --chart-2: #16a34a;
+  --track: rgba(255, 255, 255, 0.1);
+  --status-good: #4ade80;
+  --status-warn: #fbbf24;
+  --status-muted: #6b7280;
+  --status-muted-2: #374151;
+  --warn-text: #fbbf24;
+  --nested-bg: #1f2937;
+  --nested-border: #374151;
+  --nested-hover: rgba(55, 65, 81, 0.6);
+
+  --el-color-primary: #0284c7;
+  --el-color-primary-light-3: #0b699c;
+  --el-color-primary-light-5: #11577f;
+  --el-color-primary-light-7: #164462;
+  --el-color-primary-light-8: #193b54;
+  --el-color-primary-light-9: #1c3245;
+  --el-color-primary-dark-2: #359dd2;
+  --el-color-success: #22c55e;
+  --el-color-warning: #f59e0b;
+  --el-color-danger: #f87171;
+  --el-color-error: #f87171;
+  --el-text-color-primary: #e5e7eb;
+  --el-text-color-regular: #d1d5db;
+  --el-text-color-secondary: #9ca3af;
+  --el-text-color-placeholder: #6b7280;
+  --el-border-color: rgba(255, 255, 255, 0.14);
+  --el-border-color-hover: rgba(255, 255, 255, 0.28);
+  --el-border-color-light: rgba(255, 255, 255, 0.1);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.08);
+  --el-border-color-extra-light: rgba(255, 255, 255, 0.05);
+  --el-fill-color: #374151;
+  --el-fill-color-light: rgba(255, 255, 255, 0.06);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.04);
+  --el-fill-color-blank: rgba(255, 255, 255, 0.1);
+  --el-bg-color: #353d4b;
+  --el-bg-color-page: #1f2937;
+  --el-bg-color-overlay: #1f2937;
+  --el-mask-color: rgba(3, 7, 18, 0.7);
+}
+
+/* ---------- base ---------- */
+html.theme-crm body {
+  font-size: 14px;
+  font-feature-settings: normal;
+}
+html.theme-crm h1,
+html.theme-crm h2,
+html.theme-crm h3,
+html.theme-crm h4 {
+  letter-spacing: normal;
+  font-weight: 500;
+}
+html.theme-crm.dark h1,
+html.theme-crm.dark h2,
+html.theme-crm.dark h3,
+html.theme-crm.dark h4 {
+  color: #fff;
+}
+html.theme-crm a:hover {
+  color: var(--accent-text);
+  opacity: 0.85;
+}
+
+/* ---------- Element Plus ---------- */
+html.theme-crm .el-button--primary:not(.is-text):not(.is-link):not(.is-plain) {
+  background: var(--el-color-primary);
+  box-shadow: none;
+}
+html.theme-crm .el-button--primary:not(.is-text):not(.is-link):not(.is-plain):hover,
+html.theme-crm .el-button--primary:not(.is-text):not(.is-link):not(.is-plain):focus-visible {
+  background: color-mix(in srgb, var(--el-color-primary) 90%, transparent);
+}
+html.theme-crm .el-button--large {
+  border-radius: 6px;
+}
+html.theme-crm .el-button.is-text,
+html.theme-crm .el-button.is-link {
+  --el-button-text-color: var(--accent-text);
+}
+html.theme-crm .el-button--primary.is-link,
+html.theme-crm .el-button--primary.is-text {
+  color: var(--accent-text);
+}
+html.theme-crm.dark .el-button:not(.el-button--primary):not(.el-button--danger):not(.el-button--success):not(.el-button--warning):not(.is-text):not(.is-link) {
+  --el-button-bg-color: rgba(255, 255, 255, 0.1);
+  --el-button-border-color: rgba(255, 255, 255, 0.1);
+  --el-button-hover-bg-color: rgba(255, 255, 255, 0.2);
+  --el-button-hover-border-color: rgba(255, 255, 255, 0.14);
+  --el-button-hover-text-color: #fff;
+  --el-button-text-color: #e5e7eb;
+}
+
+html.theme-crm.dark .el-dialog,
+html.theme-crm.dark .el-drawer,
+html.theme-crm.dark .el-message-box {
+  --el-dialog-bg-color: #1f2937;
+  --el-drawer-bg-color: #1f2937;
+  --el-messagebox-bg-color: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+html.theme-crm .el-dialog {
+  border-radius: 12px;
+}
+
+html.theme-crm.dark .el-popper.is-light,
+html.theme-crm.dark .el-dropdown__popper,
+html.theme-crm.dark .el-select__popper {
+  --el-bg-color-overlay: #1f2937;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.theme-crm.dark .el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(255, 255, 255, 0.04);
+  --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.05);
+  --el-table-border-color: rgba(255, 255, 255, 0.1);
+  --el-table-header-text-color: #9ca3af;
+  --el-table-text-color: #e5e7eb;
+  --el-table-current-row-bg-color: rgba(2, 132, 199, 0.2);
+}
+html.theme-crm .el-table {
+  --el-table-header-text-color: var(--text-muted);
+}
+
+html.theme-crm .el-tabs__item.is-active,
+html.theme-crm .el-tabs__item:hover {
+  color: var(--accent-text);
+}
+html.theme-crm .el-tabs__active-bar {
+  background-color: var(--accent-text);
+}
+
+html.theme-crm .el-segmented {
+  --el-segmented-bg-color: var(--el-fill-color-light);
+  --el-segmented-item-selected-bg-color: var(--el-color-primary);
+}
+html.theme-crm.dark .el-segmented {
+  --el-segmented-bg-color: rgba(255, 255, 255, 0.1);
+  --el-segmented-item-selected-bg-color: rgba(255, 255, 255, 0.2);
+  --el-segmented-item-selected-color: #fff;
+  --el-segmented-color: rgba(255, 255, 255, 0.8);
+  --el-segmented-item-hover-bg-color: rgba(255, 255, 255, 0.07);
+}
+
+html.theme-crm .el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-bg-color: transparent;
+}
+html.theme-crm .el-pagination.is-background .el-pager li.is-active {
+  background: var(--el-color-primary);
+}
+
+html.theme-crm .el-tag {
+  --el-tag-border-radius: 6px;
+  border-color: transparent;
+  font-weight: 500;
+}
+html.theme-crm .el-tag--primary { background: var(--tone-blue-bg); color: var(--tone-blue-fg); }
+html.theme-crm .el-tag--success { background: var(--tone-green-bg); color: var(--tone-green-fg); }
+html.theme-crm .el-tag--warning { background: var(--tone-amber-bg); color: var(--tone-amber-fg); }
+html.theme-crm .el-tag--danger { background: var(--tone-red-bg); color: var(--tone-red-fg); }
+html.theme-crm .el-tag--info { background: var(--tone-neutral-bg); color: var(--tone-neutral-fg); }
+
+html.theme-crm .el-progress-bar__outer {
+  background-color: var(--el-fill-color-light);
+}
+html.theme-crm.dark .el-progress-bar__outer {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.theme-crm .el-notification.panel-toast {
+  border-radius: 12px !important;
+}
+
+/* ---------- shared CRM pieces (use in carrier views) ---------- */
+/* Soft badge: <span class="crm-badge crm-badge--green">▲ 12%</span> */
+.crm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  background: var(--tone-neutral-bg);
+  color: var(--tone-neutral-fg);
+}
+.crm-badge--green { background: var(--tone-green-bg); color: var(--tone-green-fg); }
+.crm-badge--red { background: var(--tone-red-bg); color: var(--tone-red-fg); }
+.crm-badge--blue { background: var(--tone-blue-bg); color: var(--tone-blue-fg); }
+.crm-badge--amber { background: var(--tone-amber-bg); color: var(--tone-amber-fg); }
+.crm-badge--orange { background: var(--tone-orange-bg); color: var(--tone-orange-fg); }
+.crm-badge--violet { background: var(--tone-violet-bg); color: var(--tone-violet-fg); }
+.crm-badge--cyan { background: var(--tone-cyan-bg); color: var(--tone-cyan-fg); }
+
+/* Icon circle: <span class="crm-ico crm-ico--blue"><el-icon/></span> */
+.crm-ico {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  background: var(--tone-neutral-ico-bg);
+  color: var(--tone-neutral-ico-fg);
+}
+.crm-ico--green { background: var(--tone-green-ico-bg); color: var(--tone-green-ico-fg); }
+.crm-ico--red { background: var(--tone-red-ico-bg); color: var(--tone-red-ico-fg); }
+.crm-ico--blue { background: var(--tone-blue-ico-bg); color: var(--tone-blue-ico-fg); }
+.crm-ico--amber { background: var(--tone-amber-ico-bg); color: var(--tone-amber-ico-fg); }
+.crm-ico--orange { background: var(--tone-orange-ico-bg); color: var(--tone-orange-ico-fg); }
+.crm-ico--violet { background: var(--tone-violet-ico-bg); color: var(--tone-violet-ico-fg); }
+.crm-ico--cyan { background: var(--tone-cyan-ico-bg); color: var(--tone-cyan-ico-fg); }
+
+/* ---------- panel shell (PanelShell is shared with the admin panel) ---------- */
+html.theme-crm .top__title h1 {
+  font-size: 18px;
+  font-weight: 500;
+}
+html.theme-crm .content {
+  padding: 24px;
+}
+@media (max-width: 1024px) {
+  html.theme-crm .content {
+    padding: 16px;
+  }
+}
+html.theme-crm.dark .top .me,
+html.theme-crm.dark .top__tools .toggle,
+html.theme-crm.dark .top__tools .chip,
+html.theme-crm.dark .top__tools .bell {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.theme-crm .group__title {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* Notifications is the shared admin view: in the carrier panel it fills the width like every other page. */
+html.theme-crm .notif-page {
+  max-width: none;
+}

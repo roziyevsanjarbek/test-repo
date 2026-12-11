@@ -1,0 +1,72 @@
+/* Shared bits of the landing page (imported once by LandingView). */
+.lp {
+  --lp-ink: #070d1f;
+  --lp-navy: #0b1430;
+  --lp-amber: #f5a524;
+  --lp-glass: rgba(255, 255, 255, 0.07);
+  --lp-glass-border: rgba(255, 255, 255, 0.14);
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: clip;
+}
+.lp-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-text);
+  font: 700 12.5px/1 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lp-h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s var(--lp-ease, ease),
+    transform 0.8s var(--lp-ease, ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *,
+  .lp *::before,
+  .lp *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (max-width: 560px) {
+  .lp-container {
+    padding: 0 16px;
+  }
+}
+
+html:has(.lp) {
+  scroll-behavior: smooth;
+}
+.lp section[id] {
+  scroll-margin-top: 64px;
+}

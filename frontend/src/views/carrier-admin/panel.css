@@ -1,0 +1,71 @@
+/* Shared by the pages of IziCarrier's admin panel (imported with <style scoped src>). */
+.page {
+  display: grid;
+  gap: 18px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.head__count b {
+  font-size: 22px;
+  margin-right: 6px;
+}
+.head__count span {
+  color: var(--text-muted);
+}
+.head__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.search {
+  width: 260px;
+}
+.card {
+  padding: 6px 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card--pad {
+  padding: 20px;
+}
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px;
+}
+.who b {
+  display: block;
+}
+.who span,
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.block {
+  margin: 0;
+}
+.me {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.field-hint {
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}

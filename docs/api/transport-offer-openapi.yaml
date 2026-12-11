@@ -1,0 +1,455 @@
+openapi: 3.0.3
+info:
+  title: TransportOffer API
+  description: >
+    LogiHub load-board: a Driver or Carrier posts empty-truck capacity,
+    other Drivers and Carriers browse it and contact (chat) the poster.
+    Booking requests arrive from another app through an API (no sending
+    endpoint here yet); the owner accepts/rejects, completes and — once
+    completed — leaves a review. See docs/api/transport-offer.md for the
+    full narrative.
+  version: "1.0.0"
+servers:
+  - url: /api
+
+tags:
+  - name: TransportOffer
+  - name: Browse
+  - name: TransportOfferRequest
+  - name: Review
+
+components:
+  securitySchemes:
+    ActorBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum token
+
+  responses:
+    ApiError:
+      description: >
+        Domain/state error (wrong status, ownership, duplicate, ...) —
+        always this translation-key shape, never a plain string. The
+        frontend looks up `message.key` in its own i18n table.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        message:
+          type: object
+          properties:
+            key: { type: string, example: response.transport_offer.request_not_pending }
+            params: { type: object }
+
+    Envelope:
+      type: object
+      properties:
+        message: { type: string }
+        data: {}
+
+    City:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+
+    TransportOffer:
+      type: object
+      properties:
+        id: { type: integer }
+        from:
+          type: object
+          properties:
+            country_id: { type: integer }
+            state_id: { type: integer, nullable: true }
+            city: { $ref: "#/components/schemas/City" }
+        to:
+          type: object
+          properties:
+            country_id: { type: integer }
+            state_id: { type: integer, nullable: true }
+            city: { $ref: "#/components/schemas/City" }
+        capacity_weight: { type: number, nullable: true }
+        capacity_volume: { type: number, nullable: true }
+        transport_type: { type: object, nullable: true }
+        available_date: { type: string }
+        has_partial_cargo: { type: boolean }
+        additional_info: { type: string, nullable: true }
+        price: { type: string, nullable: true }
+        currency: { type: object, nullable: true }
+        advance_amount: { type: string, nullable: true }
+        payment_type: { type: string, nullable: true, enum: [cash, card, transfer] }
+        status: { type: string, enum: [active, matched, cancelled, expired] }
+        distance_km: { type: number, nullable: true }
+        owner:
+          type: object
+          properties:
+            type: { type: string, enum: [driver, carrier] }
+            id: { type: integer }
+            name: { type: string, nullable: true }
+        created_at: { type: string }
+        updated_at: { type: string }
+
+    TransportOfferInput:
+      type: object
+      required: [from_country_id, from_city_id, to_country_id, to_city_id, transport_type_id, available_date]
+      properties:
+        from_country_id: { type: integer }
+        from_state_id: { type: integer, nullable: true }
+        from_city_id: { type: integer }
+        to_country_id: { type: integer }
+        to_state_id: { type: integer, nullable: true }
+        to_city_id: { type: integer }
+        capacity_weight: { type: number }
+        capacity_volume: { type: number }
+        transport_type_id: { type: integer }
+        available_date: { type: string, format: date }
+        has_partial_cargo: { type: boolean }
+        additional_info: { type: string }
+        price: { type: number }
+        currency_id: { type: integer }
+        advance_amount: { type: number }
+        payment_type: { type: string, enum: [cash, card, transfer] }
+
+    TransportOfferRequest:
+      type: object
+      properties:
+        id: { type: integer }
+        status: { type: string, enum: [pending, accepted, completed, rejected, withdrawn, expired] }
+        cargo_weight: { type: number, nullable: true }
+        cargo_volume: { type: number, nullable: true }
+        message: { type: string, nullable: true }
+        rejection_reason: { type: string, nullable: true }
+        responded_at: { type: string, nullable: true }
+        completed_at: { type: string, nullable: true }
+        requester:
+          type: object
+          properties:
+            type: { type: string, enum: [driver, organization] }
+            id: { type: integer }
+            name: { type: string, nullable: true }
+        transport_offer: { $ref: "#/components/schemas/TransportOffer" }
+        created_at: { type: string }
+        updated_at: { type: string }
+
+    Review:
+      type: object
+      properties:
+        id: { type: integer }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: string, nullable: true }
+        reviewer:
+          type: object
+          properties:
+            type: { type: string }
+            id: { type: integer }
+            name: { type: string, nullable: true }
+        reviewee:
+          type: object
+          properties:
+            type: { type: string }
+            id: { type: integer }
+            name: { type: string, nullable: true }
+        created_at: { type: string }
+
+paths:
+  /transport-offers:
+    get:
+      tags: [TransportOffer]
+      summary: List own transport offers
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [active, matched, cancelled, expired] }
+        - in: query
+          name: per_page
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [TransportOffer]
+      summary: Create a transport offer (status forced to `active`)
+      security: [{ ActorBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TransportOfferInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Envelope" }
+        "422": { description: Validation error }
+
+  /transport-offers/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      tags: [TransportOffer]
+      summary: Show own offer
+      security: [{ ActorBearer: [] }]
+      responses:
+        "200": { description: OK }
+        "422": { description: Not found / not owned }
+    put:
+      tags: [TransportOffer]
+      summary: Update own offer (only while `active`)
+      security: [{ ActorBearer: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TransportOfferInput" }
+      responses:
+        "200": { description: OK }
+        "422": { description: Not owned, or not in `active` state }
+    delete:
+      tags: [TransportOffer]
+      summary: Delete own offer (only while `active`)
+      security: [{ ActorBearer: [] }]
+      responses:
+        "200": { description: OK }
+        "422": { description: Not owned, or not in `active` state }
+
+  /transport-offers/browse:
+    get:
+      tags: [Browse]
+      summary: Browse other actors' active offers
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: query
+          name: from_city_id
+          schema: { type: integer }
+        - in: query
+          name: to_city_id
+          schema: { type: integer }
+        - in: query
+          name: from_city_ids
+          schema: { type: string }
+          description: Comma-separated city ids
+        - in: query
+          name: to_city_ids
+          schema: { type: string }
+          description: Comma-separated city ids
+        - in: query
+          name: transport_type_id
+          schema: { type: integer }
+        - in: query
+          name: available_date
+          schema: { type: string, format: date }
+        - in: query
+          name: has_partial_cargo
+          schema: { type: boolean }
+        - in: query
+          name: min_price
+          schema: { type: number }
+        - in: query
+          name: max_price
+          schema: { type: number }
+        - in: query
+          name: near_lat
+          schema: { type: number }
+        - in: query
+          name: near_lng
+          schema: { type: number }
+        - in: query
+          name: radius_km
+          schema: { type: number }
+        - in: query
+          name: per_page
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+
+  /transport-offers/browse/{id}:
+    get:
+      tags: [Browse]
+      summary: Show one active offer (any Driver or Carrier)
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+        "404": { description: Not found / not active }
+
+  /transport-offers/{id}/contact:
+    post:
+      tags: [Browse]
+      summary: Open (or reuse) a private chat with the offer's poster
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message: { type: string, maxLength: 2000 }
+      responses:
+        "201":
+          description: Conversation opened
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      conversation_id: { type: integer }
+        "404": { description: "Offer not found, or cancelled/expired" }
+        "422": { $ref: "#/components/responses/ApiError" }
+
+  /transport-offer-requests:
+    get:
+      tags: [TransportOfferRequest]
+      summary: List requests on own offers
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [pending, accepted, completed, rejected, withdrawn, expired] }
+        - in: query
+          name: transport_offer_id
+          schema: { type: integer }
+        - in: query
+          name: per_page
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+
+  /transport-offer-requests/{id}/accept:
+    post:
+      tags: [TransportOfferRequest]
+      summary: Accept a pending request (offer owner only)
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: "Accepted; other pending requests auto-rejected; offer -> matched" }
+        "422": { $ref: "#/components/responses/ApiError" }
+
+  /transport-offer-requests/{id}/reject:
+    post:
+      tags: [TransportOfferRequest]
+      summary: Reject a pending request (offer owner only)
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rejection_reason: { type: string, maxLength: 500 }
+      responses:
+        "200": { description: OK }
+        "422": { $ref: "#/components/responses/ApiError" }
+
+  /transport-offer-requests/{id}/complete:
+    post:
+      tags: [TransportOfferRequest]
+      summary: Mark an accepted request as completed (offer owner)
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+        "422": { $ref: "#/components/responses/ApiError" }
+
+  /transport-offer-requests/{id}/reviews:
+    post:
+      tags: [Review]
+      summary: Review the requester of a completed request
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string, maxLength: 1000 }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+                  data: { $ref: "#/components/schemas/Review" }
+        "422": { $ref: "#/components/responses/ApiError" }
+
+  /reviews:
+    get:
+      tags: [Review]
+      summary: Generic review list + average for any reviewee (any actor type)
+      security: [{ ActorBearer: [] }]
+      parameters:
+        - in: query
+          name: reviewee_type
+          required: true
+          schema: { type: string, enum: [driver, carrier, admin] }
+        - in: query
+          name: reviewee_id
+          required: true
+          schema: { type: integer }
+        - in: query
+          name: per_page
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Review" }
+                  summary:
+                    type: object
+                    properties:
+                      average: { type: number, nullable: true }
+                      count: { type: integer }
+        "422": { $ref: "#/components/responses/ApiError" }

@@ -1,0 +1,235 @@
+/* ------------------------------------------------------------------
+   Design tokens. Light is the default; `html.dark` switches to dark
+   (Element Plus reads the same class for its own dark variables).
+------------------------------------------------------------------- */
+:root {
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope Variable', Manrope, var(--font-sans);
+
+  --brand-50: #eef4ff;
+  --brand-100: #dbe7ff;
+  --brand-400: #5b8cff;
+  --brand-500: #3a6ff8;
+  --brand-600: #2557e6;
+  --brand-700: #1d44b8;
+  --accent: #f5a524;
+
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-muted: #f1f4f9;
+  --text: #0f172a;
+  --text-muted: #5b6478;
+  --text-soft: #8a93a6;
+  --border: #e4e8f0;
+  --border-strong: #d3d9e4;
+  --ring: rgba(58, 111, 248, 0.18);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
+
+  /* Text in the brand colour (links, active states). Themes may split it
+     from --el-color-primary, which also fills buttons. */
+  --accent-text: var(--el-color-primary);
+
+  /* Panel sidebar (PanelShell) */
+  --side-bg: linear-gradient(180deg, #0b1430 0%, #0a1024 100%);
+  --side-border: rgba(255, 255, 255, 0.04);
+  --side-fg: #c9d3ea;
+  --side-fg-hover: #fff;
+  --side-hover-bg: rgba(255, 255, 255, 0.05);
+  --side-muted: rgba(201, 211, 234, 0.42);
+  --side-divider: rgba(255, 255, 255, 0.06);
+  --side-active-bg: linear-gradient(90deg, rgba(58, 111, 248, 0.32), rgba(58, 111, 248, 0.12));
+  --side-active-fg: #fff;
+  --side-active-icon: #9fb9fb;
+  --side-active-bar: #5b8cff;
+  --side-badge-bg: #ef4444;
+  --side-badge-fg: #fff;
+  --top-bg: color-mix(in srgb, var(--bg) 82%, transparent);
+  --avatar-bg: linear-gradient(160deg, #5b8cff, #2557e6);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Element Plus */
+  --el-color-primary: var(--brand-500);
+  --el-color-primary-light-3: #7da0fa;
+  --el-color-primary-light-5: #9fb9fb;
+  --el-color-primary-light-7: #c3d3fd;
+  --el-color-primary-light-8: #d6e1fe;
+  --el-color-primary-light-9: var(--brand-50);
+  --el-color-primary-dark-2: var(--brand-600);
+  --el-font-family: var(--font-sans);
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--text);
+  --el-border-color: var(--border-strong);
+  --el-border-color-hover: #b9c2d3;
+  --el-fill-color-blank: var(--surface);
+  --el-bg-color: var(--surface);
+  --el-component-size-large: 48px;
+  --el-component-size: 40px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --brand-50: rgba(58, 111, 248, 0.14);
+  --bg: #0a0f1c;
+  --surface: #111827;
+  --surface-muted: #172033;
+  --text: #e8edf6;
+  --text-muted: #9aa5ba;
+  --text-soft: #6f7a91;
+  --border: #1f2a3f;
+  --border-strong: #2a3650;
+  --ring: rgba(91, 140, 255, 0.28);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+
+  --el-color-primary: var(--brand-400);
+  --el-color-primary-light-9: rgba(91, 140, 255, 0.12);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--text);
+  --el-border-color: var(--border-strong);
+  --el-border-color-hover: #3a4866;
+  --el-fill-color-blank: var(--surface-muted);
+  --el-bg-color: var(--surface);
+  --el-bg-color-overlay: var(--surface);
+}
+
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--brand-600);
+}
+
+::selection {
+  background: var(--brand-100);
+}
+
+/* ------------------------------------------------------------------
+   Element Plus refinements, kept global so every form looks the same.
+------------------------------------------------------------------- */
+.el-form-item__label {
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--text) !important;
+  margin-bottom: 6px !important;
+  line-height: 1.4 !important;
+}
+
+.el-form-item {
+  margin-bottom: 20px;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--el-border-color) inset;
+  background: var(--el-fill-color-blank);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset, 0 0 0 4px var(--ring) !important;
+}
+
+.el-form-item.is-error .el-input__wrapper,
+.el-form-item.is-error .el-select__wrapper {
+  box-shadow: 0 0 0 1px var(--el-color-danger) inset !important;
+}
+
+.el-input--large .el-input__inner {
+  font-size: 15px;
+}
+
+.el-input__prefix {
+  color: var(--text-soft);
+}
+
+.el-button {
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.el-button--primary:not(.is-text):not(.is-link):not(.is-plain) {
+  background: linear-gradient(180deg, var(--brand-500), var(--brand-600));
+  border: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 6px 16px -6px rgba(37, 87, 230, 0.6);
+}
+
+.el-button--primary:not(.is-text):not(.is-link):not(.is-plain):hover,
+.el-button--primary:not(.is-text):not(.is-link):not(.is-plain):focus-visible {
+  background: linear-gradient(180deg, #4a7cff, var(--brand-500));
+}
+
+.el-button--large {
+  height: 48px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.el-alert {
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.el-checkbox__label {
+  white-space: normal;
+  line-height: 1.5;
+  color: var(--text-muted) !important;
+}
+
+/* Destructive item in a dropdown menu (rendered in a teleported popper). */
+.el-dropdown-menu__item.danger-item {
+  color: var(--el-color-danger);
+}
+.el-dropdown-menu__item.danger-item:not(.is-disabled):hover {
+  background: color-mix(in srgb, var(--el-color-danger) 8%, transparent);
+  color: var(--el-color-danger);
+}
